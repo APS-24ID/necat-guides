@@ -63,7 +63,7 @@ FOUND=dict(key='found',title='What Has Been Found at NE-CAT?',name='What has bee
     items=[('fig','fd_fnk')]),
   ],
   remember="The structures measured at NE-CAT explain how our cells detect infection, how they dispose of proteins that cause cancer, how enzymes work in places that are hard to reach, how a pill holds a virus still, and how a cell cleans up after sugar.",
-  closing="The guide {guide:ride} shows how a crystal like these reaches the beam in the first place.",
+  closing="The guide {guide:ride} shows how a crystal like these reaches the beam in the first place, and the guide {guide:why} why structures are still measured now that computers can predict them.",
   classroom=["Why is DNA outside the nucleus a sign that something is wrong?",
              "A RAS protein stuck in the on position escapes LZTR1. Why does that make it more dangerous?",
              "Why are proteins that live in membranes hard to grow into crystals?",

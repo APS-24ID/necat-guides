@@ -52,7 +52,7 @@ PROT=dict(key='prot',title='What Is a Protein?',name='What is a protein?',kicker
     items=[('fig','pr_jobs')]),
   ],
   remember="A protein is a chain of amino acids that folds into one particular shape, and the shape is what lets it do its job. To understand a protein, or to design a medicine that acts on it, we need to see that shape.",
-  closing='How can anyone see a shape this small? Go on to the guide {guide:see}. The protein first has to be grown into a crystal, and the guide {guide:grow} shows how that is done. For much more about proteins and what they do, visit <a href="https://pdb101.rcsb.org/" target="_blank" rel="noopener">PDB-101</a>, the teaching site of the Protein Data Bank.',
+  closing='How can anyone see a shape this small? Go on to the guide {guide:see}. The protein first has to be grown into a crystal, and the guide {guide:grow} shows how that is done. Why measure at all, now that computers can predict shapes? The guide {guide:why} explains. For much more about proteins and what they do, visit <a href="https://pdb101.rcsb.org/" target="_blank" rel="noopener">PDB-101</a>, the teaching site of the Protein Data Bank.',
   classroom=["There are 20 kinds of amino acid. How many different chains of just three links can be made? What does that suggest about chains of 153?",
              "An egg white turns solid and white when it is cooked, and stays that way when it cools. What has happened to its proteins?",
              "Why would a whale need more myoglobin in its muscles than a person does?",
@@ -61,4 +61,4 @@ PROT=dict(key='prot',title='What Is a Protein?',name='What is a protein?',kicker
   further='')
 # the first guide of series 4, after every guide of the earlier series
 G.append(PROT)
-UPDATED['prot']='November 20, 2026'
+UPDATED['prot']='December 5, 2026'

@@ -2,6 +2,11 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.14 — 2026-12-05
+
+- New guide: **Why do we still measure protein structures?** A five-minute guide to the three main routes to a protein's structure — X-ray crystallography, cryo-electron microscopy and computer prediction — what each does best, where each falls short and is improving, and how they now work together. It also names the other methods that add to them: NMR, small-angle X-ray scattering and mass spectrometry.
+- *How MX works*, *What is a protein?* and *What has been found at NE-CAT?* now link to it.
+
 ## 1.13 — 2026-12-05
 
 - New guide: **Counting photons: inside the detector**, the in-depth companion to *How does an X-ray detector work?* What happens between an X-ray entering the EIGER2 XE 16M of 24-ID-C and a counter going up by one: how much of the beam the silicon stops, the charge one photon frees and how it is shared between pixels, the two thresholds, the counters and how they are read without a pause, counting losses at high rates, the counting statistics that set the noise in every spot, and how far apart the spots land. With equations.
