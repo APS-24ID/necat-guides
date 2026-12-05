@@ -1,0 +1,1039 @@
+<!doctype html>
+<!-- Copyright (c) 2026 NE-CAT, Cornell University. Released under the MIT License: https://github.com/APS-24ID/necat-guides/blob/main/LICENSE -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="What happens between an X-ray entering the detector and a counter going up by one, and what it means for the data: how much of the beam is caught, charge sharing and the threshold, count rates, counting statistics, and the choice of detector distance.">
+<meta name="author" content="NE-CAT, Cornell University">
+<link rel="canonical" href="https://aps-24id.github.io/necat-guides/detector.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NE-CAT beamline guides">
+<meta property="og:title" content="Counting photons: inside the detector">
+<meta property="og:description" content="What happens between an X-ray entering the detector and a counter going up by one, and what it means for the data: how much of the beam is caught, charge sharing and the threshold, count rates, counting statistics, and the choice of detector distance.">
+<meta property="og:url" content="https://aps-24id.github.io/necat-guides/detector.html">
+<meta property="og:image" content="https://aps-24id.github.io/necat-guides/og/det.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opening figure of the guide “Counting photons: inside the detector”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Counting Photons: Inside the Detector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Patrick+Hand&family=Noto+Sans+Math&display=swap">
+<style>
+/* Three linked guides share this sheet. Layout: a comic album page. One reading column (~66ch); figures are inked panels up to 980px wide with yellow narration boxes; equations sit on ruled cards with a symbol-by-symbol reading. Single light theme by design (ligne claire is a paper style). */
+:root{
+  --paper:#fffdf6; --ink:#1b1b1b; --muted:#55575c; --sky:#dcecf5; --cap:#ffe98a;
+  --red:#d8412f; --blue:#2f6db5; --orange:#ee8a2b; --green:#5aa469; --card:#ffffff; --rule:#1b1b1b;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-hand:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive;
+  --f-math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+.wrap{max-width:980px;margin:0 auto}
+.prose{max-width:66ch;margin:0 auto}
+.prose>*+*{margin-top:1em}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(2.3rem,6.4vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:750}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+math{font-family:var(--f-math);font-size:1.06em}
+mi[mathvariant="bold"],mi[mathvariant="bold-italic"]{font-weight:700}
+.hero{padding-block:44px 20px;display:grid;gap:20px}
+.kicker{font-family:var(--f-hand);font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;background:var(--cap);border:2.5px solid var(--ink);padding:2px 12px;justify-self:start}
+.lede{font-size:1.22rem;line-height:1.5;max-width:62ch}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:1.05rem}
+.chain a{color:var(--ink);text-decoration:none;background:var(--card);border:2.5px solid var(--ink);padding:2px 12px}
+.chain a:hover,.chain a:focus-visible{background:var(--cap);outline:none}
+section{padding-block:52px 4px;display:grid;gap:22px}
+.sec-head{display:grid;gap:12px}
+.stepno{font-family:var(--f-display);font-weight:800;font-size:1.05rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--red);color:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
+.panel{display:grid;gap:12px}
+.panel canvas{width:100%;display:block;border:3px solid var(--ink);background:var(--sky)}
+.figcap{font-size:.93rem;color:var(--muted);line-height:1.45;max-width:78ch}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px;align-items:end;background:var(--card);border:2.5px solid var(--ink);padding:12px 14px}
+.ctl{display:grid;gap:2px;min-width:0}
+.ctl label{font-family:var(--f-hand);font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.ctl label output{font-weight:700;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--red)}
+input[type=number],select{width:100%;font-family:var(--f-hand);font-size:1.1rem;padding:4px 8px;border:2.5px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font-family:var(--f-hand);font-size:1.02rem;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;padding:2px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--cap)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ro{background:var(--cap);border:2.5px solid var(--ink);padding:6px 12px;min-width:0}
+.ro .k{font-family:var(--f-hand);font-size:.95rem;letter-spacing:.04em}
+.ro .v{font-family:var(--f-display);font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--f-hand);font-size:1rem}
+.key i{display:inline-block;width:16px;height:12px;border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+/* equation cards */
+.eqcard{background:var(--card);border:2.5px solid var(--ink);max-width:78ch;margin-inline:auto;width:100%;min-width:0}
+.eqcard .tag{font-family:var(--f-hand);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;background:var(--ink);color:var(--paper);padding:2px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.eqcard .eqn{padding:14px 14px 10px;overflow-x:auto;font-size:1.12rem;border-bottom:2px dashed var(--ink)}
+.eqcard .body{padding:12px 14px 14px;display:grid;gap:10px;font-size:.96rem;line-height:1.5}
+.read{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.read dt{font-weight:600;white-space:nowrap}
+.read dd{margin:0;min-width:0}
+.says b,.num b{font-family:var(--f-hand);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:1rem;background:var(--cap);border:2px solid var(--ink);padding:0 6px;margin-right:6px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding-top:10px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar label{font-family:var(--f-hand);font-size:1.02rem;background:var(--cap);border:2.5px solid var(--ink);padding:1px 8px;display:flex;align-items:center;gap:8px;max-width:100%}
+.bar select{width:auto;max-width:100%;border:0;background:transparent;padding:2px 4px;font-size:1.02rem}
+.using{font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;background:var(--card);border:2.5px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:4px 12px}
+.tblwrap{overflow-x:auto;border:2.5px solid var(--ink);background:var(--card)}
+table.settings{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem;line-height:1.35;font-variant-numeric:tabular-nums}
+table.settings th,table.settings td{border:1.5px solid var(--ink);padding:5px 10px;text-align:left;vertical-align:top}
+table.settings thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;background:var(--ink);color:var(--paper)}
+table.settings tbody th{font-weight:600;background:var(--paper)}
+table.settings .on{background:var(--cap)}
+table.settings thead th.on{background:var(--red);color:#fff}
+.notes{font-size:.9rem;color:var(--muted);line-height:1.45;max-width:78ch;margin-inline:auto;width:100%}
+.notes p+p{margin-top:.5em}
+ul.refs{padding-left:1.2em;margin:0}
+ul.refs li+li{margin-top:.4em}
+@media (max-width:520px){body{font-size:17px}.read{grid-template-columns:1fr}.read dt{margin-top:4px}}
+
+.here{display:block;font-family:var(--f-hand);font-size:1.12rem;line-height:1.4;background:var(--card);border:2.5px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:6px 14px}
+.remember{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.3}
+.classroom{border:2.5px solid var(--ink);background:var(--card);padding:8px 14px;margin-top:8px}
+.classroom summary{font-family:var(--f-hand);font-size:1.15rem;cursor:pointer}
+.classroom ul{margin:8px 0 4px;padding-left:1.2em;display:grid;gap:6px}
+.btns button[aria-pressed="true"]{background:var(--red);color:#fff}
+.level.lv-intro{background:var(--cap)}
+.level.lv-depth{background:var(--ink);color:var(--paper)}
+.level{font-family:var(--f-hand);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);padding:0 8px;background:var(--paper)}
+details.eqcard>summary{cursor:pointer;list-style:none}
+details.eqcard>summary::-webkit-details-marker{display:none}
+details.eqcard>summary .eqno{white-space:nowrap}
+details.eqcard>summary::after{content:"+ show";background:var(--cap);color:var(--ink);padding:0 8px;margin-left:auto;white-space:nowrap}
+details.eqcard[open]>summary::after{content:"\2212  hide"}
+details.eqcard>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details.eqcard:not([open]) .eqn{display:none}
+.eqgroup{display:grid;gap:8px;max-width:78ch;margin-inline:auto;width:100%;min-width:0}
+.eqlabel{font-family:var(--f-hand);font-size:1.05rem}
+.guides{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:1.05rem}
+.guides span.lbl{text-transform:uppercase;letter-spacing:.06em}
+.guides a{color:var(--ink);text-decoration:none;background:var(--card);border:2.5px solid var(--ink);padding:2px 12px}
+.guides a[aria-current="page"]{background:var(--red);color:#fff}
+.guides a:hover,.guides a:focus-visible{background:var(--cap);color:var(--ink)}
+table.rules{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.rules th,table.rules td{border:1.5px solid var(--ink);padding:5px 10px;text-align:right}
+table.rules th:first-child,table.rules td:first-child{text-align:left}
+table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;background:var(--ink);color:var(--paper)}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="bar"><button id="eqAll" aria-pressed="false">Open all equations</button><button id="motionBtn" aria-pressed="false">Pause motion</button></div>
+  <header class="hero">
+    <div class="kicker">NE-CAT guides · the detector</div>
+    <h1>Counting photons: inside the detector</h1>
+    <p class="lede">The detector on 24-ID-C is an EIGER2 XE 16M, made by DECTRIS. It does not measure brightness. It counts X-ray photons, one at a time, in each of its 16 million pixels. This guide follows a photon through that detector, from the moment it enters the sensor to the moment a counter goes up by one, and explains what that way of working means for the data: how much of the beam is caught, how fast it can be counted, where the noise comes from, and how the distance to the crystal is chosen. The numbers are those of the EIGER2 XE 16M throughout.</p>
+    <p class="lede" style="font-size:1.05rem">Each section has a plain explanation and a figure you can adjust. The equations are folded away under the figures. Open any of them, or all of them with the button at the top, if you want the detail. Short on time? <a class="guidelink" data-guide="detintro" href="detector-intro.html">How does an X-ray detector work?</a> is the five-minute version, with no equations.</p>
+    <div class="panel">
+      <canvas id="detHeroCv" aria-label="Animation of the detector in cross-section, with its three layers labeled: the silicon sensor on top, a row of bump bonds, one for each pixel, and the readout chip below. X-rays arrive from above at a slant, fanning out from the crystal, each is absorbed with a flash in the silicon and makes a cloud of charge that drifts down to one pixel, and the counter under that pixel goes up by one"></canvas>
+      <div class="figcap">The detector in cross-section. It has three layers. On top is the silicon sensor, where each X-ray is absorbed and frees a cloud of charge. Below it is a readout chip, an ASIC, with a counting circuit for each pixel. Between the two are the bump bonds: one small ball of indium solder, which melts at a low temperature, for each pixel, and which carries that pixel's charge down to its circuit. The X-rays fan out from the crystal, so they meet the detector at a slant everywhere but at its center. The flash marks the place where one is absorbed. The cloud drifts to the pixel below, and that pixel's counter goes up by one. The layers are not drawn to scale: the sensor is 450 µm thick and the bumps are a small fraction of that.</div>
+    </div>
+    <nav class="guides" aria-label="Back to the list of guides"><a class="homelink" href="index.html">← Home</a><span class="lbl">Series 2 · The beamline</span><span class="level lv-depth">In depth</span></nav>
+    <nav class="chain" aria-label="Sections"><a href="#modules">1 Modules</a><a href="#sensor">2 Sensor</a><a href="#charge">3 Charge</a><a href="#rate">4 Counting</a><a href="#noise">5 Noise</a><a href="#image">6 Images</a><a href="#geometry">7 Geometry</a><a href="#numbers">8 Numbers</a></nav>
+  </header>
+
+  <section id="modules">
+    <div class="sec-head prose">
+      <div class="stepno">1</div>
+      <h2>A big detector is built from small ones</h2>
+      <p>The sensitive face of the EIGER2 XE 16M is 311 by 327 mm, about a foot square. Silicon sensors and readout chips cannot be made that large. So the detector is built from 32 identical modules, four across and eight down, set side by side as tiles are set on a wall.</p>
+      <p>Each module is a complete small detector, 77.1 by 38.4 mm. On top is one piece of silicon, the sensor. Beneath it are eight readout chips, in two rows of four. Each chip has the counting circuits for 256 by 256 pixels, so a module has 1,024 by 512 circuits, and a bump bond of indium solder joins each one to its pixel of the sensor. A chip has no wiring on three of its sides, so it can sit close against its neighbors there. Its fourth side, on a long edge of the module, carries the fine wires that take the counts out.</p>
+      <p>The chips of a module do not quite meet, and no circuit lies under the join. The sensor covers it with larger pixels. The pixels along the edge of a chip are 150 µm long in place of 75, so that they reach over the join. Each still has one circuit and gives one count, from twice the area. Software then divides that count between two pixels of normal size in the image. One of the two lies over the join, where no circuit is, and is called a virtual pixel. This is how a module of 1,024 columns of circuits comes to 1,028 columns in the image. The division can be switched off. A spot that lands on the edge of a chip is therefore measured a little more coarsely than one in the middle.</p>
+      <p>The modules are mounted on a plate cooled by water, which holds them near room temperature. They cannot quite touch. The gaps between them, 12 pixels wide between columns and 38 between rows, count nothing. In every image they are masked regions: their pixels carry a marker in place of a count, and software leaves them out.</p>
+      <p>This gives the detector two pixel counts. An image has 4,148 by 4,362 places for a number, and that includes the masked regions. The pixels that count are 32 modules of 1,024 by 512 circuits, 16.8 million, the 16M of the detector's name.</p>
+      <p>A spot that falls on a masked region is not recorded in that image. Usually the same reflection, or one that the symmetry of the crystal makes equal to it, is recorded somewhere else on the detector at another angle of the crystal.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qModCv" aria-label="Animation with controls: the front of the detector, with its 32 modules in four columns and eight rows and the gaps between them. Buttons zoom in by steps: to one module, with the outlines of the eight readout chips beneath its silicon and the wire bonds along its two long edges, then to one chip, then to a few pixels where two chips meet, each with its bump bond and with wider pixels along the join"></canvas>
+      <div class="controls">
+        <div class="btns" style="grid-column:1/-1"><button id="qM0" aria-pressed="true">The whole detector</button><button id="qM1" aria-pressed="false">One module</button><button id="qM2" aria-pressed="false">One readout chip</button><button id="qM3" aria-pressed="false">Pixels at the edge of a chip</button></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">In view</div><div class="v" id="qMw">–</div></div>
+        <div class="ro"><div class="k">Size</div><div class="v" id="qMs">–</div></div>
+        <div class="ro"><div class="k">Pixels</div><div class="v" id="qMp">–</div></div>
+        <div class="ro"><div class="k">How many in the detector</div><div class="v" id="qMn">–</div></div>
+      </div>
+      <div class="figcap">The detector seen from the front, as the X-rays meet it, at four magnifications. The whole detector is 32 modules, with a masked gap between each and the next. One module is a single piece of silicon; the dashed lines show the eight readout chips beneath it, and the grey strips on its long edges are the edges of those chips, where fine wires carry the counts away. One chip serves 256 by 256 pixels (every eighth line between pixels is drawn). The last step looks at the place where two chips meet. The pixels appear, each 75 µm square, with a circle for the bump bond beneath it. The two columns next to the join are twice as wide. The hatched half of each lies over the join and has no circuit of its own: it is the virtual pixel that software fills in the image. The pixels are not cut into the silicon: the dashed lines mark the area that each bump bond collects from. The sizes are to scale. The wire-bond strips are schematic.</div>
+    </div>
+  </section>
+
+  <section id="sensor">
+    <div class="sec-head prose">
+      <div class="stepno">2</div>
+      <h2>A slab of silicon stops the X-ray</h2>
+      <p>The front of the EIGER2 XE 16M is a layer of very pure silicon, 450 µm thick. In front of it is a foil of aluminum-coated plastic, 12 µm thick, which protects the sensors from moisture, dust and touch.</p>
+      <p>A photon that is absorbed in the silicon gives up all its energy to it. One that passes through is not seen at all. So the first number that matters is the share that is stopped.</p>
+      <p>Silicon absorbs X-rays of low energy well and those of high energy poorly. At 8 keV almost nothing gets through. At 12.662 keV, the energy most used at NE-CAT, about four photons in five are stopped. By 20 keV it is only a third.</p>
+      <p>For work at high energies DECTRIS joins the same electronics to a sensor of cadmium telluride, a much heavier material that still stops nearly everything at 30 keV. The detector on 24-ID-C has the silicon sensor.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qQeCv" aria-label="Interactive: a graph of the share of X-rays stopped by a silicon sensor 450 microns thick, against photon energy from 5 to 30 keV. It falls from nearly all at low energy to about one in ten at 30 keV. A slider moves a marker along the curve"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label for="qE">Photon energy <output id="qEO">12.66 keV</output></label><input id="qE" type="range" min="6" max="30" step="0.02" value="12.66"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Stopped in the sensor</div><div class="v" id="qQ">–</div></div>
+        <div class="ro"><div class="k">Absorption length in silicon</div><div class="v" id="qL">–</div></div>
+      </div>
+      <div class="figcap">The share of the X-rays that a 450 µm silicon sensor stops, against their energy. The absorption length is the depth at which 63% have been absorbed. Photoelectric absorption only, from the xraylib library. The thin layers on the front of a real sensor take away a little at the lowest energies.</div>
+    </div>
+    <div class="eqgroup">
+      <div class="eqlabel">The math, if you want it</div>
+    <details class="eqcard" id="eq-q_qe">
+      <summary class="tag"><span class="eqno">Equation 2.1</span><span class="eqtitle">How much of the beam the sensor stops</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\eta(E)=1-e^{-\mu(E)\,t}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span></dt><dd>The quantum efficiency: the fraction of the photons reaching the sensor that are absorbed in it.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu(E)</annotation></semantics></math></span></dt><dd>The absorption coefficient of the sensor material at photon energy E.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span></dt><dd>The thickness of the sensor.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>A photon is detected only if it is absorbed in the sensor. The chance falls off exponentially with thickness, so the fraction stopped is one minus that. Absorption in silicon falls steeply as the energy rises, roughly as the cube of the energy, which is why a silicon sensor suits 6 to 15 keV well and 25 keV poorly.</p>
+        <p class="num"><b>In numbers</b>Silicon, 450 µm thick: at 12.662 keV μ = 38.3 cm<sup>−1</sup> and η = 82%. At 8 keV η is over 99%, and at 20 keV it is 35%.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section id="charge">
+    <div class="sec-head prose">
+      <div class="stepno">3</div>
+      <h2>From one photon to a pulse of charge</h2>
+      <p>The energy of the absorbed photon ends up freeing electrons in the silicon. It takes 3.62 eV on average to free one, so a 12.662 keV photon frees about 3,500, and leaves as many positive holes behind.</p>
+      <p>A voltage across the sensor, positive on the face the X-rays enter, pulls the two kinds of charge apart. The electrons go to the front face. The holes drift to the pixels, in a few tens of nanoseconds, and it is the holes that each pixel of the EIGER2 collects.</p>
+      <p>On the way the cloud of holes spreads sideways by diffusion. The farther it has to drift, the wider it gets: a few microns for a photon absorbed deep in the sensor, and something like ten for one absorbed at the front face. A photon that lands near the border between two pixels has its charge divided between them.</p>
+      <p>Each pixel of the EIGER2 compares the pulse it receives with two thresholds, and keeps a separate count for each.</p>
+      <p><b>The lower threshold</b> decides what is a photon. It is normally set at half the photon energy. A divided photon is then counted by the pixel that got the larger share and by no other. Set lower, both neighbors can count it. Set higher, a photon divided evenly is lost. The detector sets this threshold itself when it is told the energy of the beam, which is why it has to be told whenever the energy changes. The manufacturer advises keeping it between 50% and 80% of the photon energy, and raising it only when fluorescence from the sample has to be kept out.</p>
+      <p><b>The upper threshold</b> is set above the photon energy, at 1.3 times it unless changed. A pulse that crosses it is too large to be one photon of the beam. It is a photon of higher energy, such as a harmonic of the beam that the mirrors did not remove, or a cosmic ray. Taking the upper count from the lower one, pixel by pixel, leaves only the pulses that fell between the two thresholds. The detector can deliver either count, both, or that difference.</p>
+      <p>Both thresholds can be set anywhere from 3.5 to 30 keV. The lower limit matters at the bottom of the range of 24-ID-C. At 6 keV, half the photon energy is 3 keV, which is below what the detector can set, so the lower threshold sits at 3.5 keV, or 58%.</p>
+      <p>With the detector's current data stream, both counts are delivered at the full frame rate. This guide takes both thresholds to be in use on 24-ID-C.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qShareCv" aria-label="Animation with controls: two neighboring pixels of the sensor in cross-section, with positive voltage on the front face. An X-ray is absorbed in the silicon and frees two kinds of charge. The electrons, drawn as filled dots, drift up to the front face, and the holes, drawn as open circles, drift down to the pixels, each cloud widening as it goes. Bars show the share of the holes each pixel collects, against two dashed lines, the lower and the upper threshold. A small drawing beside it shows the same two pixels in their true proportions, three times as deep as they are wide. Sliders set where the X-ray lands, how deep it is absorbed and the lower threshold, and buttons choose a photon of the beam energy or one of three times that energy"></canvas>
+      <div class="controls">
+        <div class="btns" style="grid-column:1/-1"><button id="qE1" aria-pressed="true">A photon of the beam</button><button id="qE3" aria-pressed="false">A photon of three times the energy</button></div>
+        <div class="ctl"><label for="qX">Where the photon lands, from the border <output id="qXO">20 µm left</output></label><input id="qX" type="range" min="-37" max="37" step="1" value="-20"></div>
+        <div class="ctl"><label for="qZ">How deep it is absorbed <output id="qZO">120 µm below the front face</output></label><input id="qZ" type="range" min="10" max="440" step="5" value="120"></div>
+        <div class="ctl"><label for="qTh">Lower threshold <output id="qThO">50% of the photon energy</output></label><input id="qTh" type="range" min="20" max="90" step="1" value="50"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Left pixel collects</div><div class="v" id="qLft">–</div></div>
+        <div class="ro"><div class="k">Right pixel collects</div><div class="v" id="qRgt">–</div></div>
+        <div class="ro"><div class="k">Width of the cloud at the pixels</div><div class="v" id="qSg">–</div></div>
+        <div class="ro"><div class="k">The lower threshold counts it</div><div class="v" id="qCnt">–</div></div>
+        <div class="ro"><div class="k">The upper threshold counts it</div><div class="v" id="qUp">–</div></div>
+        <div class="ro"><div class="k">Left in the difference image</div><div class="v" id="qDif">–</div></div>
+      </div>
+      <div class="figcap">Two pixels side by side, with the border between them in the middle. The front face of the sensor is held at a positive voltage, which sets up an electric field through the silicon. When the X-ray is absorbed it frees electrons and holes in equal numbers. The field pulls them apart: the electrons, the filled dots, go up to the front face, and the holes, the open circles, drift down to the pixels. It is the holes that the pixels collect. Each cloud widens as it drifts, by diffusion, so a photon absorbed near the front face reaches the pixels as a wider cloud than one absorbed deep in the silicon. Move the depth slider to see it. Each bar is the share of the holes that one pixel collects, as a percentage of one photon of the beam. The red line is the lower threshold and the purple line is the upper one, fixed here at 130%. Leave the lower threshold at 50% and move the photon across the border: it is always counted exactly once. Lower the threshold and photons near the border are counted twice. Raise it and they are lost. Then choose the photon of three times the energy, which stands for a harmonic in the beam. Away from the border it crosses both thresholds, and the difference image drops it. Near the border its charge is divided, one share can land between the thresholds, and it slips through. The large drawing is squashed: the sensor is really six times as thick as a pixel is wide. The small drawing on the right shows the true proportions, and how narrow the paths of the charge are. One photon of the beam frees about 3,500 electrons and as many holes; the figure draws forty of each. The cloud is given a width of 10 µm after drifting the whole thickness, which is a typical value and not a specification of this detector, and the motion is slowed tens of millions of times.</div>
+    </div>
+    <div class="eqgroup">
+      <div class="eqlabel">The math, if you want it</div>
+    <details class="eqcard" id="eq-q_pairs">
+      <summary class="tag"><span class="eqno">Equation 3.1</span><span class="eqtitle">The charge from one photon</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo>=</mo><mfrac><mi>E</mi><mi>ε</mi></mfrac><mspace width="2em"/><mspace width="2em"/><msub><mi>ε</mi><mtext>Si</mtext></msub><mo>=</mo><mn>3.62</mn><mtext> eV</mtext></mrow><annotation encoding="application/x-tex">N=\frac{E}{\varepsilon}\qquad\qquad \varepsilon_{\text{Si}}=3.62\ \text{eV}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span></dt><dd>The number of electrons freed in the sensor, each leaving a positive hole behind.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span></dt><dd>The energy of the absorbed photon.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span></dt><dd>The average energy needed to free one electron. For silicon it is 3.62 eV.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>The charge is in proportion to the energy of the photon. That is what lets a threshold tell a photon of the beam energy from noise, from fluorescence of the air, and from fluorescence of the sample below half the beam energy.</p>
+        <p class="num"><b>In numbers</b>A 12.662 keV photon frees about 3,500 electrons, a charge of 0.56 femtocoulombs. A threshold at half the photon energy is a threshold at about 1,750 electrons.</p>
+      </div>
+    </details>
+    <details class="eqcard" id="eq-q_share">
+      <summary class="tag"><span class="eqno">Equation 3.2</span><span class="eqtitle">Sharing a photon between two pixels</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mtext>right</mtext></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo fence="true">[</mo><mn>1</mn><mo>+</mo><mi mathvariant="normal">erf</mi><mo>⁡</mo><mspace width="0.17em"></mspace><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>x</mi><mrow><mi>σ</mi><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo fence="true">)</mo></mrow><mo fence="true">]</mo></mrow><mspace width="2em"/><mspace width="2em"/><msub><mi>f</mi><mtext>left</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mtext>right</mtext></msub></mrow><annotation encoding="application/x-tex">f_{\text{right}}=\tfrac12\left[1+\operatorname{erf}\!\left(\frac{x}{\sigma\sqrt2}\right)\right]\qquad\qquad f_{\text{left}}=1-f_{\text{right}}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></dt><dd>The distance of the photon from the border between the two pixels, counted positive to the right.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span></dt><dd>The width of the cloud of charge when it reaches the pixels. It grows as the square root of the distance the cloud has drifted.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span></dt><dd>The fraction of the charge that each pixel collects.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>The cloud is taken as a Gaussian, and the border cuts it in two. With the threshold at half, exactly one of the two fractions is above it wherever the photon lands, so every photon is counted once. This is the reason for the half-energy threshold. Near a corner the charge is split four ways and a little is lost, which the detector's calibration allows for.</p>
+        <p class="num"><b>In numbers</b>With σ = 10 µm, the value the figure uses for a cloud that has drifted the whole thickness: a photon 10 µm to the right of the border gives 84% to the right pixel and 16% to the left. Only photons within about 10 µm of a border are shared appreciably, which is about a quarter of a pixel's width in each direction, and almost half of its area. A cloud that has drifted half the thickness is 7 µm wide.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section id="rate">
+    <div class="sec-head prose">
+      <div class="stepno">4</div>
+      <h2>Counting fast, and where it stops</h2>
+      <p>Each pixel of the sensor is joined by a small ball of indium solder, called a bump bond, to its own amplifier, comparator and counter in a chip beneath it. Indium solders melt at a low temperature: the two parts are joined gently enough that neither the sensor nor the chip is harmed, and the joint stays sound when the detector is cooled. The chip is designed for this one job, and is called an ASIC, an application-specific integrated circuit. A detector built this way, with the sensor and the electronics made separately and joined pixel by pixel, is called a hybrid pixel detector.</p>
+      <p>The readout is not one chip but many. Each chip serves 256 by 256 pixels, each module of the sensor sits on eight chips, and the 32 modules of the EIGER2 XE 16M sit on 256 chips in all. The first figure below shows what is in one pixel's share of a chip.</p>
+      <p>A pulse takes time to rise and fall. If a second photon arrives in the same pixel before the first pulse has dropped back below the threshold, the two merge, and a simple counter would count them as one. So at high rates the count falls behind the truth.</p>
+      <p>The loss is predictable, and the detector corrects for it. DECTRIS measures how the counted rate of a pixel depends on the true rate, and the detector reads that curve backwards: from the counts in a frame and the length of the frame it works out the rate that must have arrived. Where the curve becomes too flat to read backwards, the pixel is marked as overloaded. The curve is the maker's own measurement. The one drawn in the second figure below is the textbook formula for a counter of this kind, and shows the shape only. The EIGER2 also looks at a long pulse again after the time one photon's pulse would take, and counts once more if the pulse is still over the threshold. DECTRIS calls this instant retrigger. It means that two merged photons are counted as two, and it pushes the usable range further. Counting of this kind is called non-paralyzable: however fast the photons come, the count keeps rising. The first generation of these detectors, which includes the EIGER 16M on 24-ID-E, has no retrigger. There a pixel flooded with photons sees one unbroken pulse and stops counting altogether.</p>
+      <p>The EIGER2 XE 16M is rated to 1.7 billion photons a second on each square millimeter, which is about 10 million in each pixel. That figure is for the harder end of the range: the limit falls with the photon energy, and the makers report it as low as about 4 million in each pixel below 10 keV, which includes the bottom of the range of 24-ID-C. Beyond the limit the correction can no longer be trusted, and a spot that bright calls for less beam.</p>
+      <p>Counting almost never stops. Each threshold has two counters in every pixel. The detector works in short frames. When a frame ends, the pixel switches to the second counter while the first is read out, so only 100 ns are lost between frames. That 100 ns is the gap between frames, and is not the 80 ns a pixel is blind after a count. One counter holds up to 65,535 counts. For a long exposure the detector takes many frames and adds them up into one image, so a pixel never overflows. The EIGER2 XE 16M can deliver 560 frames a second in this way.</p>
+      <p>It can go faster, up to 1,000 frames a second, by reading only the first 8 bits of each counter. A counter then holds only 255 counts, and starts again from zero without warning if it gets more. So the fastest rates suit weak signals only.</p>
+      <p>Only the brightest spots come anywhere near the limit. In the simple model of the figure, a spot that puts 100,000 photons a second into its brightest pixel loses a little under 1% before correction.</p>
+      <p>One thing the detector cannot count is the direct beam. The manufacturer warns that it will damage the pixels it strikes. This is the job of the beamstop, which sits just behind the crystal, as the guide <a class="guidelink" data-guide="walk" href="how-necat-works-intro.html">A walk down the beamline</a> shows.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qAsicCv" aria-label="Animation with controls: on the left, one readout chip drawn as a grid of pixel cells with one cell picked out. On the right, the circuit in that cell: the charge arrives from the bump bond, an amplifier turns it into a pulse, shown as on an oscilloscope with the lower and upper thresholds drawn across it, two comparators test the pulse against the thresholds, and each feeds a pair of counters. Buttons choose one photon, two photons close together, or no photon"></canvas>
+      <div class="controls">
+        <div class="btns" style="grid-column:1/-1"><button id="qA1" aria-pressed="true">One photon</button><button id="qA2" aria-pressed="false">Two photons close together</button><button id="qA0" aria-pressed="false">No photon, only noise</button></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">What happens</div><div class="v" id="qAs">–</div></div>
+      </div>
+      <div class="figcap">What is in the readout chip. Left: one chip, with a cell for each of its 256 by 256 pixels (the drawing shows far fewer). Right: the circuit inside one cell, which is no larger than the pixel above it. The charge arrives through the bump bond. An amplifier turns it into a pulse whose height is in proportion to the charge, and so to the energy of the photon. Two comparators watch the pulse, one for each threshold, and each drives its own counters. A counter goes up when the pulse rises through its threshold. With two photons close together the pulses merge into one long one. The circuit looks again one pulse-length after each count, finds the pulse still over the threshold, and counts a second time: this is the instant retrigger. Each threshold has two counters. One counts while the other is read out, and they change places at the end of each frame, here after every third pulse. The pulse shape, the times and the three pulses to a frame are schematic. The upper threshold is not crossed in any of the three cases; the figure in the section before shows when it is.</div>
+    </div>
+    <div class="panel">
+      <canvas id="qRateCv" aria-label="Interactive: a graph of the rate a pixel counts against the rate at which X-rays arrive, on scales from ten thousand to a hundred million a second. The curve follows the straight line of perfect counting at low rates and bends below it at high rates. A slider moves a marker along it"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label for="qN">X-rays arriving at one pixel <output id="qNO">1.0 million per second</output></label><input id="qN" type="range" min="4" max="8" step="0.01" value="6"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Counted, before correction</div><div class="v" id="qM">–</div></div>
+        <div class="ro"><div class="k">Lost, before correction</div><div class="v" id="qLoss">–</div></div>
+      </div>
+      <div class="figcap">The dashed line is a pixel that counts every photon. The blue curve is a pixel that is blind for 80 ns after each count. The red line marks the vertical gap between them. The curve is the textbook formula, not the correction the detector applies, which comes from the maker's measurements. The dead time of a pixel is chosen for illustration. DECTRIS rates the detector to 1.7 billion photons a second on each square millimeter, about 10 million in each pixel, after its own correction.</div>
+    </div>
+    <div class="eqgroup">
+      <div class="eqlabel">The math, if you want it</div>
+    <details class="eqcard" id="eq-q_dead">
+      <summary class="tag"><span class="eqno">Equation 4.1</span><span class="eqtitle">Counts lost at high rates</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>n</mi><mtext> </mtext><mi>τ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">m=\frac{n}{1+n\,\tau}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span></dt><dd>The true rate: photons arriving at one pixel each second.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span></dt><dd>The rate the pixel counts.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span></dt><dd>The dead time of a pixel: how long it is blind after each count.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>After each count the pixel cannot register another for a time τ. The fraction of the time it spends blind is mτ, and the photons arriving then are missed. Solving for m gives this form, which is the rule for a non-paralyzable counter: the counted rate keeps rising with the true rate and levels off at 1/τ. Because the loss is a known function of the rate, it can be corrected. The detector does not use this formula but a curve measured by its maker, which serves the same purpose, up to the point where the curve becomes too flat to invert reliably.</p>
+        <p class="num"><b>In numbers</b>With τ = 80 ns, chosen for illustration: at 100,000 photons a second 0.8% are lost, at 1 million 7%, and at 10 million 44%. The counted rate can never pass 1/τ, here 12.5 million a second.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section id="noise">
+    <div class="sec-head prose">
+      <div class="stepno">5</div>
+      <h2>The only noise is the counting itself</h2>
+      <p>A counting detector adds almost no noise of its own. There is no dark signal to subtract and no noise from reading the image out, and a pixel that received no photons reads zero or close to it. What is left is small: a count every few hours in a pixel from natural background, and a residual unevenness between pixels, which the makers put at a few parts in a thousand and which begins to matter only once a pixel holds some tens of thousands of counts.</p>
+      <p>What remains is the randomness of the photons themselves. A perfectly steady beam does not deliver its photons at even intervals. Each one arrives at a moment of its own, with no regard for the others, like raindrops falling on a paving stone. Count the drops on one stone for a minute, then for another minute, and the two counts will differ, though the rain has not changed.</p>
+      <p>The size of that difference follows a simple rule. A spot that holds N photons on average holds N give or take the square root of N in any one measurement. This is called counting statistics, or Poisson statistics after the mathematician who worked it out, and the scatter is also known as shot noise. It applies to anything counted that arrives independently and at random: photons, raindrops, radioactive decays.</p>
+      <p>The square root has a useful consequence. More photons give a larger scatter, but a smaller one in proportion. A spot of 100 photons is uncertain by 10, which is 10%. A spot of 10,000 is uncertain by 100, which is 1%. To halve the error takes four times the photons. No detector can do better than this, because the scatter is in the light and not in the instrument.</p>
+      <p>Two consequences shape how data are collected. Weak spots can be measured down to the limit set by the background beneath them. And because reading out is free, a rotation can be cut into many thin images and added up later with nothing lost.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qPoisCv" aria-label="Interactive: sixty repeated measurements of the same spot, drawn as dots scattered about their average, with a shaded band one standard deviation wide. A slider sets the average number of X-rays in the spot from one to ten thousand"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label for="qMu">Average number of X-rays in the spot <output id="qMuO">100 X-rays</output></label><input id="qMu" type="range" min="0" max="4" step="0.01" value="2"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Typical scatter</div><div class="v" id="qSig">–</div></div>
+        <div class="ro"><div class="k">Scatter as a share of the count</div><div class="v" id="qRel">–</div></div>
+        <div class="ro"><div class="k">Signal to noise</div><div class="v" id="qSnr">–</div></div>
+      </div>
+      <div class="figcap">Each dot is one measurement of the same spot. The blue line is the average and the band is one square root of it to either side. About two thirds of the dots fall inside the band. The vertical scale is redrawn for each setting, so the band always looks the same width. Read its size from the numbers. At a few X-rays the counts are whole numbers that bunch toward zero and never fall below it, as real counts do.</div>
+    </div>
+    <div class="eqgroup">
+      <div class="eqlabel">The math, if you want it</div>
+    <details class="eqcard" id="eq-q_pois">
+      <summary class="tag"><span class="eqno">Equation 5.1</span><span class="eqtitle">The scatter in a count</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>N</mi></msub><mo>=</mo><msqrt><mi>N</mi></msqrt><mspace width="2em"/><mspace width="2em"/><mfrac><mi>N</mi><msub><mi>σ</mi><mi>N</mi></msub></mfrac><mo>=</mo><msqrt><mi>N</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma_N=\sqrt{N}\qquad\qquad \frac{N}{\sigma_N}=\sqrt{N}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span></dt><dd>The number of photons counted.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_N</annotation></semantics></math></span></dt><dd>The standard deviation of that count from one measurement to the next.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>Photons arrive independently of each other, and counts of independent events follow Poisson statistics, in which the variance equals the mean. So the signal-to-noise ratio of a count is its own square root. To halve the relative error takes four times the photons.</p>
+        <p class="num"><b>In numbers</b>100 photons: ±10, or 10%. 10,000 photons: ±100, or 1%.</p>
+      </div>
+    </details>
+    <details class="eqcard" id="eq-q_sum">
+      <summary class="tag"><span class="eqno">Equation 5.2</span><span class="eqtitle">A spot on a background</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>I</mi><msub><mi>σ</mi><mi>I</mi></msub></mfrac><mo>=</mo><mfrac><mi>S</mi><msqrt><mrow><mi>S</mi><mo>+</mo><mi>B</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{I}{\sigma_I}=\frac{S}{\sqrt{S+B}}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span></dt><dd>The photons in the spot that came from the reflection.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span></dt><dd>The background photons under the spot, from scatter by the solvent, the loop and the air.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi mathvariant="normal">/</mi><msub><mi>σ</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">I/\sigma_I</annotation></semantics></math></span></dt><dd>The signal-to-noise ratio of the measured intensity.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>Both the spot and the background under it fluctuate, and the fluctuations add. The sum assumes the background is well measured from the pixels around the spot. With so little noise from the detector, almost nothing else enters. A weak spot is limited by the background beneath it, so anything that lowers the background, such as a smaller beam, less liquid around the crystal or a thinner slice of rotation, down to about the width of a spot, improves it directly. The same sum holds whether the photons were recorded in one image or in ten, which is why fine slicing costs nothing.</p>
+        <p class="num"><b>In numbers</b>A spot of 100 photons on a background of 300: I/σ = 5. The same spot on a background of 30: I/σ = 8.8.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section id="image">
+    <div class="sec-head prose">
+      <div class="stepno">6</div>
+      <h2>From counts to an image, and off the detector</h2>
+      <p>The numbers in the counters are not quite the image that is saved. Three corrections are applied first, to every image, unless they are switched off.</p>
+      <p><b>Flat field.</b> No two pixels are exactly alike. One counts a few percent more than its neighbor from the same light. The manufacturer measures this for every pixel, at many energies and threshold settings, and the detector divides it out. The correction is worked out again whenever the energy or a threshold is changed.</p>
+      <p><b>Count rate.</b> The counts lost at high rates are put back, from the maker's measured curve, as described in step 4.</p>
+      <p><b>Pixel mask.</b> A few pixels do not work. The specification allows up to 0.05%, which is about 8,400 of them. They are marked in each image with the largest number the image can hold, so that software ignores them. Each threshold has its own list.</p>
+      <p>Then the image has to leave the detector. At 560 frames a second, images of 4,148 by 4,362 numbers, 16 bits each, come to about 20 gigabytes every second. The data go out over 16 optical fibers to a switch and a computer that controls the detector. That computer writes them as HDF5 files, a format made for large sets of numbers, and compresses them on the way. Diffraction images compress well, because most of their pixels hold zero or a few counts.</p>
+    </div>
+  </section>
+
+  <section id="geometry">
+    <div class="sec-head prose">
+      <div class="stepno">7</div>
+      <h2>Pixels, distance and what fits on the detector</h2>
+      <p>Each pixel is 75 µm square, and a photon is recorded in the pixel it lands in and in no other, apart from the sharing at the borders described in step 3. The image is as sharp as the pixels, near the center. Away from it the rays arrive at a slant, and a photon can travel sideways through the silicon before it is absorbed and be counted a pixel or more farther out than it entered. The processing software knows the geometry and allows for it. What the pixels are asked to resolve depends on how far away the detector is.</p>
+      <p>Close in, the detector takes in a wide cone of angles and records fine detail, as equation 8.1 in the guide <a class="guidelink" data-guide="overview" href="how-necat-works.html">How NE-CAT works</a> shows. Farther back the cone narrows, but the spots, which fan out from the crystal, land farther apart. A crystal with a large unit cell has closely spaced spots and needs that separation.</p>
+      <p>On 24-ID-C the EIGER2 XE 16M can be set between 150 and 1,200 mm from the sample. At 150 mm its edge reaches 1.25 Å at 12.662 keV. At 1,200 mm it reaches 7.6 Å.</p>
+    </div>
+    <div class="panel">
+      <canvas id="qGeoCv" aria-label="Interactive: the crystal, the rays that fan out from it, each labeled with its resolution, and the detector, seen from the side. The rays that land on the detector are drawn solid, and the detector can be dragged. One slider moves the detector from 150 to 1,200 millimeters away, and another sets the unit cell of the crystal"></canvas>
+      <div class="controls">
+        <div class="ctl"><label for="qD">Distance from the crystal to the detector <output id="qDO">300 mm</output></label><input id="qD" type="range" min="150" max="1200" step="5" value="300"></div>
+        <div class="ctl"><label for="qCell">Unit cell of the crystal <output id="qCellO">100 Å</output></label><input id="qCell" type="range" min="50" max="600" step="5" value="100"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Resolution at the edge of the detector</div><div class="v" id="qRes">–</div></div>
+        <div class="ro"><div class="k">Distance between neighboring spots</div><div class="v" id="qSep">–</div></div>
+        <div class="ro"><div class="k">Angle covered by one pixel</div><div class="v" id="qAng">–</div></div>
+      </div>
+      <div class="figcap">The rays that leave the crystal fan out, each labeled along the top with the resolution it carries. The fan is set by the crystal and the energy. The detector catches the part that lands on its window: the darker wedge and the solid rays. Drag the detector, or use the slider. It is drawn to scale. The resolution is for the edge of the window at mid-height, 155.6 mm from the beam, at 12.662 keV. The corners reach a little further.</div>
+    </div>
+    <div class="eqgroup">
+      <div class="eqlabel">The math, if you want it</div>
+    <details class="eqcard" id="eq-q_sep">
+      <summary class="tag"><span class="eqno">Equation 7.1</span><span class="eqtitle">How far apart the spots land</span></summary>
+      <div class="eqn"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≈</mo><mfrac><mrow><mi>λ</mi><mtext> </mtext><mi>D</mi></mrow><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\Delta\approx\frac{\lambda\,D}{a}</annotation></semantics></math></span></div>
+      <div class="body">
+        <dl class="read">
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span></dt><dd>The distance between neighboring spots on the detector.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span></dt><dd>The wavelength of the X-rays.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span></dt><dd>The distance from the crystal to the detector.</dd>
+          <dt><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></dt><dd>The length of the unit cell of the crystal.</dd>
+        </dl>
+        <p class="says"><b>What it says</b>Neighboring reflections leave the crystal at angles that differ by λ/a, so their spots are that angle times the distance apart. The pattern is the reverse of the crystal: the larger the unit cell, the closer the spots. They can be separated if they are several pixels apart and the beam is not too divergent.</p>
+        <p class="num"><b>In numbers</b>At 12.662 keV, 0.979 Å, with the detector at 300 mm: a 100 Å cell puts spots 2.9 mm apart, which is 39 pixels. A 400 Å cell puts them 0.73 mm apart, about 10 pixels.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="sec-head prose">
+      <div class="stepno">8</div>
+      <h2>The detector in numbers</h2>
+      <p>These are the values this guide uses, and where they come from.</p>
+    </div>
+    <div class="panel">
+      <div class="tblwrap"><table class="settings" style="min-width:560px"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
+        <tr><th>Detector on 24-ID-C ¶</th><td>EIGER2 XE 16M, made by DECTRIS</td></tr>
+        <tr><th>Sensor</th><td>Silicon, 450 µm thick, in 32 modules (4 across, 8 down) of 1,028 × 512 image pixels (1,024 × 512 circuits)</td></tr>
+        <tr><th>Gaps between modules</th><td>12 pixels between columns, 38 pixels between rows</td></tr>
+        <tr><th>Pixel size</th><td>75 × 75 µm</td></tr>
+        <tr><th>Number of pixels</th><td>4,148 × 4,362, which is 18.1 million</td></tr>
+        <tr><th>Sensitive area</th><td>311.1 × 327.2 mm</td></tr>
+        <tr><th>Fastest frame rate</th><td>560 frames a second at 16 bits, 1,000 at 8 bits</td></tr>
+        <tr><th>Region of interest</th><td>A smaller region in the middle can be read out faster than the whole detector</td></tr>
+        <tr><th>Highest count rate</th><td>1.7 × 10<sup>9</sup> photons a second on each square millimeter. That works out to about 10<sup>7</sup> in each pixel ‡</td></tr>
+        <tr><th>Dead time between frames</th><td>100 ns. The readout is continuous</td></tr>
+        <tr><th>Energy thresholds</th><td>2 in each pixel, adjustable from 3.5 to 30 keV. The lower is set at 50% of the photon energy and the upper at 130% unless changed</td></tr>
+        <tr><th>Counters</th><td>2 for each threshold in each pixel, 16 bits each. Frames are added up into images of up to 32 bits</td></tr>
+        <tr><th>Energy range</th><td>6 to 40 keV</td></tr>
+        <tr><th>Point-spread function</th><td>1 pixel</td></tr>
+        <tr><th>Defective pixels</th><td>Fewer than 0.05%</td></tr>
+        <tr><th>Corrections applied to every image</th><td>Flat field, count rate and pixel mask</td></tr>
+        <tr><th>Size and weight</th><td>400 × 430 × 500 mm, 53 kg</td></tr>
+        <tr><th>Running conditions</th><td>Water-cooled at 23 °C, purged with dry air or nitrogen, 1,100 W. Not for use in vacuum, and not able to take the direct beam</td></tr>
+        <tr><th>Data link</th><td>16 optical fibers to a switch and a control computer, which writes compressed HDF5 files</td></tr>
+        <tr><th>Detector distance on 24-ID-C ¶</th><td>150 to 1,200 mm</td></tr>
+        <tr><th>Share of 12.662 keV photons stopped ‡</th><td>82%</td></tr>
+        <tr><th>Resolution at the edge, at 150 mm and at 1,200 mm ‡</th><td>1.25 Å and 7.6 Å</td></tr>
+        <tr><th>Detector on 24-ID-E ¶</th><td>EIGER 16M, the first generation of the same design, without instant retrigger</td></tr>
+      </tbody></table></div>
+      <div class="notes">
+        <p><b>Sources.</b> The manufacturer's technical specification of the EIGER2 XE 16M (DECTRIS, version 1.9.1, 2025), and the EIGER2 user manual (DECTRIS, version 2.0.0) for the thresholds, the counters, the corrections and instant retrigger.</p>
+        <p><b>Area and number of pixels.</b> The values here follow from 4,148 × 4,362 pixels of 75 µm. The specification prints a slightly larger area, 311.2 × 327.8 mm, and 18,110,600 pixels.</p>
+        <p><b>How 24-ID-C runs it.</b> This guide takes both thresholds to be in use. The beamline is being rebuilt, and its routine detector settings are not yet fixed.</p>
+        <p><b>¶ From the NE-CAT facilities page,</b> as it stood in November 2026.</p>
+        <p><b>‡ Calculated in this guide</b> from the other rows, for 12.662 keV where an energy is needed. The share stopped counts photoelectric absorption in the silicon only.</p>
+        <p><b>Not specifications.</b> The 10 µm width of the charge cloud after drifting the whole sensor, the drift time of a few tens of nanoseconds, and the 80 ns dead time of a pixel used in the figures are typical values chosen to illustrate the ideas. The 80 ns is taken from the highest counted rate reported for the EIGER2 with a silicon sensor, about 12.5 million a second in each pixel (Donath et al., 2023). Please correct anything here that differs from the detectors as installed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="further">
+    <div class="sec-head prose">
+      <h2>Where to go deeper</h2>
+      <ul class="refs">
+        <li>A. Förster, S. Brandstetter and C. Schulze-Briese, "Transforming X-ray detection with hybrid photon counting detectors", <i>Phil. Trans. R. Soc. A</i> 377, 20180241 (2019). A readable overview of the technology.</li>
+        <li>A. Casanas et al., "EIGER detector: application in macromolecular crystallography", <i>Acta Cryst.</i> D72, 1036 (2016). What the detector changes about data collection.</li>
+        <li>Ch. Broennimann et al., "The PILATUS 1M detector", <i>J. Synchrotron Rad.</i> 13, 120 (2006). The first large detector of this kind.</li>
+        <li>M. Mueller, M. Wang and C. Schulze-Briese, "Optimal fine φ-slicing for single-photon-counting pixel detectors", <i>Acta Cryst.</i> D68, 42 (2012). Why thin images cost nothing and often help.</li>
+        <li><a href="https://www.dectris.com/en/support/manuals-docs/eiger2-x-and-xe-for-synchrotron/eiger2-xe-16-m/" target="_blank" rel="noopener">DECTRIS, technical specifications of the EIGER2 XE 16M</a> (version 1.9.1 was used here). The manufacturer's numbers for the detector on 24-ID-C.</li>
+        <li><a href="https://media.dectris.com/filer_public/c4/01/c4012063-5a8d-439d-bf64-de61c492ba15/usermanual_eiger2_v200.pdf" target="_blank" rel="noopener">DECTRIS, EIGER2 user manual</a>. How the two thresholds, the counters and instant retrigger work.</li>
+        <li>T. Donath et al., "EIGER2 hybrid-photon-counting X-ray detectors for advanced synchrotron diffraction experiments", <i>J. Synchrotron Rad.</i> 30, 723 (2023). The detector described by its makers, including which charge the pixels collect.</li>
+        <li><a href="https://necat.chem.cornell.edu/facilities/" target="_blank" rel="noopener">NE-CAT facilities page</a>. The detectors and the range of detector distance on each beamline.</li>
+      </ul>
+    </div>
+    <nav class="guides" aria-label="Where to go next" style="justify-content:center;margin-top:28px"><a class="homelink" href="index.html">← Home</a><a class="guidelink" data-guide="hutch" href="shielded-room.html">Next: Why is the experiment in a shielded room? →</a></nav>
+    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated December 5, 2026. Release 1.13. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20Counting%20photons%3A%20inside%20the%20detector%20%28release%201.13%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Motion plays unless the reader's system asks for reduced motion. Once the reader has used the button, that choice is kept in the
+// browser (nothing is sent anywhere) and applies on every guide and on later visits.
+let playing = !reduce;
+try{const m=localStorage.getItem('necat-guide-motion');if(m==='1')playing=true;else if(m==='0')playing=false;}catch(e){}
+const mBtn = document.getElementById('motionBtn');
+const setMotionLabel=()=>{mBtn.textContent = playing?'Pause motion':'Play motion'; mBtn.setAttribute('aria-pressed', String(!playing));};
+setMotionLabel();
+mBtn.addEventListener('click',()=>{playing=!playing;setMotionLabel();try{localStorage.setItem('necat-guide-motion',playing?'1':'0');}catch(e){}});
+const $=id=>document.getElementById(id);
+
+// ---- ligne claire palette: flat colors, one ink line ----
+const INK='#1b1b1b', SKY='#dcecf5', WHITE='#ffffff', RED='#d8412f', BLUE='#2f6db5', YEL='#f6c52e', CAP='#ffe98a',
+      GRN='#5aa469', ORG='#ee8a2b', GREY='#b9c2c9', PUR='#8a63c2', LTGRN='#cfe6c9', LTYEL='#ffe9a3', LTRED='#f4c9c2',
+      LTBLUE='#c6d9f0', STEEL='#9fb6cc', FLOOR='#efe3c4', LTORG='#ffd98a', MINT='#bfe0c4';
+const HAND='"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive';
+
+const figs=[];
+function fig(id,aspect,draw,animated=true){
+  const cv=$(id), ctx=cv.getContext('2d');
+  const f={cv,ctx,draw,animated,visible:true,w:0,h:0,t:0};
+  function size(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=cv.clientWidth;if(!w)return;const asp=typeof aspect==='function'?aspect(w):aspect;const h=Math.round(w/asp);
+    cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);f.w=w;f.h=h;f.draw(f);}
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(es=>{es.forEach(e=>f.visible=e.isIntersecting)}).observe(cv);
+  figs.push(f); return f;
+}
+const redrawAll=()=>figs.forEach(f=>f.w&&f.draw(f));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redrawAll);
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  figs.forEach(f=>{if(f.animated&&f.visible&&playing&&f.w){f.t+=dt;f.draw(f);}});requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+// ---- drawing kit ----
+function pen(c,w=2,col=INK){c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.setLineDash([]);}
+function bg(c,w,h,col=SKY){c.fillStyle=col;c.fillRect(0,0,w,h);}
+function rectF(c,x,y,w,h,fill,lw=2){c.fillStyle=fill;c.fillRect(x,y,w,h);pen(c,lw);c.strokeRect(x,y,w,h);}
+function disc(c,x,y,r,fill,lw=2){c.beginPath();c.arc(x,y,r,0,7);if(fill){c.fillStyle=fill;c.fill();}pen(c,lw);c.stroke();}
+function poly(c,pts,fill,lw=2){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill();}pen(c,lw);c.stroke();}
+function line(c,x0,y0,x1,y1,lw=2,col=INK,dash){pen(c,lw,col);if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([]);}
+function arrow(c,x0,y0,x1,y1,col=INK,lw=2.2,head=8){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);pen(c,lw,col);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();if(L<3)return;
+  const ux=dx/L,uy=dy/L,h=Math.min(head,L*0.7);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-ux*h-uy*h*0.5,y1-uy*h+ux*h*0.5);c.lineTo(x1-ux*h+uy*h*0.5,y1-uy*h-ux*h*0.5);c.closePath();c.fill();c.stroke();}
+function fatArrow(c,x0,y0,x1,y1,fill,wd=7){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<4)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;const hd=Math.min(wd*2.2,L*0.65),hw=wd*1.35;const bx=x1-ux*hd,by=y1-uy*hd;
+  poly(c,[[x0+nx*wd/2,y0+ny*wd/2],[bx+nx*wd/2,by+ny*wd/2],[bx+nx*hw,by+ny*hw],[x1,y1],[bx-nx*hw,by-ny*hw],[bx-nx*wd/2,by-ny*wd/2],[x0-nx*wd/2,y0-ny*wd/2]],fill);}
+function txt(c,s,x,y,size=16,align='left',col=INK){c.fillStyle=col;c.font=`${size}px ${HAND}`;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y);}
+function cap(c,s,x,y,align='left',size=15){s=s.replace(/[a-z]/g,ch=>ch.toUpperCase());c.font=`${size}px ${HAND}`;const tw=c.measureText(s).width,pw=tw+16,ph=size+10;
+  const x0=align==='center'?x-pw/2:align==='right'?x-pw:x;rectF(c,x0,y-ph/2,pw,ph,CAP,2);c.fillStyle=INK;c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0+8,y+1);}
+function electron(c,x,y,r=8){disc(c,x,y,r,YEL);line(c,x-r*0.45,y,x+r*0.45,y,2);}
+function eye(c,x,y,ang){c.save();c.translate(x,y);c.rotate(ang);c.beginPath();c.ellipse(0,0,15,9,0,0,7);c.fillStyle=WHITE;c.fill();pen(c,2);c.stroke();disc(c,-5,0,4.5,INK);c.restore();}
+function sampleLoop(c,x,y,s=1){line(c,x,y+7*s,x,y+34*s,3);disc(c,x,y,9*s,WHITE);poly(c,[[x-5*s,y],[x,y-5*s],[x+5*s,y],[x,y+5*s]],GRN,1.6);}
+function bind(id,fmt,cb){const el=$(id),o=$(id+'O');const up=()=>{if(o)o.textContent=fmt(+el.value);cb&&cb();};el.addEventListener('input',up);up();return el;}
+
+// ---------- helpers shared by the Introductory guides. The script of each is the drawing kit, this file, and the guide's own file ----------
+const GDK='#2f7a45';
+function tag(c,s,x,y,align='left',size=15,col=INK){c.font=`${size}px ${HAND}`;const tw=c.measureText(s).width,pw=tw+10,ph=size+6,x0=align==='center'?x-pw/2:align==='right'?x-pw:x;
+  c.fillStyle=WHITE;c.fillRect(x0,y-ph/2,pw,ph);pen(c,1.6);c.strokeRect(x0,y-ph/2,pw,ph);c.fillStyle=col;c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0+5,y+1);}
+// seeded random numbers, so that figures do not flicker
+function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+// a color to stand for an X-ray energy between 6 and 20 keV: red for low, violet for high
+const hueE=E=>`hsl(${Math.round(Math.max(0,Math.min(1,(E-6)/14))*270)},78%,50%)`;
+function stopNo(c,n,x,y,r=13){disc(c,x,y,r,RED,2);txt(c,String(n),x,y+1,Math.round(r*1.25),'center','#fff');}
+function wave(c,x0,x1,y,amp,lam,ph,col,lw=2){if(x1<=x0)return;pen(c,lw,col);c.beginPath();for(let x=x0;x<=x1;x+=2){const yy=y+amp*Math.sin((x-x0)/lam*6.2832-ph);x===x0?c.moveTo(x,yy):c.lineTo(x,yy);}c.stroke();}
+function magnets(c,x0,x1,y,hh,n,flip){const bw=(x1-x0)/n;for(let i=0;i<n;i++)rectF(c,x0+i*bw,y,bw,hh,((i%2)^flip)?RED:BLUE,2);}
+
+const fmtE=le=>{const e=Math.pow(10,le);return e<1e6?(e/1e3).toFixed(e<1e4?1:0)+' keV':e<1e9?(e/1e6).toFixed(e<1e7?1:0)+' MeV':(e/1e9).toFixed(1)+' GeV';};
+// the ring's pipe, seen from above
+function pipe(c,cx,cy,R,pw){pen(c,pw*2,WHITE);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();pen(c,2);c.beginPath();c.arc(cx,cy,R+pw,0,7);c.stroke();c.beginPath();c.arc(cx,cy,R-pw,0,7);c.stroke();}
+// a made-up diffraction pattern: spots on a lattice. Each spot stands for detail of d ångströms, with dEdge at the edge of the picture
+function mkSpots(seed,dEdge){const r=rng(seed),S=[];for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){const x=(i+0.3*j)/10.5,y=j*0.95/10.5,rad=Math.hypot(x,y);if(rad>0.97||rad<0.09||Math.abs(x)>0.97||r()<0.4)continue;S.push({x,y,rad,d:dEdge/rad,s:(0.45+r())*(1-0.5*rad)});}return S;}
+const ICE=[3.90,3.67,3.44,2.67,2.25,2.07,1.95,1.92,1.88];   // spacings of the rings from ordinary (hexagonal) ice, in ångströms
+// draws the pattern in a square of side S. Spots fade with dose by the rule of 10 MGy for each ångström. ice from 0 to 1 adds ice rings
+function drawPattern(c,cx,cy,S,spots,dose,dEdge,ice){rectF(c,cx-S/2,cy-S/2,S,S,WHITE,3);
+  if(ice>0.01)ICE.forEach((d,i)=>{const R=dEdge/d*S/2*0.95;if(R<S/2-2){pen(c,(i<3?3.2:2)*(0.4+0.6*ice),`rgba(70,80,92,${(0.6*ice).toFixed(3)})`);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();}});
+  spots.forEach(s=>{const k=Math.pow(2,-dose/(10*s.d))*(1-0.55*(ice||0));if(k<0.04)return;c.fillStyle=`rgba(27,27,27,${Math.min(1,0.3+k).toFixed(3)})`;c.beginPath();c.arc(cx+s.x*S/2*0.95,cy+s.y*S/2*0.95,(0.8+1.9*s.s)*Math.sqrt(k),0,7);c.fill();});
+  disc(c,cx,cy,Math.max(4,S*0.025),GREY,1.6);}
+// a crystal seen side on, as a six-sided shape of half-size s
+function xtal(c,x,y,s,fill=GRN,lw=2){poly(c,[[x-s,y-s*0.45],[x-s*0.35,y-s],[x+s*0.8,y-s*0.8],[x+s,y+s*0.3],[x+s*0.3,y+s],[x-s*0.85,y+s*0.7]],fill,lw);}
+const mix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// numbers in plain words
+const big=n=>n<1e3?String(Math.round(n)):n<1e6?(Math.round(n/Math.pow(10,Math.floor(Math.log10(n))-1))*Math.pow(10,Math.floor(Math.log10(n))-1)).toLocaleString('en-US'):n<1e9?(n/1e6).toFixed(n<1e7?1:0)+' million':n<1e12?(n/1e9).toFixed(n<1e10?1:0)+' billion':(n/1e12).toFixed(n<1e13?1:0)+' trillion';
+// the crystal, the cone of rays that the detector catches, and the detector, seen from the side. D is the distance in mm (150 to 1200)
+const DET_HALF=155.55, LAMBDA=0.9792;   // half the width of the detector face in mm (EIGER2 X 16M), and the wavelength at 12.662 keV in ångströms
+const resAt=D=>LAMBDA/(2*Math.sin(0.5*Math.atan(DET_HALF/D)));
+// Adapted from the diffraction figure of How NE-CAT works: the rays that leave the crystal fan out, each carrying detail of one size
+// (the wider the angle, the finer the detail). The fan is fixed. The detector catches the part of it that lands on its window:
+// the darker wedge and the solid rays. Returns where things are, so that the detector can be dragged (see geoDrag)
+function geoDraw(c,w,h,D,fs,narrow,drag){const sc=(w*(narrow?0.62:0.6))/1200,x0=w*(narrow?0.1:0.08),y=h*(narrow?0.44:0.47),xd=x0+D*sc,hb=DET_HALF*sc,top=narrow?30:34,bot=2*y-top,xr=w-4;
+  const list=narrow?[8,5,3,2,1.5,1.2]:[12,8,6,4,3,2.5,2,1.6,1.3,1.1],ang=d=>2*Math.asin(LAMBDA/(2*d)),amax=ang(list[list.length-1]);
+  const end=(a,sg)=>{const x=Math.min(xr,x0+(y-top)/Math.tan(a));return [x,y-sg*(x-x0)*Math.tan(a)];};
+  // the whole fan, pale, and the part the detector catches, darker
+  const eu=end(amax,1),ed=end(amax,-1),fan=[[x0,y],eu];if(eu[0]<xr){fan.push([xr,top]);fan.push([xr,bot]);}fan.push(ed);
+  c.beginPath();fan.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle='#fff6d9';c.fill();
+  const tc=Math.min(Math.atan(DET_HALF/D),amax),yc=(xd-x0)*Math.tan(tc);
+  c.beginPath();c.moveTo(x0,y);c.lineTo(xd,y-yc);c.lineTo(xd,y+yc);c.closePath();c.fillStyle=LTORG;c.fill();
+  list.forEach(d=>{const a=ang(d),hit=(xd-x0)*Math.tan(a),rec=hit<=hb;[1,-1].forEach(sg=>{const e=end(a,sg);
+    line(c,x0,y,e[0],e[1],1.2,'rgba(238,138,43,.75)',[4,5]);if(rec)line(c,x0,y,xd,y-sg*hit,2,ORG);
+    if(sg>0){if(e[0]<xr)txt(c,d+' Å',e[0],top-11,fs,'center',rec?'#b85f10':'#52606b');else txt(c,d+' Å',xr-2,e[1]-10,fs,'right',rec?'#b85f10':'#52606b');}});});
+  arrow(c,0,y,x0-12,y,ORG,3,9);line(c,x0,y,xd,y,1.4,'rgba(238,138,43,.7)');
+  detSide(c,xd,y,sc,drag);
+  list.forEach(d=>{const hit=(xd-x0)*Math.tan(ang(d));if(hit<=hb)[1,-1].forEach(sg=>disc(c,xd,y-sg*hit,2.6,ORG,1));});
+  disc(c,x0,y,narrow?5:7,GRN,2);
+  const yt=h-(narrow?24:28);[150,400,800,1200].forEach(d=>{const x=x0+d*sc;line(c,x,yt-3,x,yt+3,2);txt(c,d===1200?'1.2 m':d+' mm',x,yt+(narrow?12:14),fs,'center','#52606b');});
+  line(c,x0,yt,x0+1200*sc,yt,1.6,'#52606b');
+  cap(c,'crystal',x0,y+(narrow?22:28),'center',fs);
+  tag(c,narrow?'detector: drag it':'detector: drag it left or right',Math.min(w-6,xd+DETG.hd*sc),Math.min(yt-(narrow?14:16),y+DETG.hh*sc/2+(narrow?26:30)),'right',fs);
+  if(!narrow)txt(c,'numbers: the detail each ray carries',xr-2,yt+14,fs,'right','#52606b');
+  return {x0,sc,xd,y,hh:DETG.hh*sc/2,hd:DETG.hd*sc};}
+// lets the detector in a geoDraw figure be dragged along the beam. geo() gives the figure's last geometry, and id is the distance slider
+function geoDrag(cvId,id,geo,setDrag){const cv=$(cvId),sl=$(id),pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};let on=false;
+  const near=e=>{const g=geo();if(!g)return false;const [x,y]=pos(e);return x>g.xd-18&&x<g.xd+g.hd+10&&Math.abs(y-g.y)<g.hh+12;};
+  const set=e=>{const g=geo(),[x]=pos(e),st=+sl.step||5;sl.value=Math.max(+sl.min,Math.min(+sl.max,Math.round((x-g.grab-g.x0)/g.sc/st)*st));sl.dispatchEvent(new Event('input'));};
+  cv.style.touchAction='pan-y';
+  cv.addEventListener('pointerdown',e=>{if(!near(e))return;const g=geo();g.grab=pos(e)[0]-g.xd;on=true;setDrag(true);cv.setPointerCapture(e.pointerId);e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(on){const g=geo();const gr=g.grab;set(e);geo().grab=gr;}else cv.style.cursor=near(e)?'ew-resize':'';});
+  const stop=()=>{if(on){on=false;setDrag(false);}};cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);}
+// ---------- a data collection, image by image ----------
+// A made-up crystal (cell 40 x 45 x 52 Å, tilted) turns about an upright axis in a beam of 1 Å X-rays. Each image shows the lattice
+// points that lie close to the sphere of reflection at that angle, so the spots fall in curved bands, lunes, that move as it turns.
+// rotImage(n) gives the spots on image n (0.3 degrees of turn for each image) as places u, v from -1 to 1 across the detector's window, with a strength a
+let ROT=null;
+function rotImage(n){if(!ROT){const RMAX=1/2.4,TX=Math.tan(2*Math.asin(0.5/2.5)),TY=TX*DETG.fh/DETG.fw,SG=0.0009,PTS=(()=>{
+  const ca=Math.cos(0.30),sa=Math.sin(0.30),cb=Math.cos(0.16),sb=Math.sin(0.16),cg=Math.cos(0.10),sg=Math.sin(0.10),P=[];
+  const hash=(h,k,l)=>{let q=(h*73856093)^(k*19349663)^(l*83492791);q=(q^(q>>>13))>>>0;q=Math.imul(q,1274126177)>>>0;return ((q^(q>>>16))>>>0)/4294967296;};
+  for(let h=-17;h<=17;h++)for(let k=-19;k<=19;k++)for(let l=-22;l<=22;l++){if(!h&&!k&&!l)continue;let x=h/40,y=k/45,z=l/52;const r=Math.hypot(x,y,z);if(r>RMAX)continue;
+    let t=x*ca-y*sa;y=x*sa+y*ca;x=t;t=y*cb-z*sb;z=y*sb+z*cb;y=t;t=x*cg+z*sg;z=-x*sg+z*cg;x=t;   // tilt the lattice
+    P.push(x,y,z,Math.pow(hash(h,k,l),1.6)*Math.exp(-2.2*(r/RMAX)*(r/RMAX)));}
+  return new Float32Array(P);})();ROT={RMAX,TX,TY,SG,PTS};}
+  const {TX,TY,SG,PTS}=ROT,FW=DETG.fw,FH=DETG.fh;const ph=n*0.3*Math.PI/180,cs=Math.cos(ph),sn=Math.sin(ph),S=[],px=FW/(DETG.mw+DETG.gx),py=FH/(DETG.mh+DETG.gy);
+  for(let i=0;i<PTS.length;i+=4){const x=PTS[i]*cs+PTS[i+2]*sn,y=PTS[i+1],kz=-PTS[i]*sn+PTS[i+2]*cs+1;if(kz<=0)continue;
+    const e=Math.sqrt(x*x+y*y+kz*kz)-1;if(e>3*SG||e<-3*SG)continue;const u=x/kz/TX,v=y/kz/TY;if(u<-1||u>1||v<-1||v>1||u*u+v*v<0.004)continue;
+    // nothing is counted in the gaps between the modules
+    const mx=((u+1)/2*FW)%(DETG.mw+DETG.gx),my=((v+1)/2*FH)%(DETG.mh+DETG.gy);if(mx>DETG.mw||my>DETG.mh)continue;
+    const a=PTS[i+3]*Math.exp(-e*e/(2*SG*SG));if(a>0.02)S.push({u,v,a});}
+  return S;}
+// ---------- the detector on 24-ID-C, an EIGER2 XE 16M, as a cartoon (sizes in millimeters, from the manufacturer's specification) ----------
+// Its sensitive area holds 32 sensor modules, 4 across and 8 down. The gaps between them (12 pixels between columns, 38 between rows)
+// count nothing. The housing is 400 wide, 430 high and 500 deep: black, with a blue frame around a white window that fills most of the
+// front, as in the manufacturer's picture of it. The width of the frame is judged from that picture.
+const DETG={fw:311.1,fh:327.2,hw:400,hh:430,hd:500,mw:77.1,mh:38.4,gx:0.9,gy:2.85,body:'#2c2f35',frame:'#3f63ad',gap:'#c3ccd4',rim:0.04};
+// face on, with its middle at (cx, cy) and z pixels to the millimeter. Returns the box of the sensitive area, for the spots
+function detFace(c,cx,cy,z,housing=true){const G=DETG,W=G.fw*z,H=G.fh*z,x=cx-W/2,y=cy-H/2;
+  if(housing){const hw=G.hw*z,hh=G.hh*z,r=Math.min(16,hw*0.05),m=hw*G.rim;
+    c.beginPath();c.roundRect(cx-hw/2,cy-hh/2,hw,hh,r);c.fillStyle=G.frame;c.fill();pen(c,Math.min(3,Math.max(1.6,z*3)));c.stroke();
+    c.beginPath();c.roundRect(cx-hw/2+m,cy-hh/2+m,hw-2*m,hh-2*m,Math.max(1,r-m));c.fillStyle=WHITE;c.fill();pen(c,1.2);c.stroke();}
+  else rectF(c,x,y,W,H,WHITE,2);
+  // the sensitive area, and the gaps between its modules
+  c.fillStyle=G.gap;for(let i=1;i<4;i++)c.fillRect(x+(i*G.mw+(i-1)*G.gx)*z,y,Math.max(1,G.gx*z),H);
+  for(let j=1;j<8;j++)c.fillRect(x,y+(j*G.mh+(j-1)*G.gy)*z,W,Math.max(1.2,G.gy*z));
+  pen(c,1.2,'#9aa7b3');c.strokeRect(x,y,W,H);
+  return {x,y,w:W,h:H};}
+// from the side, with the middle of its window at (xf, cy): the window faces left and the black housing runs back to the right
+function detSide(c,xf,cy,z,lit){const G=DETG,hh=G.hh*z,hd=G.hd*z,r=Math.min(10,hh*0.06),fb=Math.max(4,hd*0.06);
+  rectF(c,xf+hd*0.12,cy+hh/2,hd*0.76,Math.max(5,hh*0.07),'#5d6a73',2);                       // the base it stands on
+  pen(c,Math.max(2.5,hh*0.035),'#3f6ea8');c.beginPath();c.moveTo(xf+hd,cy-hh*0.2);c.bezierCurveTo(xf+hd*1.18,cy-hh*0.2,xf+hd*1.16,cy+hh*0.5,xf+hd*1.3,cy+hh*0.62);c.stroke();   // a cooling hose at the back
+  c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);c.fillStyle=lit?'#3d424b':G.body;c.fill();pen(c,2.4);c.stroke();
+  c.save();c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);c.clip();c.fillStyle=G.frame;c.fillRect(xf,cy-hh/2,fb,hh);c.restore();     // the blue frame at the front
+  line(c,xf+fb+3,cy-hh/2+Math.max(3,hh*0.04),xf+hd-r,cy-hh/2+Math.max(3,hh*0.04),1.4,'rgba(255,255,255,.28)');
+  c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);pen(c,2.4);c.stroke();
+  // the maker's name and the model, where they are on the real housing, in plain lettering (not the maker's own lettering)
+  if(hh>70){const fz=hh*0.085,tx=xf+hd*0.12,ty=cy+hh*0.12;c.fillStyle='rgba(255,255,255,.5)';c.textAlign='left';c.textBaseline='middle';
+    c.font=`600 ${fz.toFixed(1)}px system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;c.fillText('DECTRIS',tx,ty);c.fillText('EIGER2 XE',tx,ty+fz*1.15);
+    c.font=`700 ${(fz*1.7).toFixed(1)}px system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;c.fillText('16M',tx,ty+fz*2.75);}
+  rectF(c,xf-Math.max(2,hd*0.012),cy-hh*(0.5-G.rim),Math.max(4,hd*0.024),hh*(1-2*G.rim),WHITE,1.6);}                    // the window, edge on
+// a row of buttons that choose between a few states (made by _choice in walk_guide.py). cb gets the chosen value, at once and on each click
+function choice(id,cb){const bs=[...$(id).querySelectorAll('button')];const set=v=>{bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));cb(v);};
+  bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));set((bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0]).dataset.v);}
+// ---------- the sample robot of 24-ID-C, used by "How does a crystal get to the beam?" and by its card on the index page ----------
+// The robot scene, from the side. Dimensions in millimeters. The arm is a Universal Robots UR5e: shoulder 163 above its mounting face, upper arm 425, forearm 392.
+// The end effector is a metal cylinder 6 inches long with a brass collet inside, which closes on the base of the pin. The cylinder surrounds the pin and keeps it cold.
+const UR={sh:163,L1:425,L2:392,wr:200,tube:76,joint:62},GRIP=152,GDIA=28,DEW={x:-470,w:380,top:280,pin:70,lev:165},GON={x:450,top:300};   // lev: the surface of the liquid nitrogen. Only the cylinder ever goes below it
+// where the tip of the end effector is, and what it is doing, at time u: 0 to 9 is the trip out, 9 to 12 the crystal is in the beam, 12 to 21 the trip back
+function rstate(u0){const u=((u0%31)+31)%31,hi=420,zd=DEW.pin,zg=GON.top,zp=118,rd=-DEW.x,rg=GON.x,rp=rd-115,e=(a,b)=>{const x=Math.max(0,Math.min(1,(u-a)/(b-a)));return x*x*x*(10-15*x+6*x*x);};
+  // One cycle is 31 s. It starts and ends with the end of the cylinder resting in the liquid nitrogen, to keep it cold. Fetch the pin (to 8.6), go back and wait
+  // in the nitrogen while the crystal is measured (to 16.8), take the pin back (to 28.3), and return to rest.
+  // The movements overlap, as they do on a real arm: it starts to swing before it has finished rising, and starts to come down before it has finished swinging.
+  const z=zp+(zd-zp)*e(1,2.2)+(hi-zd)*e(2.7,4.5)+(zg-hi)*(e(6.3,8)-e(8.6,10))+(zp-hi)*e(11.6,13.2)+(hi-zp)*e(16.8,18.4)+(zg-hi)*(e(20.2,21.9)-e(22.5,24.2))+(zd-hi)*e(26,27.7)+(zp-zd)*e(28.3,29.4);
+  const y1=e(3.6,7.1),y2=e(9.4,12.4),y3=e(17.7,21),y4=e(23.4,26.8),yaw=Math.PI*(1-y1+y2-y3+y4),r=rp+(rd-rp)*e(0.3,1.4)+(rg-rd)*y1+(rp-rg)*y2+(rg-rp)*y3+(rd-rg)*y4+(rp-rd)*e(28.9,30);
+  const jaw=e(2.1,2.7)-e(8,8.6)+e(21.9,22.5)-e(27.7,28.3),has=(u>=2.7&&u<8)||(u>=22.5&&u<27.7),onGon=u>=8&&u<22.5,hold=u>=10.8&&u<19.4,foc=e(9,10.4)-e(19,20.4);
+  const ph=u<0.3?'the cylinder waits in the liquid nitrogen, keeping cold':u<2.1?'over a pin, and down':u<2.7?'the collet closes on the pin':u<4?'up, with the crystal inside the cold cylinder':u<6.7?'across to the goniometer':u<8?'down onto the goniometer':u<8.6?'the collet lets go':u<11.4?'the arm goes back to the dewar':u<13.2?'and the cylinder goes back into the cold':u<16.8?'the crystal is in the beam':u<20.2?'the arm comes back for it':u<21.9?'down over the pin':u<22.5?'the collet closes on the pin':u<23.8?'up, off the goniometer':u<26.4?'back across to the dewar':u<27.7?'down into the liquid nitrogen':u<28.3?'the pin is back in its place':u<30?'and the cylinder rests in the cold again':'ready for the next one';
+  return {yaw,r,z,jaw,has,ph,foc,onGon,hold,inSlot:u<2.7||u>=27.7};}
+// the arm in its own plane: shoulder at (0, sh), elbow up, wrist straight above the tip of the tool
+function rik(r,zw){const dz=zw-UR.sh,d=Math.min(Math.hypot(r,dz),UR.L1+UR.L2-1),a=Math.atan2(dz,r),b=Math.acos((UR.L1*UR.L1+d*d-UR.L2*UR.L2)/(2*UR.L1*d));return {er:UR.L1*Math.cos(a+b),ez:UR.sh+UR.L1*Math.sin(a+b)};}
+function rtube(c,x0,y0,x1,y1,wd,fill){c.lineCap='round';pen(c,wd+4,INK);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();pen(c,wd,fill);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.lineCap='butt';}
+function rjoint(c,x,y,r){disc(c,x,y,r,'#aeb8c0',2);disc(c,x,y,r*0.62,'#5aa0d8',1.4);}
+// a sample pin standing upright: base at the bottom (bottom center at x, y), loop and crystal at the top. s: pixels per millimeter
+function pinUp(c,x,y,s){const bw=11*s,bh=7*s;rectF(c,x-bw/2,y-bh,bw,bh,'#b08d57',Math.max(1,s*0.5));line(c,x,y-bh,x,y-17*s,Math.max(1.2,1*s),'#6b7780');if(s>1.2){pen(c,Math.max(1,0.35*s),'#3b4046');c.beginPath();c.ellipse(x,y-18*s,0.9*s,1.3*s,0,0,7);c.stroke();disc(c,x,y-18*s,Math.max(1,0.5*s),'#cfe6c9',0.6);}}
+// the end effector, hanging straight down from the tool flange at (x, yf) with its open end at (x, yt). cut: draw the lower part cut open, to show the collet and the pin inside
+function effector(c,x,yf,yt,s,jaw,hasPin,cut){const L=yt-yf,bw=46*s,bh=L*0.2,cw=GDIA*s,top=yf+bh,wall=Math.max(1.5,3.5*s);
+  rectF(c,x-bw/2,yf,bw,bh,'#5d6870',2);
+  if(!cut){rectF(c,x-cw/2,top,cw,yt-top,'#d5dbe0',2);line(c,x-cw*0.22,top+3,x-cw*0.22,yt-3,Math.max(1,cw*0.12),'rgba(255,255,255,.7)');return;}
+  const cy0=Math.max(top+6,yt-62*s);   // the cut starts here
+  rectF(c,x-cw/2,top,cw,cy0-top,'#d5dbe0',2);line(c,x-cw*0.22,top+3,x-cw*0.22,cy0-3,Math.max(1,cw*0.12),'rgba(255,255,255,.7)');
+  c.fillStyle='rgba(198,225,247,.8)';c.fillRect(x-cw/2+wall,cy0,cw-2*wall,yt-cy0);
+  if(hasPin)pinUp(c,x,yt,s);
+  // the brass collet: two fingers that close on the base of the pin
+  const gap=(11.4+7*(1-jaw))*s,fh=13*s;[-1,1].forEach(sg=>{const xi=x+sg*gap/2,xo=x+sg*(cw/2-wall);c.beginPath();c.moveTo(xi,yt-1);c.lineTo(xi,yt-fh*0.7);c.lineTo(xi+sg*1.5*s,yt-fh);c.lineTo(xi+sg*1.5*s,cy0);c.lineTo(xi+sg*3.2*s,cy0);c.lineTo(xi+sg*3.2*s,yt-fh);c.lineTo(xo,yt-fh*0.5);c.lineTo(xo,yt-1);c.closePath();c.fillStyle='#d4aa2c';c.fill();pen(c,Math.max(1,0.45*s));c.lineJoin='round';c.stroke();
+    c.fillStyle='#d5dbe0';c.fillRect(x+sg*cw/2-(sg>0?wall:0),cy0,wall,yt-cy0);pen(c,2);c.strokeRect(x+sg*cw/2-(sg>0?wall:0),cy0,wall,yt-cy0);});
+  line(c,x-cw/2,cy0,x+cw/2,cy0,1.6,INK,[4,3]);}
+// the whole scene. V = {ox, oy, S}: where the robot's base sits on the canvas, and pixels per millimeter
+function rscene(c,V,st,t,o){const X=x=>V.ox+x*V.S,Y=z=>V.oy-z*V.S,S=V.S,fs=o.fs||14;
+  line(c,X(-1000),Y(0),X(1000),Y(0),2.4);c.fillStyle='rgba(27,27,27,.06)';c.fillRect(X(-1000),Y(0),2000*S,60*S);
+  // the dewar: an open vessel of liquid nitrogen with pins standing in their pucks
+  const dx0=DEW.x-DEW.w/2,dx1=DEW.x+DEW.w/2;c.fillStyle='#d6e9f7';c.fillRect(X(dx0)+4,Y(DEW.lev),DEW.w*S-8,DEW.lev*S-4);
+  pen(c,Math.max(4,14*S),'#9aa7b3');c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(X(dx0),Y(DEW.top));c.lineTo(X(dx0),Y(0)-3);c.lineTo(X(dx1),Y(0)-3);c.lineTo(X(dx1),Y(DEW.top));c.stroke();c.lineCap='butt';
+  pen(c,1.6,BLUE);c.beginPath();for(let i=0;i<=24;i++){const x=X(dx0)+6+(DEW.w*S-12)*i/24,y=Y(DEW.lev)+1.6*Math.sin(i*1.3+t*2.2);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  rectF(c,X(dx0+40),Y(DEW.pin),(DEW.w-80)*S,(DEW.pin-22)*S,'#b9c2c9',1.4);
+  for(let i=-3;i<=3;i++){if(i===0&&!st.inSlot)continue;pinUp(c,X(DEW.x+i*46),Y(DEW.pin),S);}
+  // the goniometer: an upright axis with the pin standing on top of it, the cold stream and the beam
+  rectF(c,X(GON.x-110),Y(150),220*S,150*S,'#8d979e',2);rectF(c,X(GON.x-55),Y(260),110*S,110*S,'#b9c2c9',2);rectF(c,X(GON.x-9),Y(GON.top),18*S,(GON.top-260)*S,'#d5dbe0',1.4);
+  const cyy=Y(GON.top)-18*S,nx=X(GON.x+62),ny=Y(GON.top+18+62);
+  c.save();c.translate(nx,ny);c.rotate(Math.atan2(cyy-ny,X(GON.x)-nx));rectF(c,-170*S,-17*S,170*S,34*S,'#9aa7b3',1.6);rectF(c,-14*S,-12*S,14*S,24*S,'#5d6870',1.2);c.restore();
+  for(let i=0;i<6;i++){const u=(t*1.1+i/6)%1,x=nx+(X(GON.x)-nx)*u*1.7,y=ny+(cyy-ny)*u*1.7;c.beginPath();c.arc(x,y,(9+12*u)*S,0,7);c.fillStyle='rgba(47,109,181,'+(0.3*(1-u)).toFixed(2)+')';c.fill();}
+  if(st.onGon&&!st.has){pinUp(c,X(GON.x),Y(GON.top),S);if(st.hold){pen(c,2,RED);c.beginPath();c.arc(X(GON.x),cyy,Math.max(5,9*S),0,7);c.stroke();disc(c,X(GON.x),cyy,Math.max(1.6,2.2*S),RED,0);}}
+  // the robot: pedestal, and the arm turned by st.yaw about the upright axis through its base
+  const cy=Math.cos(st.yaw),zw=st.z+UR.wr+GRIP,K=rik(st.r,zw),ex=K.er*cy,wx=st.r*cy,tw=UR.tube*S,jr=UR.joint*S;
+  rectF(c,X(-120),Y(40),240*S,40*S,'#8d979e',2);rectF(c,X(-78),Y(62),156*S,22*S,'#5d6870',2);rectF(c,X(-64),Y(UR.sh+10),128*S,(UR.sh+10-62)*S,'#aeb8c0',2);line(c,X(-64),Y(98),X(64),Y(98),1.4);rjoint(c,X(0),Y(UR.sh),jr);rtube(c,X(0),Y(UR.sh),X(ex),Y(K.ez),tw,'#dfe4e8');rjoint(c,X(ex),Y(K.ez),jr*0.95);rtube(c,X(ex),Y(K.ez),X(wx),Y(zw),tw*0.82,'#dfe4e8');
+  rjoint(c,X(wx),Y(zw),jr*0.74);rectF(c,X(wx)-jr*0.5,Y(zw)+jr*0.5,jr,UR.wr*S-jr*0.5,'#aeb8c0',2);disc(c,X(wx),Y(zw-UR.wr*0.55),jr*0.36,'#5aa0d8',1.2);
+  effector(c,X(wx),Y(zw-UR.wr),Y(st.z),S,st.jaw,st.has,o.cut);
+  if(o.labels){txt(c,'dewar of liquid nitrogen',X(DEW.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'goniometer',X(GON.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'cold gas',X(GON.x+200),Y(GON.top+200)-fs,fs-1,'left',BLUE);if(st.hold)tag(c,'X-ray beam, toward you',X(GON.x)+16,cyy+fs+4,'left',fs-1,RED);}
+  return {tx:X(wx),ty:Y(st.z),gx:X(GON.x),gy:Y(GON.top)};}
+// mix two colors, for shading a chain by depth
+const mbMix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// ---------- a chain drawn as a tube, for any set of points: used for the chain as it folds or grows, and for the design laid over the measurement ----------
+// P: [x, y, z] in ångströms for each amino acid; H: true where it is in a helix; T: from ångströms to [x, y] on the canvas and depth; col(i): a color for amino acid i, or null for the usual
+function gTube(c,P,H,T,s,col,wid,lift){const n=P.length,K=5,Q=[P[0]];if(n<2)return;
+  for(let i=0;i<n-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n-1,i+2)];for(let k=1;k<=K;k++){const t=k/K,t2=t*t,t3=t2*t;Q.push([0,1,2].map(d=>0.5*(2*p1[d]+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)));}}
+  const S=[];for(let i=0;i<n;i++){const a=Math.max(0,i*K-K/2),b=Math.min(Q.length-1,i*K+K/2),lo=i>0&&H[i-1]===H[i]?3:0,up=i<n-1&&H[i+1]===H[i]?3:0;S.push({core:Q.slice(a,b+1),ext:Q.slice(Math.max(0,a-lo),Math.min(Q.length,b+1+up)),i,z:T(P[i])[2]+(lift?lift(i):0)});}
+  S.sort((u,v)=>u.z-v.z);c.save();c.lineCap='round';c.lineJoin='round';const path=pts=>{c.beginPath();pts.forEach((p,k)=>{const q=T(p);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();};
+  S.forEach(g=>{const h=H[g.i],lw=Math.max(1.2,(wid||(h?2.3:1.1))*s),k=Math.max(0,Math.min(1,0.5+0.5*(T(P[g.i])[2]+11)/22)),ow=Math.max(0.4,Math.min(2.2,s*0.4)),cc=col&&col(g.i);
+    c.strokeStyle=INK;c.lineWidth=lw+2*ow;path(g.core);c.strokeStyle=cc||(h?mbMix('#7ea3d6','#c6d9f0',k):mbMix('#8d979e','#d5dbdf',k));c.lineWidth=lw;path(g.ext);});c.restore();}
+// ---------- measured chains from a data file: positions are in tenths of an angstrom, and the chain breaks where a part was not seen ----------
+const cen=p=>{const n=p.length/3,c=[0,0,0];for(let i=0;i<p.length;i+=3)for(let d=0;d<3;d++)c[d]+=p[i+d]/n;return c;};
+// cut a chain into the pieces that were actually seen, each ready for gTube
+function segs(ch){const P=[],n=ch.p.length/3;for(let i=0;i<n;i++)P.push([ch.p[i*3]/10,ch.p[i*3+1]/10,ch.p[i*3+2]/10]);
+  const cut=[0].concat(ch.g||[],[n]),out=[];for(let k=0;k<cut.length-1;k++){const a=cut[k],b=cut[k+1];if(b-a<3)continue;
+    out.push({P:P.slice(a,b),S:ch.s.slice(a,b),H:ch.s.slice(a,b).split('').map(x=>x==='H')});}return out;}
+// ---------- a small molecule from measured positions: the bonds the entry gives, doubled where the bond is double ----------
+// M: {p: x, y, z for each atom, e: their elements, b: pairs with 2 for a double bond}. T turns a point into a place on the page and a depth.
+const ELCL={N:'#2f6db5',O:'#d8412f',S:'#d9a514',P:'#ee8a2b',MG:'#5aa469',FE:'#d8412f',CL:'#5aa469'};
+function drawLig(c,M,T,s,col,halo){const Q=[];for(let i=0;i<M.p.length;i+=3)Q.push(T([M.p[i],M.p[i+1],M.p[i+2]]));
+  const lw=Math.max(1.8,0.42*s);c.save();c.lineCap='round';
+  if(halo){pen(c,lw+Math.max(3,1.6*s),halo);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});}
+  pen(c,lw+2,INK);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});
+  pen(c,lw,col);M.b.forEach(([i,j,o])=>{const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1],L=Math.hypot(dx,dy)||1,px=-dy/L*lw*0.42,py=dx/L*lw*0.42,k=o===2?1:0;
+    for(const sg of (k?[-1,1]:[0])){c.beginPath();c.moveTo(Q[i][0]+sg*px,Q[i][1]+sg*py);c.lineTo(Q[j][0]+sg*px,Q[j][1]+sg*py);c.stroke();}});
+  if(s>1.1)M.e.forEach((e,i)=>{const col2=ELCL[e.toUpperCase()];if(col2)disc(c,Q[i][0],Q[i][1],Math.max(1.6,0.42*s),col2,0.8);});c.restore();
+  const n=Q.length;return [Q.reduce((a,q)=>a+q[0],0)/n,Q.reduce((a,q)=>a+q[1],0)/n];}
+// the end of every guide's script that has equation cards: read-out labels in capitals, and the button that opens every equation
+function capK(){document.querySelectorAll('.ro .k').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/[a-z]/g,ch=>ch.toUpperCase());});}
+function eqButton(){const eqBtn=$('eqAll');if(!eqBtn)return;let eqOpen=false;
+  const setEq=o=>{eqOpen=o;document.querySelectorAll('details.eqcard').forEach(d=>d.open=o);eqBtn.textContent=o?'Close all equations':'Open all equations';eqBtn.setAttribute('aria-pressed',String(o));try{localStorage.setItem('necat-guide-eq',o?'1':'0');}catch(e){}};
+  eqBtn.addEventListener('click',()=>setEq(!eqOpen));try{if(localStorage.getItem('necat-guide-eq')==='1')setEq(true);}catch(e){}}
+// ---------- the guide "Counting photons: inside the detector" (In-depth level) ----------
+// The script is the drawing kit, introkit.js and this file.
+const MUT='#52606b', PIX=0.075;
+// photoelectric absorption of silicon in 1/cm, at 5, 6, ... 30 keV, from the xraylib library
+const SIMU=[568.04,339.83,218.74,148.63,105.35,77.24,58.23,44.92,35.34,28.27,22.95,18.86,15.68,13.17,11.15,9.53,8.2,7.1,6.19,5.42,4.78,4.23,3.76,3.36,3.01,2.7];
+const muSi=E=>{const i=Math.max(0,Math.min(24,Math.floor(E-5))),u=E-5-i;return Math.exp(Math.log(SIMU[i])*(1-u)+Math.log(SIMU[i+1])*u);};
+const TSI=0.045, qe=E=>1-Math.exp(-muSi(E)*TSI);   // a sensor 450 microns thick
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));}
+// the sensor and its pixels in cross-section: X-rays arrive from above. Returns the x of each pixel border
+function sensor(c,x0,x1,yt,yb,np,fs){rectF(c,x0,yt,x1-x0,yb-yt,'#dfe7ee',2.4);const pw=(x1-x0)/np,ph=Math.max(8,(yb-yt)*0.16);
+  // under the silicon: one bump bond for each pixel (a ball of indium solder, which melts at a low temperature, between two small pads), and the readout chip, with a cell for each pixel
+  rectF(c,x0,yb+ph,x1-x0,ph*1.1,STEEL,2);
+  for(let i=0;i<np;i++){const xm=x0+(i+0.5)*pw,br=ph*0.42;if(i){line(c,x0+i*pw,yt,x0+i*pw,yb,1.2,MUT,[4,5]);line(c,x0+i*pw,yb+ph,x0+i*pw,yb+ph*2.1,1.2,'rgba(27,27,27,.45)');}
+    rectF(c,xm-br*1.5,yb,br*3,ph*0.14,YEL,1.4);rectF(c,xm-br*1.5,yb+ph*0.86,br*3,ph*0.14,YEL,1.4);disc(c,xm,yb+ph*0.5,br,'#c3cad2',1.8);}
+  return pw;}
+
+// a flash where an X-ray is absorbed: q runs from 0 to 1
+function flash(c,x,y,q,R){if(q<0||q>=1)return;const a=1-q,r0=R*(0.25+0.5*q),r1=R*(0.6+0.9*q);c.save();c.globalAlpha=a;disc(c,x,y,R*0.45*(1-q)+2,YEL,1.5);
+  for(let i=0;i<8;i++){const g=i*Math.PI/4+0.3;line(c,x+r0*Math.cos(g),y+r0*Math.sin(g),x+r1*Math.cos(g),y+r1*Math.sin(g),3.2,ORG);}c.restore();}
+
+// ---------- opening figure: X-rays arrive, each makes a cloud of charge, and the pixel below counts it ----------
+if($('detHeroCv')){
+const r=rng(77),HIT=[];for(let i=0;i<400;i++)HIT.push(r());
+fig('detHeroCv',w=>w<560?0.98:2.9,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const np=narrow?5:8,x0=narrow?w*0.08:w*0.05,x1=narrow?w*0.92:w*0.76,yt=h*(narrow?0.26:0.3),yb=h*(narrow?0.55:0.62),pw=sensor(c,x0,x1,yt,yb,np,fs),per=1.1,k=Math.floor(t/per)%360,u=(t/per)%1,cnt=new Array(np).fill(0);
+  for(let i=Math.max(0,k-40);i<k;i++)cnt[Math.min(np-1,Math.floor(HIT[i]*np))]++;
+  const hx=x0+HIT[k]*(x1-x0),yd=yt+(yb-yt)*0.3,pi=Math.min(np-1,Math.floor(HIT[k]*np));
+  const sl=(hx-(x0+x1)/2)/((x1-x0)*1.15),ys=h*0.04,xs0=hx-(yd-ys)*sl;   // the X-rays fan out from the crystal, far above the middle
+  if(u<0.35){const q=u/0.35;arrow(c,xs0,ys,xs0+(hx-xs0)*q,ys+(yd-ys)*q,ORG,3,9);}
+  else{flash(c,hx,yd,(u-0.35)/0.25,narrow?18:24);const v=(u-0.35)/0.65,y=yd+(yb-yd)*Math.min(1,v*1.4);c.fillStyle='rgba(47,109,181,.55)';c.beginPath();c.ellipse(hx,y,4+10*v,4+5*v,0,0,7);c.fill();if(v>0.72)cnt[pi]++;}
+  const ph=Math.max(8,(yb-yt)*0.16);for(let i=0;i<np;i++)tag(c,String(cnt[i]),x0+(i+0.5)*pw,yb+ph*2.1+(narrow?14:18),'center',fs+1,i===pi&&u>0.85?RED:INK);
+  cap(c,'x-rays',w*0.03,narrow?13:17,'left',fs);tag(c,'a counting circuit for each pixel',x1,yb+ph*2.1+(narrow?40:48),'right',fs);
+  // the three layers, each with a line to it
+  const L=[['silicon sensor',(yt+yb)/2],['bump bonds',yb+ph*0.5],['readout chip (ASIC)',yb+ph*1.55]];
+  if(narrow){const ys=[yt+13,h-16,h-40];tag(c,L[0][0],x1-6,ys[0],'right',fs);
+    [1,2].forEach(i=>{const lx=i===1?w*0.035:w*0.06,sx=i===1?x0+pw*0.5-ph*0.55:x0+4;line(c,sx,L[i][1],lx,L[i][1],1.4,INK);line(c,lx,L[i][1],lx,ys[i]-fs*0.6,1.4,INK);disc(c,sx,L[i][1],2.4,INK,0);tag(c,L[i][0],lx-4,ys[i],'left',fs);});}
+  else{const lx=x1+w*0.035,ys=[L[0][1],yb-ph*0.5,yb+ph*2.6];L.forEach(([s2,y],i)=>{line(c,x1+3,y,lx-3,ys[i],1.4,INK);disc(c,x1+3,y,2.4,INK,0);tag(c,s2,lx,ys[i],'left',fs);});}
+});
+}
+
+// ---------- 1: from the whole detector down to one pixel, face on ----------
+// 32 modules, 4 across and 8 down. Each module: one silicon sensor of 1,028 x 512 pixels over 4 x 2 readout chips of 256 x 256
+// (Donath et al., J. Synchrotron Rad. 30, 723, 2023: chips buttable on three sides, wire-bond pads on the fourth)
+if($('qModCv')){
+const G=DETG,MW=G.mw,MH=G.mh,PX=MW+G.gx,PY=MH+G.gy,CW=MW/4,CH=MH/2,P=0.075,WB=0.7;
+const M0=[PX,3*PY],C0=[M0[0]+CW,M0[1]],Q0=[M0[0]+510*P,C0[1]+100*P],SEL=[Q0[0]+P,Q0[1]+2*P],WIDE=a=>{const k=Math.round(a/257);return k>=1&&k<=3?a-257*k:9;};   // WIDE: the column's place beside the nearest join. -2,-1 and 0,1 are the two wide pixels; -1 and 0 are their virtual halves
+const V={det:{c:[G.fw/2,G.fh/2],b:[G.hw,G.hh]},mod:{c:[M0[0]+MW/2,M0[1]+MH/2],b:[MW*1.14,MH*1.6]},chip:{c:[C0[0]+CW/2,C0[1]+CH/2],b:[CW*1.3,CH*1.3]},pix:{c:[Q0[0]+4*P,Q0[1]+2*P],b:[8.8*P,4.9*P]}};
+const SAY={det:['The whole detector','311.1 × 327.2 mm','4,148 × 4,362 in an image; 16.8 million that count','1'],mod:['One module','77.1 × 38.4 mm','1,024 × 512 circuits; 1,028 × 512 in the image','32'],
+  chip:['One readout chip, under the silicon','19.2 mm square','256 × 256 = 65,536','256'],pix:['Pixels where two chips meet','75 µm square; 75 × 150 µm beside the join','1 circuit each','16.8 million']};
+let LV='det',FROM=null,T0=0,TN=0,DUR=1,CUR=null;const cl=x=>Math.max(0,Math.min(1,x));
+const F=fig('qModCv',w=>w<560?1.0:1.9,f=>{const {ctx:c,w,h,t}=f;TN=t;const narrow=w<560,fs=narrow?12:15;
+  const v=V[LV],zt=0.9*Math.min(w/v.b[0],(h-(narrow?30:36))/v.b[1]);let z=zt,cx=v.c[0],cy=v.c[1];
+  if(FROM&&playing){const u=(t-T0)/DUR;if(u>=1)FROM=null;else{const s=u*u*(3-2*u);z=Math.exp(Math.log(FROM.z)*(1-s)+Math.log(zt)*s);
+    if(zt>FROM.z){const k=(1-s)*FROM.z/z;cx=v.c[0]+(FROM.c[0]-v.c[0])*k;cy=v.c[1]+(FROM.c[1]-v.c[1])*k;}else{const k=s*zt/z;cx=FROM.c[0]+(v.c[0]-FROM.c[0])*k;cy=FROM.c[1]+(v.c[1]-FROM.c[1])*k;}}}
+  else FROM=null;
+  CUR={c:[cx,cy],z};const oy=h/2+(narrow?10:12),X=x=>w/2+(x-cx)*z,Y=y=>oy+(y-cy)*z,pz=P*z;
+  const vx0=cx-w/2/z,vx1=cx+w/2/z,vy0=cy-oy/z,vy1=cy+(h-oy)/z;
+  // the housing, and the window inside its blue frame
+  bg(c,w,h);if(z<40){const hw=G.hw*z,hh=G.hh*z,r=Math.min(16,hw*0.05),m=hw*G.rim,hx=X(G.fw/2)-hw/2,hy=Y(G.fh/2)-hh/2;
+    c.beginPath();c.roundRect(hx,hy,hw,hh,r);c.fillStyle=G.frame;c.fill();pen(c,2);c.stroke();c.beginPath();c.roundRect(hx+m,hy+m,hw-2*m,hh-2*m,Math.max(1,r-m));c.fillStyle=WHITE;c.fill();pen(c,1.2);c.stroke();
+    c.fillStyle=G.gap;c.fillRect(X(0),Y(0),G.fw*z,G.fh*z);}
+  else bg(c,w,h,G.gap);
+  // the modules
+  for(let i=0;i<4;i++)for(let j=0;j<8;j++){const mx=i*PX,my=j*PY;if(mx>vx1||mx+MW<vx0||my-WB>vy1||my+MH+WB<vy0)continue;
+    if(z>3.5){const a=cl((z-3.5)/3);c.globalAlpha=a;[my-WB,my+MH].forEach(y=>{rectF(c,X(mx),Y(y),MW*z,WB*z,STEEL,1);
+      if(z>4.5)for(let x=mx+0.4;x<mx+MW;x+=0.8){if(x<vx0||x>vx1)continue;line(c,X(x),Y(y)+1,X(x),Y(y+WB)-1,1,'rgba(27,27,27,.6)');}});c.globalAlpha=1;}
+    rectF(c,X(mx),Y(my),MW*z,MH*z,'#edf2f6',z<3?1.2:2);
+    // every eighth line between pixels, at the magnification of one chip
+    const s8=8*pz,a8=cl((s8-5)/4)*cl((14-pz)/8);if(a8>0){pen(c,1,'rgba(47,109,181,'+(0.3*a8).toFixed(3)+')');c.beginPath();
+      for(let k=8;k<1024;k+=8){const x=mx+k*P*MW/(1024*P);if(x<vx0||x>vx1)continue;c.moveTo(X(x),Y(my));c.lineTo(X(x),Y(my+MH));}
+      for(let k=8;k<512;k+=8){const y=my+k*P;if(y<vy0||y>vy1)continue;c.moveTo(X(mx),Y(y));c.lineTo(X(mx+MW),Y(y));}c.stroke();}
+    // the pixels, each with the bump bond beneath it
+    const ap=cl((pz-5)/9);if(ap>0){const i0=Math.max(0,Math.floor((vx0-mx)/P)),i1=Math.min(1028,Math.ceil((vx1-mx)/P)),j0=Math.max(0,Math.floor((vy0-my)/P)),j1=Math.min(512,Math.ceil((vy1-my)/P));
+      if(pz>22){c.globalAlpha=cl((pz-22)/14);for(let a=i0;a<i1;a++){const wd=WIDE(a);if(wd===-1||wd===0)continue;for(let b=j0;b<j1;b++)disc(c,X(mx+(a+0.5)*P),Y(my+(b+0.5)*P),pz*0.14,'#c9d0d8',1.4);}c.globalAlpha=1;
+        // the virtual halves of the wide pixels, hatched
+        for(let a=i0;a<i1;a++){const wd=WIDE(a);if(wd!==-1&&wd!==0)continue;const xa=X(mx+a*P),ya0=Y(Math.max(my,vy0)),ya1=Y(Math.min(my+MH,vy1));c.save();c.beginPath();c.rect(xa,ya0,pz,ya1-ya0);c.clip();c.fillStyle='rgba(159,182,204,.35)';c.fillRect(xa,ya0,pz,ya1-ya0);
+          pen(c,1.2,'rgba(27,27,27,.35)');c.beginPath();for(let q=ya0-pz;q<ya1;q+=9){c.moveTo(xa,q+pz);c.lineTo(xa+pz,q);}c.stroke();c.restore();}}
+      pen(c,1.3,'rgba(47,109,181,'+(0.75*ap).toFixed(3)+')');c.setLineDash([5,5]);c.beginPath();
+      for(let a=i0;a<=i1;a++){const wd=WIDE(a);if(wd===-1||wd===1)continue;c.moveTo(X(mx+a*P),Y(Math.max(my,vy0)));c.lineTo(X(mx+a*P),Y(Math.min(my+MH,vy1)));}
+      for(let b=j0;b<=j1;b++){c.moveTo(X(Math.max(mx,vx0)),Y(my+b*P));c.lineTo(X(Math.min(mx+MW,vx1)),Y(my+b*P));}c.stroke();c.setLineDash([]);}
+    // the eight chips beneath the silicon
+    const ac=cl((CH*z-24)/26)*Math.max(0.75,cl((60-pz)/30));if(ac>0){pen(c,narrow?1.6:2,'rgba(27,27,27,'+(0.7*ac).toFixed(3)+')');c.setLineDash([7,6]);c.beginPath();
+      for(let k=1;k<4;k++){c.moveTo(X(mx+k*CW),Y(my));c.lineTo(X(mx+k*CW),Y(my+MH));}c.moveTo(X(mx),Y(my+CH));c.lineTo(X(mx+MW),Y(my+CH));c.stroke();c.setLineDash([]);}}
+  // what the next step looks at, picked out
+  const box=(x,y,bw,bh)=>{pen(c,5,INK);c.strokeRect(X(x),Y(y),bw*z,bh*z);pen(c,2.6,YEL);c.strokeRect(X(x),Y(y),bw*z,bh*z);};
+  if(MW*z<w*0.4)box(M0[0],M0[1],MW,MH);else if(CW*z<w*0.4)box(C0[0],C0[1],CW,CH);else if(pz<22)box(Q0[0],Q0[1],8*P,4*P);
+  else{c.fillStyle='rgba(246,197,46,.45)';c.fillRect(X(SEL[0]),Y(SEL[1]),pz,pz);pen(c,2.4);c.strokeRect(X(SEL[0]),Y(SEL[1]),pz,pz);disc(c,X(SEL[0]+P/2),Y(SEL[1]+P/2),pz*0.14,'#c9d0d8',1.4);pen(c,2.6);c.strokeRect(X(Q0[0]+2*P),Y(Q0[1]+P),2*pz,pz);}
+  // labels, once the view has settled
+  if(!FROM){const T={det:narrow?'32 modules':'the whole detector: 32 modules',mod:narrow?'one module':'one module: one piece of silicon over eight chips',chip:narrow?'one readout chip':'one readout chip: 256 × 256 pixels',pix:narrow?'where two chips meet':'pixels where two chips meet'}[LV];
+    cap(c,T,narrow?8:12,narrow?15:19,'left',fs);
+    if(LV==='det'){tag(c,'one module',X(M0[0]+MW/2),Y(M0[1])-(narrow?13:15),'center',fs);if(!narrow){tag(c,'4 across',X(G.fw/2),Y(0)-G.hh*z*0.035,'center',fs-1);tag(c,'8 down',X(G.fw)+G.hw*z*0.16,Y(G.fh/2),'left',fs-1);}}
+    if(LV==='mod'){tag(c,narrow?'one chip':'one readout chip, under the silicon',X(C0[0]+CW/2),Y(C0[1]+CH/2),'center',fs);tag(c,narrow?'wire bonds':'chip edges with their wire bonds',X(M0[0]+MW*0.72),Y(M0[1]-WB)-(narrow?13:15),'center',fs);
+      tag(c,'gap',X(M0[0]+MW+G.gx/2),Y(M0[1]+MH*0.75),'center',fs-1);}
+    if(LV==='chip')tag(c,'these pixels',X(Q0[0])-(narrow?8:10),Y(Q0[1]+2*P),'right',fs);
+    if(LV==='pix'){tag(c,'one pixel',X(SEL[0]+P/2),Y(SEL[1])-(narrow?13:15),'center',fs);tag(c,narrow?'bump bond':'bump bond, underneath',X(Q0[0]+6.5*P),Y(Q0[1]+1.5*P)+pz*0.14+(narrow?12:15),'center',fs);
+      tag(c,narrow?'wide pixel':'one wide pixel, 150 µm',X(Q0[0]+3*P),Y(Q0[1]+P)-(narrow?13:15),'center',fs);tag(c,narrow?'virtual':'virtual pixel: no circuit',X(Q0[0]+4.5*P),Y(Q0[1]+3.5*P),'center',fs);
+      tag(c,narrow?'join':'join between two chips',X(Q0[0]+4*P),Y(Q0[1]+2.5*P),'center',fs-1);}}
+  // a scale bar
+  const Ls=[100,50,10,5,1,0.5,0.075],Lb=Ls.find(l=>l*z<=w*0.24)||0.075,bx=w-(narrow?10:16)-Lb*z,by=h-(narrow?12:15);
+  c.fillStyle='rgba(255,255,255,.85)';c.fillRect(bx-8,by-fs-12,Lb*z+16,fs+22);line(c,bx,by,bx+Lb*z,by,3);line(c,bx,by-5,bx,by+5,2);line(c,bx+Lb*z,by-5,bx+Lb*z,by+5,2);
+  txt(c,Lb<0.1?'75 µm':Lb<1?'0.5 mm':Lb+' mm',bx+Lb*z/2,by-fs*0.5-5,fs,'center');
+});
+const IDS=[['qM0','det'],['qM1','mod'],['qM2','chip'],['qM3','pix']];
+function setLv(l){if(CUR&&l!==LV&&playing){FROM={c:CUR.c.slice(),z:CUR.z};T0=TN;const v=V[l],zt=0.9*Math.min(F.w/v.b[0],F.h/v.b[1]);DUR=0.8+0.3*Math.abs(Math.log(zt/CUR.z));}else FROM=null;
+  LV=l;IDS.forEach(([id,v])=>$(id).setAttribute('aria-pressed',String(v===l)));const s=SAY[l];setT('qMw',s[0]);setT('qMs',s[1]);setT('qMp',s[2]);setT('qMn',s[3]);F.w&&F.draw(F);}
+IDS.forEach(([id,v])=>$(id).addEventListener('click',()=>setLv(v)));setLv('det');
+}
+
+// ---------- 1: how much of the beam the sensor stops ----------
+if($('qQeCv')){
+let E=12.66;
+const F=fig('qQeCv',w=>w<560?1.2:2.8,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const gx=w*0.1,gw=w*0.84,gy=h*0.1,gh=h*0.68,X=e=>gx+(e-5)/25*gw,Y=q=>gy+gh*(1-q);
+  rectF(c,gx,gy,gw,gh,WHITE,2);[0.25,0.5,0.75].forEach(q=>{line(c,gx,Y(q),gx+gw,Y(q),1,'rgba(27,27,27,.2)');});
+  [0,0.5,1].forEach(q=>txt(c,(q*100)+'%',gx-6,Y(q),fs,'right',MUT));
+  pen(c,3,BLUE);c.beginPath();for(let i=0;i<=100;i++){const e=5+i/4;i?c.lineTo(X(e),Y(qe(e))):c.moveTo(X(e),Y(qe(e)));}c.stroke();
+  [5,10,15,20,25,30].forEach(e=>{line(c,X(e),gy+gh,X(e),gy+gh+5,2);txt(c,e+' keV',X(e),gy+gh+(narrow?14:17),fs,e===5?'left':e===30?'right':'center');});
+  line(c,X(E),gy,X(E),gy+gh,1.6,RED,[5,4]);disc(c,X(E),Y(qe(E)),6,YEL,2);tag(c,(qe(E)*100).toFixed(0)+'% stopped',X(E)+(E>22?-10:10),Y(qe(E))-(narrow?16:18),E>22?'right':'left',fs);
+  if(!narrow)txt(c,'share of the X-rays stopped in 450 µm of silicon',gx+gw-8,gy+15,fs,'right',MUT);
+},false);
+bind('qE',v=>v.toFixed(2)+' keV',()=>{E=+$('qE').value;setT('qQ',(qe(E)*100).toFixed(0)+'%');setT('qL',(1e4/muSi(E)).toFixed(0)+' µm');F.w&&F.draw(F);});
+}
+
+// ---------- 2: the two kinds of charge drift apart, the holes are shared between two pixels, and the two thresholds ----------
+// EIGER2 with a silicon sensor: positive high voltage on the face the X-rays enter, and the holes are collected at the pixels
+// (Donath et al., J. Synchrotron Rad. 30, 723, 2023). The electrons go to the front face.
+if($('qShareCv')){
+let XH=-20,TH=0.5,EM=1,ZA=120;const SG=10,UP=1.3,TK=450;   // SG: the width (one sigma, microns) of a cloud that has drifted the whole thickness TK. ZA: depth at which the photon is absorbed
+// diffusion while drifting in a steady field: the width grows as the square root of the distance drifted, for electrons and holes alike
+const sgAt=z=>Math.max(0.6,SG*Math.sqrt(Math.max(0,z)/TK)),sgPix=()=>sgAt(TK-ZA),share=()=>0.5*(1+erf(XH/(sgPix()*Math.SQRT2)));
+// each charge has a fixed place in its cloud, as a number of cloud-widths across and along the drift (seeded, so that they do not flicker)
+const EL=(()=>{const r=rng(41),g=()=>{let a=0;for(let i=0;i<6;i++)a+=r();return (a-3)*1.41;},E=[];for(let i=0;i<240;i++)E.push([g(),g()]);return E;})();
+const HOLE='#1f4f8f',ELEC='#b4452f';
+const F=fig('qShareCv',w=>w<560?0.86:2.05,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const x0=w*(narrow?0.04:0.05),x1=w*(narrow?0.72:0.7),yt=h*(narrow?0.2:0.2),yb=h*(narrow?0.44:0.47),pw=sensor(c,x0,x1,yt,yb,2,fs),xm=(x0+x1)/2,sc=pw/75,hx=xm+XH*sc,fr=share(),fl=1-fr,Y=z=>yt+(yb-yt)*z/TK,ya=Y(ZA);
+  // the contact on the front face, at positive high voltage, and the field it makes through the silicon
+  const cth=narrow?5:7;rectF(c,x0,yt-cth,x1-x0,cth,LTRED,1.6);for(let i=0;i<(narrow?7:11);i++)txt(c,'+',x0+(i+0.5)*(x1-x0)/(narrow?7:11),yt-cth-(narrow?7:8),fs,'center',RED);
+  [x0+pw*0.1,x1-pw*0.1].forEach(x=>arrow(c,x,yt+8,x,yb-8,'rgba(214,69,52,.4)',1.8,7));
+  txt(c,narrow?'field':'electric field',x0+pw*0.1+7,yt+(narrow?12:14),fs-2,'left','#b4452f');
+  // the paths: holes down to the pixels, electrons up to the front face, each widening as it goes
+  const env=(z0,z1,col)=>{c.fillStyle=col;c.beginPath();const n=14,P=[];for(let i=0;i<=n;i++){const z=z0+(z1-z0)*i/n;P.push([2.2*sgAt(Math.abs(z-z0))*sc,Y(z)]);}
+    P.forEach((p,i)=>i?c.lineTo(hx+p[0],p[1]):c.moveTo(hx+p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(hx-P[i][0],P[i][1]);c.closePath();c.fill();};
+  c.save();c.beginPath();c.rect(x0,yt,x1-x0,yb-yt);c.clip();env(ZA,TK,'rgba(47,109,181,.16)');env(ZA,0,'rgba(180,69,47,.13)');c.restore();
+  // one cycle: the X-ray arrives, then the two clouds drift apart. Electrons move about three times as fast as holes
+  const per=3.4,u=t%per,ta=0.35,vh=TK/1.9,tt=Math.max(0,u-ta),zh=Math.min(TK,ZA+vh*tt),ze=Math.max(0,ZA-3*vh*tt),al=u>per-0.4?Math.max(0,(per-u)/0.4):1,rd=narrow?1.8:2.5,n=EM>1?120:40;
+  arrow(c,hx,h*0.02,hx,u<ta?h*0.02+(ya-h*0.02)*(u/ta):ya,EM>1?PUR:ORG,EM>1?4:3,9);
+  if(u>=ta){c.save();c.beginPath();c.rect(x0,yt,x1-x0,yb-yt);c.clip();c.globalAlpha=al;
+    const sh=sgAt(zh-ZA)*sc,se=sgAt(ZA-ze)*sc,vs=(yb-yt)/TK*sc?1:1;
+    for(let i=0;i<n;i++){const ex=hx+EL[i][0]*se,ey=Math.max(yt+rd+1,Math.min(yb-rd-1,Y(ze)+EL[i][1]*Math.min(se,(yb-yt)*0.06)));c.beginPath();c.arc(ex,ey,rd*0.9,0,7);c.fillStyle=ELEC;c.fill();}
+    for(let i=0;i<n;i++){const q=EL[i+120],px=hx+q[0]*sh,py=Math.max(yt+rd+1,Math.min(yb-rd-1,Y(zh)+q[1]*Math.min(sh,(yb-yt)*0.06)));c.beginPath();c.arc(px,py,rd,0,7);c.fillStyle=WHITE;c.fill();pen(c,narrow?1.3:1.6,HOLE);c.stroke();}
+    c.restore();}
+  flash(c,hx,ya,(u-ta)/0.3,narrow?18:24);line(c,x0,yt-cth-(narrow?20:24),x0+pw,yt-cth-(narrow?20:24),1.4,MUT);txt(c,'one pixel: 75 µm',x0+pw/2,yt-cth-(narrow?28:33),fs-1,'center',MUT);
+  tag(c,narrow?'+ voltage':'front contact: positive voltage',x1,yt-cth-(narrow?28:32),'right',fs-1,RED);
+  // what each pixel collects, in units of one photon of the beam, against the two thresholds
+  const by=h*0.97,bh=h*(narrow?0.27:0.26),top=EM>1?3.2:1.5,YB=v=>by-Math.min(v,top)/top*bh;
+  [[fl*EM,x0+pw/2,narrow?'left':'left pixel'],[fr*EM,x1-pw/2,narrow?'right':'right pixel']].forEach(([v,x,s2])=>{const bw=pw*0.3;rectF(c,x-bw/2,by-bh,bw,bh,WHITE,2);c.fillStyle=v>=UP?PUR:v>=TH?GRN:GREY;c.fillRect(x-bw/2+1,YB(v),bw-2,by-YB(v)-1);
+    tag(c,s2+': '+(v*100).toFixed(0)+'%',x,by-bh-(narrow?12:14),'center',fs);});
+  line(c,x0,YB(TH),x1,YB(TH),2,RED,[7,5]);tag(c,narrow?'lower':'lower threshold',xm,YB(TH)+(narrow?12:14),'center',fs,RED);
+  line(c,x0,YB(UP),x1,YB(UP),2,PUR,[7,5]);tag(c,narrow?'upper':'upper threshold, 130%',xm,narrow?YB(UP)+12:YB(UP)-14,'center',fs,PUR);
+  // beside it, the same two pixels in their true proportions: 150 microns wide and 450 thick
+  const ih=h*(narrow?0.5:0.6),iw=ih/3,ix=w*(narrow?0.865:0.865)-iw/2,iy=h*(narrow?0.2:0.17),k=iw/150,ihx=ix+iw/2+XH*k,IY=z=>iy+ih*z/TK;
+  rectF(c,ix,iy,iw,ih,'#dfe7ee',2);rectF(c,ix,iy-3,iw,3,LTRED,1);line(c,ix+iw/2,iy,ix+iw/2,iy+ih,1,MUT,[3,4]);
+  c.save();c.beginPath();c.rect(ix,iy,iw,ih);c.clip();
+  [[ZA,TK,'rgba(47,109,181,.55)'],[ZA,0,'rgba(180,69,47,.45)']].forEach(([z0,z1,col])=>{c.fillStyle=col;c.beginPath();const m=12,P=[];for(let i=0;i<=m;i++){const z=z0+(z1-z0)*i/m;P.push([Math.max(0.6,2.2*sgAt(Math.abs(z-z0))*k),IY(z)]);}
+    P.forEach((p,i)=>i?c.lineTo(ihx+p[0],p[1]):c.moveTo(ihx+p[0],p[1]));for(let i=m;i>=0;i--)c.lineTo(ihx-P[i][0],P[i][1]);c.closePath();c.fill();});
+  c.restore();disc(c,ihx,IY(ZA),narrow?2.4:3,EM>1?PUR:ORG,1);
+  txt(c,narrow?'to scale':'true proportions',ix+iw/2,iy-(narrow?12:14),fs-1,'center',MUT);txt(c,narrow?'150 × 450 µm':'150 µm',ix+iw/2,iy+ih+(narrow?10:12),fs-1,'center',MUT);
+  if(!narrow){txt(c,'450',ix-5,iy+ih/2-fs*0.5,fs-1,'right',MUT);txt(c,'µm',ix-5,iy+ih/2+fs*0.55,fs-1,'right',MUT);}
+  // the key
+  const kx=narrow?w*0.76:w*0.775,ky=iy+ih+(narrow?30:36);c.beginPath();c.arc(kx,ky,rd+0.6,0,7);c.fillStyle=WHITE;c.fill();pen(c,1.6,HOLE);c.stroke();txt(c,narrow?'holes':'holes: to the pixels',kx+9,ky+1,fs-1,'left');
+  c.beginPath();c.arc(kx,ky+fs+5,rd,0,7);c.fillStyle=ELEC;c.fill();txt(c,narrow?'electrons':'electrons: to the front',kx+9,ky+fs+6,fs-1,'left');
+});
+const where=(a,b)=>a&&b?'twice: once in each pixel':a?'once, in the left pixel':b?'once, in the right pixel':'';
+const up=()=>{XH=+$('qX').value;TH=+$('qTh').value/100;ZA=+$('qZ').value;const fr=share(),fl=1-fr,vl=fl*EM,vr=fr*EM,l1=vl>=TH,r1=vr>=TH,l2=vl>=UP,r2=vr>=UP,dl=l1&&!l2,dr=r1&&!r2;
+  setT('qLft',(vl*100).toFixed(0)+'%');setT('qRgt',(vr*100).toFixed(0)+'%');setT('qSg',sgPix().toFixed(1)+' µm, after drifting '+(TK-ZA).toFixed(0)+' µm');
+  setT('qCnt',where(l1,r1)||'not at all: the X-ray is lost');setT('qUp',where(l2,r2)||'no');
+  setT('qDif',EM>1?(where(dl,dr)?'one count, '+(dl&&dr?'in each pixel':dl?'in the left pixel':'in the right pixel')+': it slips through':'nothing: the photon is removed'):(where(dl,dr)||'nothing'));
+  F.w&&F.draw(F);};
+bind('qX',v=>(v<0?Math.abs(v).toFixed(0)+' µm left':v>0?v.toFixed(0)+' µm right':'on the border'),up);bind('qTh',v=>v.toFixed(0)+'% of the photon energy',up);bind('qZ',v=>v.toFixed(0)+' µm below the front face',up);
+[['qE1',1],['qE3',3]].forEach(([id,e])=>$(id).addEventListener('click',()=>{EM=e;$('qE1').setAttribute('aria-pressed',String(e===1));$('qE3').setAttribute('aria-pressed',String(e===3));up();}));
+}
+
+// ---------- 3a: what is in the readout chip. One pixel's circuit, from the bump bond to the counters ----------
+// Each pixel of the EIGER2 chip has a charge-sensitive amplifier, a comparator for each of the two thresholds, and two counters for each
+// threshold (DECTRIS EIGER2 user manual, sections 3.2.2 to 3.2.4; Donath et al., 2023). The pulse shape and the times are schematic.
+if($('qAsicCv')){
+let MODE='one',T0=0,TN=0;const TH=0.5,UP=1.3,TR=1.9,OFF=1.8,X0=-0.5,X1=6;   // times in units of the pulse's rise time. TR: the retrigger time, a little longer than one pulse stays over the lower threshold
+const one=x=>x>0?Math.pow(x*Math.exp(1-x),2):0,wob=x=>0.018*Math.sin(x*7.3+1)+0.014*Math.sin(x*13.1+2.2)+0.008*Math.sin(x*23.7);
+const sig=x=>(MODE==='noise'?0:one(x)+(MODE==='two'?one(x-OFF):0))+wob(x);
+// when each comparator's counter goes up, found by stepping along the pulse: on rising through the threshold, and again each time the pulse is still over it one retrigger time later
+function events(th){const E=[];let hi=false,last=-99;for(let x=X0;x<=X1;x+=0.01){const v=sig(x)>=th;if(v&&!hi){E.push(x);last=x;}else if(v&&x-last>=TR){E.push(x);last=x;}hi=v;}return E;}
+const F=fig('qAsicCv',w=>w<560?0.74:2.15,f=>{const {ctx:c,w,h,t}=f;TN=t;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const per=4.6,tt=Math.max(0,t-T0),k=Math.floor(tt/per),u=tt%per,sw=Math.max(0,Math.min(1,(u-0.6)/2.4)),xn=X0+(X1-X0)*sw,E1=events(TH),E2=events(UP),n1=E1.filter(e=>e<=xn).length,n2=E2.filter(e=>e<=xn).length;
+  // the chip: a grid of pixel cells, with one picked out
+  const cs=narrow?h*0.2:Math.min(w*0.17,h*0.5),cx0=narrow?w*0.04:w*0.03,cy0=narrow?h*0.05:h*0.2,ng=8,cw=cs/ng;
+  rectF(c,cx0-4,cy0-4,cs+8,cs+8,STEEL,2);for(let i=0;i<ng;i++)for(let j=0;j<ng;j++){const on=i===5&&j===3;rectF(c,cx0+i*cw+1,cy0+j*cw+1,cw-2,cw-2,on?YEL:'#c9d6e2',on?1.8:0.8);}
+  if(narrow){txt(c,'one readout chip:',cx0+cs+14,cy0+fs,fs,'left');txt(c,'256 × 256 pixels',cx0+cs+14,cy0+fs*2.3,fs,'left');txt(c,'256 chips in the detector',cx0+cs+14,cy0+fs*3.9,fs-1,'left',MUT);}
+  else{txt(c,'one readout chip',cx0+cs/2,cy0+cs+22,fs,'center');txt(c,'256 × 256 pixels',cx0+cs/2,cy0+cs+41,fs,'center');txt(c,'256 chips in the detector',cx0+cs/2,cy0+cs+62,fs-1,'center',MUT);}
+  // the panel: one pixel's circuit
+  const px=narrow?w*0.03:w*0.245,py=narrow?h*0.3:h*0.1,pW=narrow?w*0.94:w*0.735,pH=narrow?h*0.68:h*0.84;
+  line(c,cx0+6*cw,cy0+3*cw,px,py,1.4,INK,[4,4]);line(c,cx0+6*cw,cy0+4*cw,px,py+pH,1.4,INK,[4,4]);
+  rectF(c,px,py,pW,pH,'#fbfdfe',2.4);cap(c,narrow?'one pixel':'the circuit of one pixel, 75 µm square',px+10,py+(narrow?12:15),'left',fs);
+  // where things are
+  const L=narrow?{pad:[px+pW*0.1,py+pH*0.3],amp:[px+pW*0.3,py+pH*0.3],sc:[px+pW*0.46,py+pH*0.14,pW*0.5,pH*0.32],cmpX:px+pW*0.3,cntX:px+pW*0.72,y1:py+pH*0.66,y2:py+pH*0.88,bw:pW*0.3,bh:pH*0.13}
+                 :{pad:[px+pW*0.09,py+pH*0.5],amp:[px+pW*0.2,py+pH*0.5],sc:[px+pW*0.28,py+pH*0.22,pW*0.3,pH*0.56],cmpX:px+pW*0.7,cntX:px+pW*0.9,y1:py+pH*0.32,y2:py+pH*0.72,bw:pW*0.155,bh:pH*0.2};
+  const [sx,sy,sW,sH]=L.sc,ymax=1.7,SX=x=>sx+(x-X0)/(X1-X0)*sW,SY=v=>sy+sH-Math.max(-0.05,Math.min(ymax,v))/ymax*sH*0.92-sH*0.04;
+  // wires
+  const bus=narrow?L.amp[0]:sx+sW+pW*0.035;
+  line(c,L.pad[0],L.pad[1],L.amp[0]-18,L.amp[1],2);line(c,L.amp[0]+16,L.amp[1],sx,L.amp[1],2);
+  if(narrow){line(c,L.amp[0],L.amp[1]+18,L.amp[0],L.y2,2);[L.y1,L.y2].forEach(y=>line(c,L.amp[0],y,L.cmpX-L.bw/2,y,2));}
+  else{line(c,sx+sW,L.amp[1],bus,L.amp[1],2);line(c,bus,L.y1,bus,L.y2,2);[L.y1,L.y2].forEach(y=>line(c,bus,y,L.cmpX-L.bw/2,y,2));}
+  [L.y1,L.y2].forEach(y=>arrow(c,L.cmpX+L.bw/2,y,L.cntX-L.bw*0.42,y,INK,2,7));
+  // the pad under the bump bond, and the charge arriving
+  rectF(c,L.pad[0]-13,L.pad[1]-9,26,18,YEL,2);disc(c,L.pad[0],L.pad[1]-17,7,'#c3cad2',1.8);txt(c,narrow?'bump':'from the bump bond',L.pad[0],L.pad[1]+(narrow?22:26),fs-1,'center',MUT);
+  if(MODE!=='noise'&&u<0.6){const q=u/0.6;c.beginPath();c.arc(L.pad[0]+(L.amp[0]-18-L.pad[0])*q,L.pad[1],5,0,7);c.fillStyle=WHITE;c.fill();pen(c,2,'#1f4f8f');c.stroke();}
+  // the amplifier
+  poly(c,[[L.amp[0]-18,L.amp[1]-17],[L.amp[0]-18,L.amp[1]+17],[L.amp[0]+16,L.amp[1]]],LTYEL,2);txt(c,'amplifier',L.amp[0],L.amp[1]-(narrow?26:30),fs-1,'center');
+  // its output, as on an oscilloscope, with the two thresholds
+  rectF(c,sx,sy,sW,sH,WHITE,2);line(c,sx,SY(0),sx+sW,SY(0),1,'#c3cbd1');
+  line(c,sx,SY(TH),sx+sW,SY(TH),1.6,RED,[6,4]);line(c,sx,SY(UP),sx+sW,SY(UP),1.6,PUR,[6,4]);
+  txt(c,'lower',sx+sW-4,SY(TH)-7,fs-2,'right',RED);txt(c,'upper',sx+sW-4,SY(UP)-7,fs-2,'right',PUR);
+  pen(c,2.4,BLUE);c.beginPath();for(let x=X0;x<=xn;x+=0.04){const X=SX(x),Yv=SY(sig(x));x===X0?c.moveTo(X,Yv):c.lineTo(X,Yv);}c.stroke();
+  E1.filter(e=>e<=xn).forEach((e,i)=>{line(c,SX(e),sy+3,SX(e),sy+sH-3,1.4,GDK,[2,3]);tag(c,i?'+1 again':'+1',SX(e)+(i?(narrow?26:32):(narrow?-12:-14)),sy+12,'center',fs-2,GDK);});
+  txt(c,narrow?'the pulse':'the pulse from the amplifier',sx+4,sy+sH+(narrow?10:13),fs-1,'left',MUT);
+  // the comparators and the counters
+  const hi1=sig(xn)>=TH&&u>0.6&&sw<1,hi2=sig(xn)>=UP&&u>0.6&&sw<1,img=Math.floor(k/3),act=img%2,inImg=k%3,base1=inImg*E1.length,base2=inImg*E2.length;
+  [[L.y1,'over the upper threshold?',PUR,hi2,base2+n2,3*E2.length],[L.y2,'over the lower threshold?',RED,hi1,base1+n1,3*E1.length]].forEach(([y,s2,col,hi,cnt,full],r)=>{
+    rectF(c,L.cmpX-L.bw/2,y-L.bh/2,L.bw,L.bh,hi?(r?'#fbd3cd':'#e3d8f3'):WHITE,2.2);
+    const words=narrow?[r?'over lower':'over upper','threshold?']:['over the '+(r?'lower':'upper'),'threshold?'];txt(c,words[0],L.cmpX,y-fs*0.45,fs-1,'center',col);txt(c,words[1],L.cmpX,y+fs*0.65,fs-1,'center',col);
+    // two counters: one counting, one being read out. They change places at the end of each image
+    const bw=L.bw*0.42,gap=4;[0,1].forEach(q=>{const on=q===act,x=L.cntX+(q?gap/2:-bw-gap/2),v=on?cnt:(img>0?full:0);rectF(c,x,y-L.bh*0.36,bw,L.bh*0.72,on?LTGRN:'#e6ebef',on?2.2:1.4);txt(c,String(v),x+bw/2,y+1,fs,'center',on?INK:'#7d8b96');});
+    if(!r)txt(c,narrow?'2 counters each':'two counters for each threshold',px+pW-8,y-L.bh/2-(narrow?8:10),fs-2,'right',MUT);});
+  txt(c,narrow?'green: counting. gray: being read out':'green: counting now.  gray: being read out',px+pW-8,py+pH-(narrow?9:11),fs-2,'right',MUT);
+});
+const say={one:'One photon: the pulse crosses the lower threshold once, and the counter goes up by one.',two:'Two photons, close together: their pulses merge. The pulse is still over the threshold one pulse-length later, so the counter goes up again.',noise:'No photon: the electrical noise never reaches the threshold, and nothing is counted.'};
+function setMode(m){MODE=m;T0=TN;[['qA1','one'],['qA2','two'],['qA0','noise']].forEach(([id,v])=>$(id).setAttribute('aria-pressed',String(v===m)));setT('qAs',say[m]);F.w&&F.draw(F);}
+[['qA1','one'],['qA2','two'],['qA0','noise']].forEach(([id,v])=>$(id).addEventListener('click',()=>setMode(v)));setMode('one');
+}
+
+// ---------- 3: counting at high rates ----------
+if($('qRateCv')){
+let LN=6;const TAU=8e-8,obs=n=>n/(1+n*TAU);   // a dead time of 80 ns, for illustration: the counted rate then levels off at 12.5 million a second, the figure reported for EIGER2 with silicon
+const fmtR=n=>n>=1e6?(n/1e6).toFixed(n<1e7?1:0)+' million':n>=1e3?(n/1e3).toFixed(0)+' thousand':n.toFixed(0);
+const F=fig('qRateCv',w=>w<560?1.15:2.6,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const gx=w*0.13,gw=w*0.8,gy=h*0.08,gh=h*0.7,X=l=>gx+(l-4)/4*gw,Y=l=>gy+gh*(1-(l-4)/4);
+  rectF(c,gx,gy,gw,gh,WHITE,2);
+  [4,5,6,7,8].forEach(l=>{line(c,X(l),gy+gh,X(l),gy+gh+5,2);txt(c,['10 thousand','100 thousand','1 million','10 million','100 million'][l-4],X(l),gy+gh+(narrow?14:17),narrow?10:fs,l===4?'left':l===8?'right':'center');if(l>4&&l<8)line(c,gx,Y(l),gx+gw,Y(l),1,'rgba(27,27,27,.18)');});
+  line(c,X(4),Y(4),X(8),Y(8),1.6,MUT,[6,5]);
+  pen(c,3,BLUE);c.beginPath();for(let i=0;i<=80;i++){const l=4+i/20,m=Math.log10(obs(Math.pow(10,l)));i?c.lineTo(X(l),Y(m)):c.moveTo(X(l),Y(m));}c.stroke();
+  const n=Math.pow(10,LN),m=Math.log10(obs(n));line(c,X(LN),Y(LN),X(LN),Y(m),2,RED);disc(c,X(LN),Y(m),6,YEL,2);
+  line(c,X(7),gy,X(7),gy+gh,1.4,RED,[4,4]);tag(c,'rated limit',X(7)-6,gy+gh-(narrow?12:14),'right',fs,RED);
+  txt(c,'X-rays arriving at one pixel each second',gx+gw,gy+gh+(narrow?30:36),fs,'right',MUT);txt(c,'counted',gx+6,gy+(narrow?12:15),fs,'left',BLUE);tag(c,'every one counted',X(7.2),Y(7.55),'right',fs,MUT);
+},false);
+bind('qN',v=>fmtR(Math.pow(10,v))+' per second',()=>{LN=+$('qN').value;const n=Math.pow(10,LN),m=obs(n);setT('qM',fmtR(m)+' per second');setT('qLoss',(100*(1-m/n)).toFixed(1-m/n<0.1?1:0)+'%');F.w&&F.draw(F);});
+}
+
+// ---------- 4: counting statistics ----------
+if($('qPoisCv')){
+let LM=2;const r=rng(13),Z=[];for(let i=0;i<60;i++){const u=Math.max(1e-9,r()),v=r();Z.push(Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v));}
+// below 100 X-rays the dots are true Poisson counts, each found from the same fixed random number so they move smoothly with the slider;
+// above it the bell curve is indistinguishable from Poisson and is used as before
+const U=Z.map(z=>0.5*(1+erf(z/Math.SQRT2))),pois=(mu,u)=>{let k=0,p=Math.exp(-mu),s=p;while(s<u&&k<2000){k++;p*=mu/k;s+=p;}return k;};
+const F=fig('qPoisCv',w=>w<560?1.2:2.8,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15;
+  const mu=Math.pow(10,LM),sg=Math.sqrt(mu),gx=w*0.13,gw=w*0.82,gy=h*0.1,gh=h*0.74,span=Math.max(4*sg,mu*0.02),Y=v=>gy+gh/2-(v-mu)/span*gh/2;
+  rectF(c,gx,gy,gw,gh,WHITE,2);c.fillStyle='rgba(47,109,181,.18)';c.fillRect(gx+1,Y(mu+sg),gw-2,Y(mu-sg)-Y(mu+sg));
+  line(c,gx,Y(mu),gx+gw,Y(mu),1.6,BLUE);
+  Z.forEach((zz,i)=>{const v=mu<=100?pois(mu,U[i]):Math.max(0,Math.round(mu+zz*sg)),y=Math.max(gy+4,Math.min(gy+gh-4,Y(v)));c.fillStyle=INK;c.beginPath();c.arc(gx+(i+0.5)/60*gw,y,narrow?2.4:3.2,0,7);c.fill();});
+  txt(c,big(mu)+'',gx-6,Y(mu),fs,'right',BLUE);txt(c,'+√N',gx-6,Y(mu+sg),fs,'right',MUT);txt(c,'−√N',gx-6,Y(mu-sg),fs,'right',MUT);
+  txt(c,'the same spot, measured 60 times',gx+gw,gy+gh+(narrow?13:16),fs,'right',MUT);
+},false);
+bind('qMu',v=>big(Math.pow(10,v))+' X-rays',()=>{LM=+$('qMu').value;const mu=Math.pow(10,LM),sg=Math.sqrt(mu);setT('qSig','±'+(sg<10?sg.toFixed(1):big(sg)));setT('qRel',(100/sg).toFixed(sg>10?1:0)+'%');setT('qSnr',sg.toFixed(sg<10?1:0));F.w&&F.draw(F);});
+}
+
+// ---------- 5: distance, resolution and the spacing of the spots ----------
+if($('qGeoCv')){
+let D=300,CELL=100,GEO=null,DRAG=false;
+const F=fig('qGeoCv',w=>w<560?1.0:2.1,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const gr=GEO&&GEO.grab;GEO=geoDraw(c,w,h,D,w<560?12:15,w<560,DRAG);GEO.grab=gr;},false);
+geoDrag('qGeoCv','qD',()=>GEO,v=>{DRAG=v;F.w&&F.draw(F);});
+const up=()=>{D=+$('qD').value;CELL=+$('qCell').value;const sep=LAMBDA*D/CELL;setT('qRes',resAt(D).toFixed(2)+' Å');setT('qSep',sep.toFixed(sep<1?2:1)+' mm, or '+(sep/PIX).toFixed(0)+' pixels');setT('qAng',(Math.atan(PIX/D)*57.2958*1000).toFixed(0)+' thousandths of a degree');F.w&&F.draw(F);};
+bind('qD',v=>v.toFixed(0)+' mm',up);bind('qCell',v=>v.toFixed(0)+' Å',up);
+}
+capK();eqButton();
+})();
+
+</script>
+
+<script data-goatcounter="https://frankvm04.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>

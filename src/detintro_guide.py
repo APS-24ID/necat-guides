@@ -32,12 +32,12 @@ DETI=dict(key='detintro',title='How Does an X-ray Detector Work?',name='How does
    dict(id='count',nav='Counting',h2='Every X-ray is counted',prose=[
      "When an X-ray stops in the silicon it shakes loose a few thousand electrons. A voltage across the silicon sweeps the charge down to the pixel underneath, where it arrives as a short electrical pulse.",
      "Each pixel has its own tiny circuit that watches for pulses. If a pulse is taller than a set level, called the threshold, the pixel adds one to its count. The small bumps of electrical noise never reach the threshold, so they are never counted.",
-     "The result is a picture with no noise from the detector itself. A pixel that no X-ray reached reads exactly zero.",
-     _here("Each pixel of the 24-ID-C detector can count up to about 10 million X-rays a second.")],
+     "The result is a picture with almost no noise from the detector itself. A pixel that no X-ray reached reads zero, or very nearly.",
+     _here("Each pixel of the 24-ID-C detector can count several million X-rays a second, and about 10 million at the higher energies of the beam.")],
     items=[('fig','p_thr')]),
    dict(id='fast',nav='Speed',h2='No pause between pictures',prose=[
      "The crystal turns steadily in the beam, and the detector records one image after another as it turns. Earlier kinds of detector had to stop after each picture to be read out, with the beam blocked while they did.",
-     "This one never stops. The gap between one image and the next is about a ten-millionth of a second, so the crystal can keep turning and nothing is missed.",
+     "This one hardly stops. The gap between one image and the next is about a ten-millionth of a second, so the crystal can keep turning and nothing is missed.",
      _here("The 24-ID-C detector can record 560 full images every second. At that rate the 1,800 images of a complete turn of the crystal would take just over three seconds.")],
     items=[('fig','p_fast')]),
    dict(id='distance',nav='Distance',h2='Near for fine detail, far for big molecules',prose=[
@@ -47,7 +47,7 @@ DETI=dict(key='detintro',title='How Does an X-ray Detector Work?',name='How does
      _here("The detector on 24-ID-C can be set anywhere from 15 centimeters to 1.2 meters from the crystal.")],
     items=[('fig','p_dist')]),
   ],
-  remember="The detector is a panel of 16 million pixels. Each pixel counts the X-rays that land on it one by one, with no noise of its own and no pause between images.",
+  remember="The detector is a panel of 16 million pixels. Each pixel counts the X-rays that land on it one by one, with almost no noise of its own and almost no pause between images.",
   classroom=["A phone camera measures brightness. This detector counts X-rays one at a time. What does counting gain when a spot is very faint?",
              "Why is the threshold set at half the height of a full pulse, and not just above the noise?",
              "A structure needs both fine detail and well-separated spots. Why can one detector distance not always give both?",
@@ -56,4 +56,4 @@ DETI=dict(key='detintro',title='How Does an X-ray Detector Work?',name='How does
 # after the polarization guide in its series: before whichever of these comes first in the set
 _k=[g['key'] for g in G]
 G.insert(_k.index(next(k for k in ('det','hutch','see','mx','scatter') if k in _k)),DETI)
-UPDATED['detintro']='November 19, 2026'
+UPDATED['detintro']='December 5, 2026'

@@ -175,8 +175,8 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
       <h2>Every X-ray is counted</h2>
       <p>When an X-ray stops in the silicon it shakes loose a few thousand electrons. A voltage across the silicon sweeps the charge down to the pixel underneath, where it arrives as a short electrical pulse.</p>
       <p>Each pixel has its own tiny circuit that watches for pulses. If a pulse is taller than a set level, called the threshold, the pixel adds one to its count. The small bumps of electrical noise never reach the threshold, so they are never counted.</p>
-      <p>The result is a picture with no noise from the detector itself. A pixel that no X-ray reached reads exactly zero.</p>
-      <p><span class="here"><b>Here at NE-CAT.</b> Each pixel of the 24-ID-C detector can count up to about 10 million X-rays a second.</span></p>
+      <p>The result is a picture with almost no noise from the detector itself. A pixel that no X-ray reached reads zero, or very nearly.</p>
+      <p><span class="here"><b>Here at NE-CAT.</b> Each pixel of the 24-ID-C detector can count several million X-rays a second, and about 10 million at the higher energies of the beam.</span></p>
     </div>
     <div class="panel">
       <canvas id="pThrCv" aria-label="Interactive: the electrical signal from one pixel over a short time, with twelve tall pulses from X-rays and many small bumps of noise. A slider moves a threshold line up and down. Every pulse or bump that crosses the line is counted and marked"></canvas>
@@ -196,7 +196,7 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
       <div class="stepno">3</div>
       <h2>No pause between pictures</h2>
       <p>The crystal turns steadily in the beam, and the detector records one image after another as it turns. Earlier kinds of detector had to stop after each picture to be read out, with the beam blocked while they did.</p>
-      <p>This one never stops. The gap between one image and the next is about a ten-millionth of a second, so the crystal can keep turning and nothing is missed.</p>
+      <p>This one hardly stops. The gap between one image and the next is about a ten-millionth of a second, so the crystal can keep turning and nothing is missed.</p>
       <p><span class="here"><b>Here at NE-CAT.</b> The 24-ID-C detector can record 560 full images every second. At that rate the 1,800 images of a complete turn of the crystal would take just over three seconds.</span></p>
     </div>
     <div class="panel">
@@ -237,12 +237,12 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
   <section id="further">
     <div class="sec-head prose">
       <h2>One thing to remember</h2>
-      <p class="remember">The detector is a panel of 16 million pixels. Each pixel counts the X-rays that land on it one by one, with no noise of its own and no pause between images.</p>
-      <p>A longer guide to this subject, with the equations and the real numbers, is being written.</p>
+      <p class="remember">The detector is a panel of 16 million pixels. Each pixel counts the X-rays that land on it one by one, with almost no noise of its own and almost no pause between images.</p>
+      <p>Want the details, with the equations and the real numbers? Go deeper with the guide <a class="guidelink" data-guide="det" href="detector.html">Counting photons: inside the detector</a>.</p>
       <details class="classroom"><summary>For a class</summary><ul><li>A phone camera measures brightness. This detector counts X-rays one at a time. What does counting gain when a spot is very faint?</li><li>Why is the threshold set at half the height of a full pulse, and not just above the noise?</li><li>A structure needs both fine detail and well-separated spots. Why can one detector distance not always give both?</li><li>Try it: at the last stop, how close must the detector be to catch detail of 1.5 Å?</li></ul></details>
     </div>
-    <nav class="guides" aria-label="Where to go next" style="justify-content:center;margin-top:28px"><a class="homelink" href="index.html">← Home</a><a class="guidelink" data-guide="hutch" href="shielded-room.html">Next: Why is the experiment in a shielded room? →</a></nav>
-    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated November 19, 2026. Release 1.12. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20How%20does%20an%20X-ray%20detector%20work%3F%20%28release%201.12%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
+    <nav class="guides" aria-label="Where to go next" style="justify-content:center;margin-top:28px"><a class="homelink" href="index.html">← Home</a><a class="guidelink" data-guide="det" href="detector.html">Next: Counting photons: inside the detector →</a></nav>
+    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated December 5, 2026. Release 1.13. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20How%20does%20an%20X-ray%20detector%20work%3F%20%28release%201.13%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
   </section>
 </div>
 

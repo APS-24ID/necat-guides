@@ -2,6 +2,12 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.13 — 2026-12-05
+
+- New guide: **Counting photons: inside the detector**, the in-depth companion to *How does an X-ray detector work?* What happens between an X-ray entering the EIGER2 XE 16M of 24-ID-C and a counter going up by one: how much of the beam the silicon stops, the charge one photon frees and how it is shared between pixels, the two thresholds, the counters and how they are read without a pause, counting losses at high rates, the counting statistics that set the noise in every spot, and how far apart the spots land. With equations.
+- *How does an X-ray detector work?* now matches it: the detector adds almost no noise of its own (it said none), the count rate of a pixel is given with its dependence on the photon energy, and the detector hardly stops between images (it said never).
+- *How NE-CAT works* and *How MX works* link to the new guide. *A walk down the beamline* now links to *How does an X-ray detector work?*
+
 ## 1.12 — 2026-12-05
 
 - New guide: **What has been found at NE-CAT?** Five findings from crystals measured on the two beamlines, in five minutes, with no equations: the sensor that raises the alarm when DNA is in the wrong place, the protein that marks a cancer switch for destruction, an enzyme that works inside a membrane, a drug jammed into the scissors of a virus, and an enzyme that cleans sugar off proteins.
