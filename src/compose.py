@@ -453,7 +453,7 @@ exec(open('aps_guide.py').read())
 G.insert(0,APS)
 exec(open('xrf_guide.py').read())
 # ---------- releases: update RELEASE and the date of every page that changed, and add an entry to CHANGELOG.md ----------
-RELEASE=('1.11','November 26, 2026')
+RELEASE=('1.12','December 5, 2026')
 UPDATED={'aps':'November 13, 2026','overview':'November 19, 2026','polarization':'November 13, 2026','scatter':'November 17, 2026'}
 CHLOG='https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md'
 # the line under every guide and the index: its date and release, and how to report a mistake (by email, or with the correction form on GitHub)
@@ -603,7 +603,7 @@ CARDS=[('syn','csCv','Five minutes','How a synchrotron makes X-rays, in five sto
        ('why','cyCv','Five minutes','Why crystals still go to X-ray beams when computers can predict structures, in four stops and five minutes, with no equations. X-rays, electron microscopes and prediction: what each does best, and how they work together.',['Three ways','Prediction','What suits what','Together']),
        ('med','cmdCv','Five minutes','How the shape of a protein leads to a medicine, in four stops and five minutes, with no equations. A drug as a small molecule that fits a pocket, with three examples measured at NE-CAT.',['A fit','An antibiotic','A hidden pocket','A long road']),
        ('design','cdsCv','Five minutes','What it means to design a protein that nature never made, in four stops and five minutes, with no equations. From a shape to a sequence, why most designs fail, and why each one is checked against a measured structure.',['Backward','Try it','Check it','Uses']),
-       ('found','cfdCv','Five minutes','Four things learned from crystals measured at NE-CAT, in five minutes, with no equations. An alarm for stray DNA, a brake on a cancer protein, an enzyme inside a membrane, and a data set in fourteen seconds.',['An alarm','A brake','In a membrane','Fourteen seconds'])]
+       ('found','cfdCv','Five minutes','Five things learned from crystals measured at NE-CAT, in five minutes, with no equations. An alarm for stray DNA, a brake on a cancer protein, an enzyme inside a membrane, a drug jammed into a virus, and an enzyme that cleans sugar off proteins.',['An alarm','A brake','In a membrane','A drug','Sticky sugar'])]
 CARDS=[c for c in CARDS if c[0] in GK]
 SERIES=[(n,sn,ask,[k for k in keys if k in GK],note) for n,sn,ask,keys,note in SERIES]
 CK={c[0]:c for c in CARDS}

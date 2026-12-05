@@ -2,6 +2,12 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.12 — 2026-12-05
+
+- New guide: **What has been found at NE-CAT?** Five findings from crystals measured on the two beamlines, in five minutes, with no equations: the sensor that raises the alarm when DNA is in the wrong place, the protein that marks a cancer switch for destruction, an enzyme that works inside a membrane, a drug jammed into the scissors of a virus, and an enzyme that cleans sugar off proteins.
+- Every protein in it is drawn from measured positions, taken from the deposited entries 6CT9, 9MEY, 4OD5, 9CJP and 9CXW. Where a drawing shows something that was not measured — copies of a complex along a piece of DNA, or two proteins pulled apart — the figure says so.
+- The drawing helpers that trace a chain as a tube and a small molecule from its atoms are now shared by the guides that need them, in src/introkit.js.
+
 ## 1.11 — 2026-11-26
 
 - New guide: **How does a crystal get to the beam?** A five-minute guide to what happens between the shipping container and the X-ray beam: the thirty pucks in the robot's dewar, the robot arm that carries each pin to the goniometer inside a cold metal cylinder, how the crystal is centered by camera and by a scan with X-rays, and how the experiment is run from a distance over an encrypted connection that stays open.

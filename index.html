@@ -346,7 +346,7 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
   </section>
   <section class="series" aria-label="Series 4: The science">
     <div class="serieshead"><div class="stepno">4</div><h2>The science</h2><p class="ask">Why do structures matter?</p></div>
-    <div class="cards one">
+    <div class="cards">
     <article class="card lv-intro" data-level="intro"><div class="band">5 minutes</div>
       <canvas id="cxCv" aria-hidden="true"></canvas>
       <div class="cardbody">
@@ -354,6 +354,16 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
         <h2><a href="what-is-a-protein.html">What is a protein?</a></h2>
         <p>What a protein is, in four stops and five minutes, with no equations. A chain of amino acids, how it folds, what one protein does with its shape, and why the shape is worth seeing. The protein in the figures is myoglobin.</p>
         <ul class="chips"><li>A chain</li><li>Folding</li><li>A job</li><li>Many kinds</li></ul>
+        <span class="go">Open the guide →</span>
+      </div>
+    </article>
+    <article class="card lv-intro" data-level="intro"><div class="band">5 minutes</div>
+      <canvas id="cfdCv" aria-hidden="true"></canvas>
+      <div class="cardbody">
+        
+        <h2><a href="necat-structures.html">What has been found at NE-CAT?</a></h2>
+        <p>Five things learned from crystals measured at NE-CAT, in five minutes, with no equations. An alarm for stray DNA, a brake on a cancer protein, an enzyme inside a membrane, a drug jammed into a virus, and an enzyme that cleans sugar off proteins.</p>
+        <ul class="chips"><li>An alarm</li><li>A brake</li><li>In a membrane</li><li>A drug</li><li>Sticky sugar</li></ul>
         <span class="go">Open the guide →</span>
       </div>
     </article>
@@ -374,7 +384,7 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
   </section>
   </main>
 
-  <footer class="foot">NE-CAT, the Northeastern Collaborative Access Team, operates beamlines 24-ID-C and 24-ID-E for macromolecular crystallography at the Advanced Photon Source, Argonne National Laboratory. These guides were written for its users and staff. They work on a phone, but the figures are easier to explore on a larger screen.<br>Last updated November 26, 2026. Release 1.11. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20the%20index%20page%20%28release%201.11%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</footer>
+  <footer class="foot">NE-CAT, the Northeastern Collaborative Access Team, operates beamlines 24-ID-C and 24-ID-E for macromolecular crystallography at the Advanced Photon Source, Argonne National Laboratory. These guides were written for its users and staff. They work on a phone, but the figures are easier to explore on a larger screen.<br>Last updated December 5, 2026. Release 1.12. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20the%20index%20page%20%28release%201.12%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</footer>
 </div>
 
 <script>
@@ -601,6 +611,33 @@ function rscene(c,V,st,t,o){const X=x=>V.ox+x*V.S,Y=z=>V.oy-z*V.S,S=V.S,fs=o.fs|
   effector(c,X(wx),Y(zw-UR.wr),Y(st.z),S,st.jaw,st.has,o.cut);
   if(o.labels){txt(c,'dewar of liquid nitrogen',X(DEW.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'goniometer',X(GON.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'cold gas',X(GON.x+200),Y(GON.top+200)-fs,fs-1,'left',BLUE);if(st.hold)tag(c,'X-ray beam, toward you',X(GON.x)+16,cyy+fs+4,'left',fs-1,RED);}
   return {tx:X(wx),ty:Y(st.z),gx:X(GON.x),gy:Y(GON.top)};}
+// mix two colors, for shading a chain by depth
+const mbMix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// ---------- a chain drawn as a tube, for any set of points: used for the chain as it folds or grows, and for the design laid over the measurement ----------
+// P: [x, y, z] in ångströms for each amino acid; H: true where it is in a helix; T: from ångströms to [x, y] on the canvas and depth; col(i): a color for amino acid i, or null for the usual
+function gTube(c,P,H,T,s,col,wid,lift){const n=P.length,K=5,Q=[P[0]];if(n<2)return;
+  for(let i=0;i<n-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n-1,i+2)];for(let k=1;k<=K;k++){const t=k/K,t2=t*t,t3=t2*t;Q.push([0,1,2].map(d=>0.5*(2*p1[d]+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)));}}
+  const S=[];for(let i=0;i<n;i++){const a=Math.max(0,i*K-K/2),b=Math.min(Q.length-1,i*K+K/2),lo=i>0&&H[i-1]===H[i]?3:0,up=i<n-1&&H[i+1]===H[i]?3:0;S.push({core:Q.slice(a,b+1),ext:Q.slice(Math.max(0,a-lo),Math.min(Q.length,b+1+up)),i,z:T(P[i])[2]+(lift?lift(i):0)});}
+  S.sort((u,v)=>u.z-v.z);c.save();c.lineCap='round';c.lineJoin='round';const path=pts=>{c.beginPath();pts.forEach((p,k)=>{const q=T(p);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();};
+  S.forEach(g=>{const h=H[g.i],lw=Math.max(1.2,(wid||(h?2.3:1.1))*s),k=Math.max(0,Math.min(1,0.5+0.5*(T(P[g.i])[2]+11)/22)),ow=Math.max(0.4,Math.min(2.2,s*0.4)),cc=col&&col(g.i);
+    c.strokeStyle=INK;c.lineWidth=lw+2*ow;path(g.core);c.strokeStyle=cc||(h?mbMix('#7ea3d6','#c6d9f0',k):mbMix('#8d979e','#d5dbdf',k));c.lineWidth=lw;path(g.ext);});c.restore();}
+// ---------- measured chains from a data file: positions are in tenths of an angstrom, and the chain breaks where a part was not seen ----------
+const cen=p=>{const n=p.length/3,c=[0,0,0];for(let i=0;i<p.length;i+=3)for(let d=0;d<3;d++)c[d]+=p[i+d]/n;return c;};
+// cut a chain into the pieces that were actually seen, each ready for gTube
+function segs(ch){const P=[],n=ch.p.length/3;for(let i=0;i<n;i++)P.push([ch.p[i*3]/10,ch.p[i*3+1]/10,ch.p[i*3+2]/10]);
+  const cut=[0].concat(ch.g||[],[n]),out=[];for(let k=0;k<cut.length-1;k++){const a=cut[k],b=cut[k+1];if(b-a<3)continue;
+    out.push({P:P.slice(a,b),S:ch.s.slice(a,b),H:ch.s.slice(a,b).split('').map(x=>x==='H')});}return out;}
+// ---------- a small molecule from measured positions: the bonds the entry gives, doubled where the bond is double ----------
+// M: {p: x, y, z for each atom, e: their elements, b: pairs with 2 for a double bond}. T turns a point into a place on the page and a depth.
+const ELCL={N:'#2f6db5',O:'#d8412f',S:'#d9a514',P:'#ee8a2b',MG:'#5aa469',FE:'#d8412f',CL:'#5aa469'};
+function drawLig(c,M,T,s,col,halo){const Q=[];for(let i=0;i<M.p.length;i+=3)Q.push(T([M.p[i],M.p[i+1],M.p[i+2]]));
+  const lw=Math.max(1.8,0.42*s);c.save();c.lineCap='round';
+  if(halo){pen(c,lw+Math.max(3,1.6*s),halo);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});}
+  pen(c,lw+2,INK);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});
+  pen(c,lw,col);M.b.forEach(([i,j,o])=>{const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1],L=Math.hypot(dx,dy)||1,px=-dy/L*lw*0.42,py=dx/L*lw*0.42,k=o===2?1:0;
+    for(const sg of (k?[-1,1]:[0])){c.beginPath();c.moveTo(Q[i][0]+sg*px,Q[i][1]+sg*py);c.lineTo(Q[j][0]+sg*px,Q[j][1]+sg*py);c.stroke();}});
+  if(s>1.1)M.e.forEach((e,i)=>{const col2=ELCL[e.toUpperCase()];if(col2)disc(c,Q[i][0],Q[i][1],Math.max(1.6,0.42*s),col2,0.8);});c.restore();
+  const n=Q.length;return [Q.reduce((a,q)=>a+q[0],0)/n,Q.reduce((a,q)=>a+q[1],0)/n];}
 // the end of every guide's script that has equation cards: read-out labels in capitals, and the button that opens every equation
 function capK(){document.querySelectorAll('.ro .k').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/[a-z]/g,ch=>ch.toUpperCase());});}
 function eqButton(){const eqBtn=$('eqAll');if(!eqBtn)return;let eqOpen=false;
@@ -617,7 +654,6 @@ const MB={ca:[[-17.5,-7.3,2.5],[-17.5,-3.5,2.6],[-20.5,-1.2,1.9],[-21.9,0.5,-1.2
   helP:[[-21.7,-0.2,0.0],[-21.9,0.5,-1.2],[-21.3,1.9,-0.8],[-20.4,2.4,-1.5],[-23.1,1.0,-2.0],[-23.1,0.8,-3.5],[-21.8,-0.1,-4.1],[-21.8,-1.1,-3.3],[-21.1,0.3,-4.9],[-21.8,2.5,0.2],[-21.4,3.8,0.8],[-19.9,3.9,0.9],[-19.2,4.8,0.4],[-19.3,2.9,1.7],[-17.9,2.9,2.1],[-16.9,2.8,0.9],[-15.9,3.4,1.0],[-17.7,1.7,3.1],[-18.3,1.9,4.5],[-18.2,0.6,5.4],[-17.8,-0.3,4.8],[-18.7,0.7,6.5],[-17.4,2.0,-0.2],[-16.6,1.9,-1.4],[-16.6,3.4,-1.9],[-15.5,4.0,-2.2],[-17.0,0.9,-2.4],[-16.6,-0.6,-1.9],[-17.4,-1.7,-1.6],[-15.3,-1.1,-1.9],[-16.6,-2.8,-1.3],[-15.3,-2.5,-1.4],[-14.0,-0.5,-2.1],[-14.3,-3.3,-1.3],[-13.0,-1.4,-2.0],[-13.0,-2.7,-1.6],[-17.8,4.1,-1.9],[-18.0,5.4,-2.2],[-16.8,6.3,-1.8],[-16.1,7.0,-2.5],[-19.0,6.0,-3.1],[-18.5,7.2,-3.8],[-19.5,7.9,-4.8],[-19.2,9.1,-5.2],[-20.5,7.1,-5.1],[-16.6,6.3,-0.4],[-15.7,7.0,0.3],[-14.3,6.6,-0.1],[-13.3,7.5,-0.4],[-15.5,6.7,1.8],[-16.1,7.5,2.8],[-17.0,8.6,2.1],[-16.8,6.8,3.8],[-14.1,5.3,-0.0],[-12.7,4.7,-0.4],[-12.3,5.2,-1.8],[-11.1,5.6,-1.9],[-12.2,3.3,-0.2],[-11.0,3.0,-1.0],[-12.1,2.9,1.3],[-13.2,5.2,-2.7],[-13.0,5.6,-4.1],[-12.6,7.1,-4.5],[-11.8,7.3,-5.4],[-13.7,4.9,-5.2],[-13.4,3.5,-5.4],[-14.5,2.8,-6.2],[-12.1,3.3,-6.1],[-13.3,8.0,-3.8],[-13.2,9.4,-4.1],[-11.8,9.9,-3.6],[-11.2,10.8,-4.3],[-14.2,10.0,-3.1],[-14.1,11.5,-3.1],[-14.6,12.4,-4.1],[-13.8,12.3,-2.0],[-14.4,13.7,-3.7],[-13.9,13.7,-2.5],[-11.3,9.4,-2.6],[-10.0,9.6,-1.9],[-8.9,9.2,-3.0],[-8.0,9.8,-3.3],[-9.3,9.3,-0.6],[-8.0,10.1,-0.4],[-10.3,9.3,0.5],[-9.2,8.0,-3.5],[-8.4,7.4,-4.6],[-8.1,8.4,-5.6],[-7.0,8.8,-5.9],[-8.5,5.8,-4.8],[-7.4,5.2,-5.6],[-7.4,4.9,-6.8],[-6.2,4.6,-5.1],[-6.1,4.2,-7.2],[-5.5,4.1,-6.1],[-5.7,4.6,-3.7],[-4.1,3.5,-6.0],[-4.4,4.0,-3.7],[-3.6,3.6,-4.7],[-9.2,8.7,-6.3],[-9.3,9.7,-7.4],[-8.4,10.9,-7.1],[-7.7,11.5,-8.1],[-10.6,10.5,-7.6],[-8.3,11.3,-5.9],[-7.5,12.4,-5.4],[-6.1,12.1,-5.3],[-5.2,12.9,-5.8],[-8.3,12.7,-4.1],[-9.4,13.8,-4.2],[-10.2,14.1,-2.9],[-11.4,14.8,-3.1],[-12.1,15.1,-1.9]],
   rot:[[0.7686,-0.5092,0.3873],[0.5281,0.8467,0.0654],[-0.3612,0.1542,0.9196]],off:[-13.75, 5.71, -2.39],
   hel:[[-10.1,-0.6,-1.3,7],[-9.4,-0.0,-2.3,6],[-8.4,0.8,-1.7,6],[-7.2,0.8,-2.0,8],[-9.8,0.8,-3.6,6],[-9.3,0.4,-4.9,6],[-8.7,-1.0,-5.0,6],[-9.4,-1.8,-4.4,8],[-7.6,-1.2,-5.5,8],[-8.9,1.8,-0.9,7],[-8.0,2.8,-0.2,6],[-6.9,2.1,0.6,6],[-5.7,2.4,0.4,8],[-7.2,1.1,1.4,7],[-6.3,0.4,2.3,6],[-5.2,-0.3,1.6,6],[-4.1,-0.3,2.1,8],[-7.1,-0.5,3.2,6],[-8.0,0.1,4.3,6],[-8.9,-0.9,5.1,6],[-8.8,-1.9,4.7,8],[-9.6,-0.4,5.9,8],[-5.5,-0.9,0.4,7],[-4.6,-1.6,-0.4,6],[-3.6,-0.4,-0.8,6],[-2.3,-0.5,-0.6,8],[-5.1,-2.4,-1.6,6],[-5.7,-3.8,-1.1,6],[-7.0,-4.3,-1.2,6],[-5.0,-4.9,-0.6,6],[-7.1,-5.6,-0.6,7],[-5.9,-6.0,-0.3,6],[-3.6,-5.1,-0.2,6],[-5.5,-7.2,0.2,6],[-3.3,-6.3,0.2,6],[-4.2,-7.4,0.5,6],[-4.1,0.7,-1.2,7],[-3.5,1.9,-1.5,6],[-2.3,2.1,-0.6,6],[-1.1,2.3,-1.0,8],[-3.6,2.8,-2.7,6],[-2.4,3.5,-3.1,6],[-2.4,4.4,-4.3,6],[-1.4,5.2,-4.5,8],[-3.4,4.2,-5.0,7],[-2.6,2.2,0.7,7],[-1.7,2.5,1.8,6],[-0.8,1.4,2.0,6],[0.5,1.6,2.1,8],[-2.3,2.3,3.2,6],[-2.7,3.5,4.0,6],[-2.6,4.8,3.1,6],[-4.0,3.4,4.5,6],[-1.3,0.2,2.0,7],[-0.5,-1.1,2.2,6],[0.6,-1.1,1.1,6],[1.8,-1.3,1.4,8],[-0.9,-2.5,2.4,6],[0.2,-3.5,2.2,6],[-1.5,-2.7,3.8,6],[0.2,-0.7,-0.1,7],[1.2,-0.7,-1.3,6],[2.4,0.2,-1.4,6],[3.5,-0.1,-1.9,8],[0.7,-1.1,-2.6,6],[0.2,-2.5,-2.8,6],[-0.7,-2.7,-4.0,6],[1.4,-3.5,-2.9,6],[2.1,1.5,-1.0,7],[3.0,2.6,-1.1,6],[4.1,2.4,-0.1,6],[5.3,2.7,-0.4,8],[2.2,3.7,-0.6,6],[3.0,5.0,-0.4,6],[3.5,5.8,-1.5,7],[3.4,5.7,0.8,6],[4.2,6.9,-0.9,6],[4.2,6.8,0.4,7],[3.9,1.8,1.0,7],[4.8,1.5,2.1,6],[5.7,0.4,1.6,6],[6.9,0.4,1.7,8],[4.7,1.0,3.6,6],[6.0,1.1,4.4,6],[3.5,1.7,4.3,6],[5.1,-0.6,0.9,7],[5.8,-1.6,0.2,6],[6.9,-1.1,-0.6,6],[8.1,-1.3,-0.4,8],[4.9,-2.9,-0.2,6],[5.8,-4.2,-0.5,6],[6.1,-4.7,-1.7,6],[6.2,-5.2,0.4,6],[6.8,-5.9,-1.5,7],[6.8,-6.1,-0.3,6],[6.1,-5.2,1.8,6],[7.5,-7.4,0.2,6],[6.8,-6.4,2.3,6],[7.5,-7.3,1.6,6],[6.5,-0.4,-1.7,7],[7.3,0.3,-2.6,6],[8.6,0.9,-1.9,6],[9.7,1.0,-2.5,8],[6.9,1.6,-3.3,6],[8.3,1.4,-0.7,7],[9.4,2.0,0.1,6],[10.3,1.0,0.7,6],[11.6,1.2,0.7,8],[8.5,2.9,1.0,6],[8.3,4.3,0.5,6],[7.4,5.2,1.4,6],[6.9,6.4,0.9,6],[6.0,7.2,1.7,7]],helBonds:[[0,1],[1,2],[1,4],[2,3],[2,9],[4,5],[5,6],[6,7],[6,8],[9,10],[10,11],[11,12],[11,13],[13,14],[14,15],[14,17],[15,16],[15,22],[17,18],[18,19],[19,20],[19,21],[22,23],[23,24],[23,26],[24,25],[24,36],[26,27],[27,28],[27,29],[28,30],[29,31],[29,32],[30,31],[31,33],[32,34],[33,35],[34,35],[36,37],[37,38],[37,40],[38,39],[38,45],[40,41],[41,42],[42,43],[42,44],[45,46],[46,47],[46,49],[47,48],[47,53],[49,50],[50,51],[50,52],[53,54],[54,55],[54,57],[55,56],[55,60],[57,58],[57,59],[60,61],[61,62],[61,64],[62,63],[62,68],[64,65],[65,66],[65,67],[68,69],[69,70],[69,72],[70,71],[70,78],[72,73],[73,74],[73,75],[74,76],[75,77],[76,77],[78,79],[79,80],[79,82],[80,81],[80,85],[82,83],[82,84],[85,86],[86,87],[86,89],[87,88],[87,99],[89,90],[90,91],[90,92],[91,93],[92,94],[92,95],[93,94],[94,96],[95,97],[96,98],[97,98],[99,100],[100,101],[100,103],[101,102],[101,104],[104,105],[105,106],[105,108],[106,107],[108,109],[109,110],[110,111],[111,112]]};
-const mbMix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
 // the chain as a smooth tube through the 153 points: helices blue, the loops between them grey, far parts drawn first.
 // s is pixels to the ångström. hi, if given, is a range of amino acids to pick out in orange
 const MBPC=(()=>{const P=MB.ca,n=P.length,Q=[P[0]],K=6,inH=i=>MB.helices.some(([a,b])=>i+1>=a&&i+1<=b),S=[];

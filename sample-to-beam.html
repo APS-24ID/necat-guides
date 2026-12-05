@@ -245,7 +245,7 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
       <details class="classroom"><summary>For a class</summary><ul><li>Why must the crystal never be allowed to warm up, even for a few seconds?</li><li>The beam is a hundredth of a millimeter across. Why is it not enough for the robot to put the pin in roughly the right place?</li><li>Why is the pin turned and centered a second time?</li><li>Try it: at the first stop, how many crystals does the robot hold when its dewar is half full?</li></ul></details>
     </div>
     <nav class="guides" aria-label="Where to go next" style="justify-content:center;margin-top:28px"><a class="homelink" href="index.html">← Home</a><a class="guidelink" data-guide="see" href="how-mx-works-intro.html">Next: How do we see a protein? →</a></nav>
-    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated November 26, 2026. Release 1.11. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20How%20does%20a%20crystal%20get%20to%20the%20beam%3F%20%28release%201.11%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
+    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated November 26, 2026. Release 1.12. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20How%20does%20a%20crystal%20get%20to%20the%20beam%3F%20%28release%201.12%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
   </section>
 </div>
 
@@ -473,6 +473,33 @@ function rscene(c,V,st,t,o){const X=x=>V.ox+x*V.S,Y=z=>V.oy-z*V.S,S=V.S,fs=o.fs|
   effector(c,X(wx),Y(zw-UR.wr),Y(st.z),S,st.jaw,st.has,o.cut);
   if(o.labels){txt(c,'dewar of liquid nitrogen',X(DEW.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'goniometer',X(GON.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'cold gas',X(GON.x+200),Y(GON.top+200)-fs,fs-1,'left',BLUE);if(st.hold)tag(c,'X-ray beam, toward you',X(GON.x)+16,cyy+fs+4,'left',fs-1,RED);}
   return {tx:X(wx),ty:Y(st.z),gx:X(GON.x),gy:Y(GON.top)};}
+// mix two colors, for shading a chain by depth
+const mbMix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// ---------- a chain drawn as a tube, for any set of points: used for the chain as it folds or grows, and for the design laid over the measurement ----------
+// P: [x, y, z] in ångströms for each amino acid; H: true where it is in a helix; T: from ångströms to [x, y] on the canvas and depth; col(i): a color for amino acid i, or null for the usual
+function gTube(c,P,H,T,s,col,wid,lift){const n=P.length,K=5,Q=[P[0]];if(n<2)return;
+  for(let i=0;i<n-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n-1,i+2)];for(let k=1;k<=K;k++){const t=k/K,t2=t*t,t3=t2*t;Q.push([0,1,2].map(d=>0.5*(2*p1[d]+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)));}}
+  const S=[];for(let i=0;i<n;i++){const a=Math.max(0,i*K-K/2),b=Math.min(Q.length-1,i*K+K/2),lo=i>0&&H[i-1]===H[i]?3:0,up=i<n-1&&H[i+1]===H[i]?3:0;S.push({core:Q.slice(a,b+1),ext:Q.slice(Math.max(0,a-lo),Math.min(Q.length,b+1+up)),i,z:T(P[i])[2]+(lift?lift(i):0)});}
+  S.sort((u,v)=>u.z-v.z);c.save();c.lineCap='round';c.lineJoin='round';const path=pts=>{c.beginPath();pts.forEach((p,k)=>{const q=T(p);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();};
+  S.forEach(g=>{const h=H[g.i],lw=Math.max(1.2,(wid||(h?2.3:1.1))*s),k=Math.max(0,Math.min(1,0.5+0.5*(T(P[g.i])[2]+11)/22)),ow=Math.max(0.4,Math.min(2.2,s*0.4)),cc=col&&col(g.i);
+    c.strokeStyle=INK;c.lineWidth=lw+2*ow;path(g.core);c.strokeStyle=cc||(h?mbMix('#7ea3d6','#c6d9f0',k):mbMix('#8d979e','#d5dbdf',k));c.lineWidth=lw;path(g.ext);});c.restore();}
+// ---------- measured chains from a data file: positions are in tenths of an angstrom, and the chain breaks where a part was not seen ----------
+const cen=p=>{const n=p.length/3,c=[0,0,0];for(let i=0;i<p.length;i+=3)for(let d=0;d<3;d++)c[d]+=p[i+d]/n;return c;};
+// cut a chain into the pieces that were actually seen, each ready for gTube
+function segs(ch){const P=[],n=ch.p.length/3;for(let i=0;i<n;i++)P.push([ch.p[i*3]/10,ch.p[i*3+1]/10,ch.p[i*3+2]/10]);
+  const cut=[0].concat(ch.g||[],[n]),out=[];for(let k=0;k<cut.length-1;k++){const a=cut[k],b=cut[k+1];if(b-a<3)continue;
+    out.push({P:P.slice(a,b),S:ch.s.slice(a,b),H:ch.s.slice(a,b).split('').map(x=>x==='H')});}return out;}
+// ---------- a small molecule from measured positions: the bonds the entry gives, doubled where the bond is double ----------
+// M: {p: x, y, z for each atom, e: their elements, b: pairs with 2 for a double bond}. T turns a point into a place on the page and a depth.
+const ELCL={N:'#2f6db5',O:'#d8412f',S:'#d9a514',P:'#ee8a2b',MG:'#5aa469',FE:'#d8412f',CL:'#5aa469'};
+function drawLig(c,M,T,s,col,halo){const Q=[];for(let i=0;i<M.p.length;i+=3)Q.push(T([M.p[i],M.p[i+1],M.p[i+2]]));
+  const lw=Math.max(1.8,0.42*s);c.save();c.lineCap='round';
+  if(halo){pen(c,lw+Math.max(3,1.6*s),halo);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});}
+  pen(c,lw+2,INK);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});
+  pen(c,lw,col);M.b.forEach(([i,j,o])=>{const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1],L=Math.hypot(dx,dy)||1,px=-dy/L*lw*0.42,py=dx/L*lw*0.42,k=o===2?1:0;
+    for(const sg of (k?[-1,1]:[0])){c.beginPath();c.moveTo(Q[i][0]+sg*px,Q[i][1]+sg*py);c.lineTo(Q[j][0]+sg*px,Q[j][1]+sg*py);c.stroke();}});
+  if(s>1.1)M.e.forEach((e,i)=>{const col2=ELCL[e.toUpperCase()];if(col2)disc(c,Q[i][0],Q[i][1],Math.max(1.6,0.42*s),col2,0.8);});c.restore();
+  const n=Q.length;return [Q.reduce((a,q)=>a+q[0],0)/n,Q.reduce((a,q)=>a+q[1],0)/n];}
 // the end of every guide's script that has equation cards: read-out labels in capitals, and the button that opens every equation
 function capK(){document.querySelectorAll('.ro .k').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/[a-z]/g,ch=>ch.toUpperCase());});}
 function eqButton(){const eqBtn=$('eqAll');if(!eqBtn)return;let eqOpen=false;
