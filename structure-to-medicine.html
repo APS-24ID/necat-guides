@@ -1,0 +1,702 @@
+<!doctype html>
+<!-- Copyright (c) 2026 NE-CAT, Cornell University. Released under the MIT License: https://github.com/APS-24ID/necat-guides/blob/main/LICENSE -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="How the shape of a protein leads to a medicine, in four stops and five minutes, with no equations. A cancer drug that fits a pocket in KRAS, an antibiotic that stalls the ribosome, a pocket nobody had seen, and a prediction put to the test, all measured at NE-CAT.">
+<meta name="author" content="NE-CAT, Cornell University">
+<link rel="canonical" href="https://aps-24id.github.io/necat-guides/structure-to-medicine.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NE-CAT beamline guides">
+<meta property="og:title" content="How does a structure become a medicine?">
+<meta property="og:description" content="How the shape of a protein leads to a medicine, in four stops and five minutes, with no equations. A cancer drug that fits a pocket in KRAS, an antibiotic that stalls the ribosome, a pocket nobody had seen, and a prediction put to the test, all measured at NE-CAT.">
+<meta property="og:url" content="https://aps-24id.github.io/necat-guides/structure-to-medicine.html">
+<meta property="og:image" content="https://aps-24id.github.io/necat-guides/og/med.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opening figure of the guide “How does a structure become a medicine?”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>How Does a Structure Become a Medicine?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Patrick+Hand&family=Noto+Sans+Math&display=swap">
+<style>
+/* Three linked guides share this sheet. Layout: a comic album page. One reading column (~66ch); figures are inked panels up to 980px wide with yellow narration boxes; equations sit on ruled cards with a symbol-by-symbol reading. Single light theme by design (ligne claire is a paper style). */
+:root{
+  --paper:#fffdf6; --ink:#1b1b1b; --muted:#55575c; --sky:#dcecf5; --cap:#ffe98a;
+  --red:#d8412f; --blue:#2f6db5; --orange:#ee8a2b; --green:#5aa469; --card:#ffffff; --rule:#1b1b1b;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-hand:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive;
+  --f-math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+.wrap{max-width:980px;margin:0 auto}
+.prose{max-width:66ch;margin:0 auto}
+.prose>*+*{margin-top:1em}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(2.3rem,6.4vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:750}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+math{font-family:var(--f-math);font-size:1.06em}
+mi[mathvariant="bold"],mi[mathvariant="bold-italic"]{font-weight:700}
+.hero{padding-block:44px 20px;display:grid;gap:20px}
+.kicker{font-family:var(--f-hand);font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;background:var(--cap);border:2.5px solid var(--ink);padding:2px 12px;justify-self:start}
+.lede{font-size:1.22rem;line-height:1.5;max-width:62ch}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:1.05rem}
+.chain a{color:var(--ink);text-decoration:none;background:var(--card);border:2.5px solid var(--ink);padding:2px 12px}
+.chain a:hover,.chain a:focus-visible{background:var(--cap);outline:none}
+section{padding-block:52px 4px;display:grid;gap:22px}
+.sec-head{display:grid;gap:12px}
+.stepno{font-family:var(--f-display);font-weight:800;font-size:1.05rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--red);color:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
+.panel{display:grid;gap:12px}
+.panel canvas{width:100%;display:block;border:3px solid var(--ink);background:var(--sky)}
+.figcap{font-size:.93rem;color:var(--muted);line-height:1.45;max-width:78ch}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px;align-items:end;background:var(--card);border:2.5px solid var(--ink);padding:12px 14px}
+.ctl{display:grid;gap:2px;min-width:0}
+.ctl label{font-family:var(--f-hand);font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.ctl label output{font-weight:700;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--red)}
+input[type=number],select{width:100%;font-family:var(--f-hand);font-size:1.1rem;padding:4px 8px;border:2.5px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font-family:var(--f-hand);font-size:1.02rem;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;padding:2px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--cap)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ro{background:var(--cap);border:2.5px solid var(--ink);padding:6px 12px;min-width:0}
+.ro .k{font-family:var(--f-hand);font-size:.95rem;letter-spacing:.04em}
+.ro .v{font-family:var(--f-display);font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--f-hand);font-size:1rem}
+.key i{display:inline-block;width:16px;height:12px;border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+/* equation cards */
+.eqcard{background:var(--card);border:2.5px solid var(--ink);max-width:78ch;margin-inline:auto;width:100%;min-width:0}
+.eqcard .tag{font-family:var(--f-hand);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;background:var(--ink);color:var(--paper);padding:2px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.eqcard .eqn{padding:14px 14px 10px;overflow-x:auto;font-size:1.12rem;border-bottom:2px dashed var(--ink)}
+.eqcard .body{padding:12px 14px 14px;display:grid;gap:10px;font-size:.96rem;line-height:1.5}
+.read{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.read dt{font-weight:600;white-space:nowrap}
+.read dd{margin:0;min-width:0}
+.says b,.num b{font-family:var(--f-hand);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:1rem;background:var(--cap);border:2px solid var(--ink);padding:0 6px;margin-right:6px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding-top:10px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar label{font-family:var(--f-hand);font-size:1.02rem;background:var(--cap);border:2.5px solid var(--ink);padding:1px 8px;display:flex;align-items:center;gap:8px;max-width:100%}
+.bar select{width:auto;max-width:100%;border:0;background:transparent;padding:2px 4px;font-size:1.02rem}
+.using{font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;background:var(--card);border:2.5px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:4px 12px}
+.tblwrap{overflow-x:auto;border:2.5px solid var(--ink);background:var(--card)}
+table.settings{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem;line-height:1.35;font-variant-numeric:tabular-nums}
+table.settings th,table.settings td{border:1.5px solid var(--ink);padding:5px 10px;text-align:left;vertical-align:top}
+table.settings thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;background:var(--ink);color:var(--paper)}
+table.settings tbody th{font-weight:600;background:var(--paper)}
+table.settings .on{background:var(--cap)}
+table.settings thead th.on{background:var(--red);color:#fff}
+.notes{font-size:.9rem;color:var(--muted);line-height:1.45;max-width:78ch;margin-inline:auto;width:100%}
+.notes p+p{margin-top:.5em}
+ul.refs{padding-left:1.2em;margin:0}
+ul.refs li+li{margin-top:.4em}
+@media (max-width:520px){body{font-size:17px}.read{grid-template-columns:1fr}.read dt{margin-top:4px}}
+
+.here{display:block;font-family:var(--f-hand);font-size:1.12rem;line-height:1.4;background:var(--card);border:2.5px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:6px 14px}
+.remember{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.3}
+.classroom{border:2.5px solid var(--ink);background:var(--card);padding:8px 14px;margin-top:8px}
+.classroom summary{font-family:var(--f-hand);font-size:1.15rem;cursor:pointer}
+.classroom ul{margin:8px 0 4px;padding-left:1.2em;display:grid;gap:6px}
+.btns button[aria-pressed="true"]{background:var(--red);color:#fff}
+.level.lv-intro{background:var(--cap)}
+.level.lv-depth{background:var(--ink);color:var(--paper)}
+.level{font-family:var(--f-hand);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);padding:0 8px;background:var(--paper)}
+details.eqcard>summary{cursor:pointer;list-style:none}
+details.eqcard>summary::-webkit-details-marker{display:none}
+details.eqcard>summary .eqno{white-space:nowrap}
+details.eqcard>summary::after{content:"+ show";background:var(--cap);color:var(--ink);padding:0 8px;margin-left:auto;white-space:nowrap}
+details.eqcard[open]>summary::after{content:"\2212  hide"}
+details.eqcard>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details.eqcard:not([open]) .eqn{display:none}
+.eqgroup{display:grid;gap:8px;max-width:78ch;margin-inline:auto;width:100%;min-width:0}
+.eqlabel{font-family:var(--f-hand);font-size:1.05rem}
+.guides{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-hand);font-size:1.05rem}
+.guides span.lbl{text-transform:uppercase;letter-spacing:.06em}
+.guides a{color:var(--ink);text-decoration:none;background:var(--card);border:2.5px solid var(--ink);padding:2px 12px}
+.guides a[aria-current="page"]{background:var(--red);color:#fff}
+.guides a:hover,.guides a:focus-visible{background:var(--cap);color:var(--ink)}
+table.rules{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.rules th,table.rules td{border:1.5px solid var(--ink);padding:5px 10px;text-align:right}
+table.rules th:first-child,table.rules td:first-child{text-align:left}
+table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;background:var(--ink);color:var(--paper)}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="bar"><button id="motionBtn" aria-pressed="false">Pause motion</button></div>
+  <header class="hero">
+    <div class="kicker">NE-CAT guides · structures and medicines in five minutes</div>
+    <h1>How does a structure become a medicine?</h1>
+    <p class="lede">Many medicines work by fitting into one protein and changing what it does. To make one on purpose, it helps a great deal to see the protein, and the place on it where a molecule might fit. This guide shows what fitting means with medicines made for KRAS, a protein that drives many cancers, and then follows three more pieces of work done with crystals measured at NE-CAT: how an old antibiotic really works, how a new pocket led to a new molecule, and how a prediction was put to the test.</p>
+    <p class="lede" style="font-size:1.05rem">Each stop has one idea and one figure to try. It takes about five minutes, and there are no equations.</p>
+    <div class="panel">
+      <canvas id="medHeroCv" aria-label="Animation: the protein KRAS drawn as a tube from measured positions, with the medicine adagrasib, drawn as a small molecule in orange, which drifts in from the right and settles into a pocket in the protein"></canvas>
+      <div class="figcap">A medicine is usually a small molecule that fits one protein. Both are drawn from measured positions: the protein is KRAS, which drives many cancers, and the molecule is adagrasib, a medicine for lung cancer, from entry 9O0R in the Protein Data Bank. The crystal was measured on 24-ID-E at NE-CAT.</div>
+    </div>
+    <nav class="guides" aria-label="Back to the list of guides"><a class="homelink" href="index.html">← Home</a><span class="lbl">Series 4 · The science</span><span class="level lv-intro">5 minutes</span></nav>
+    <nav class="chain" aria-label="Sections"><a href="#fit">1 Fitting</a><a href="#ribo">2 An antibiotic</a><a href="#pock">3 A new pocket</a><a href="#test">4 Predict and check</a></nav>
+  </header>
+
+  <section id="fit">
+    <div class="sec-head prose">
+      <div class="stepno">1</div>
+      <h2>A medicine is a molecule that fits</h2>
+      <p>A protein does its work at particular places on its surface, often in a pocket. A medicine is usually a small molecule, a few dozen atoms, that settles into such a pocket and stays. With the pocket filled, the protein can no longer do its job. If the protein belongs to a bacterium or a virus, or is one that drives a disease, stopping it is the cure.</p>
+      <p>KRAS is such a protein. It is a switch that tells a cell to grow: on when it holds a molecule called GTP, off when it holds GDP. A single change at amino acid 12 can leave it stuck on, and that change is found in many cancers of the lung, the colon and the pancreas.</p>
+      <p>For about 40 years KRAS was called undruggable. Its surface looked smooth, with no pocket for a medicine to grip. Then crystal structures showed a pocket that opens beside a loop called switch II. Molecules were designed to fill it. One of them, adagrasib, was approved in 2022 for lung cancers that carry the change G12C, where amino acid 12 is a cysteine. It holds KRAS in the off state.</p>
+      <p>The fit has to be close. The molecule must match the pocket in shape and in the pattern of charges, and it should fit that one protein and not the thousands of others in the body. A molecule that fits several is a medicine with side effects. MRTX1133 was designed for another form of KRAS, G12D, which is common in cancer of the pancreas.</p>
+      <p><span class="here"><b>Here at NE-CAT.</b> To see how these molecules sit, Dhirendra Simanshu and Andrew Stephen's group at the Frederick National Laboratory for Cancer Research crystallized KRAS with each of them and measured the crystals at NE-CAT: adagrasib on 24-ID-E, at 1.8 Å, and MRTX1133 on 24-ID-C, at 1.4 Å. Seeing just how a molecule sits needs fine detail, about 2 Å or better.</span></p>
+    </div>
+    <div class="panel">
+      <canvas id="dFitCv" aria-label="Interactive: the protein KRAS as a tube from measured positions, with GDP in grey, amino acid 12 marked in yellow, and the loop called switch II in violet. Three buttons choose what sits in the pocket beside switch II: adagrasib, in orange; MRTX1133, in pink; or both laid on top of each other. Each molecule is also drawn alone beside the protein"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label id="dFL">In the pocket</label><div class="btns" id="dF" role="group" aria-labelledby="dFL"><button type="button" data-v="0" aria-pressed="true">Adagrasib</button><button type="button" data-v="1" aria-pressed="false">MRTX1133</button><button type="button" data-v="2" aria-pressed="false">Both</button></div></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Made for</div><div class="v" id="dFf">–</div></div>
+        <div class="ro"><div class="k">What it is</div><div class="v" id="dFw">–</div></div>
+      </div>
+      <div class="figcap">Two molecules in one pocket. The protein is KRAS, with GDP, the molecule it holds when it is switched off. Adagrasib and the protein are from entry 9O0R, measured on 24-ID-E. MRTX1133 is from entry 9O0N, measured on 24-ID-C, and is laid on the same protein here. Both structures are from Dhirendra Simanshu and Andrew Stephen's group at the Frederick National Laboratory for Cancer Research, published in the Journal of Biological Chemistry in 2025. A real fit depends on more than shape: charges must match, and oily parts must meet oily parts.</div>
+    </div>
+  </section>
+
+  <section id="ribo">
+    <div class="sec-head prose">
+      <div class="stepno">2</div>
+      <h2>Seeing how an old medicine really works</h2>
+      <p>Many medicines were found long before anyone knew how they worked. Erythromycin, an antibiotic, has been in use since the 1950s. It belongs to a family called the macrolides, which stop bacteria from making proteins.</p>
+      <p>Macrolides bind to the bacterial ribosome, in the tunnel through which each new protein leaves. For years the picture was simple: the antibiotic plugs the tunnel.</p>
+      <p>Crystal structures told a subtler story. The antibiotic leaves room for most chains to pass. It stops the ribosome at one pattern of amino acids, which the authors call the +X+ motif: a lysine or an arginine, then any amino acid, then another lysine or arginine. Both carry a positive charge.</p>
+      <p>In the crystals, the difference is easy to measure. With an ordinary chain, the incoming lysine sits 3.2 Å from the end of the chain, close enough to bond. When the chain ends in the pattern, with erythromycin in the tunnel, the lysine is held 4.4 Å away, and the next link cannot be joined on. The ribosome stops there. Proteins without that pattern are made as usual.</p>
+      <p>Knowing this matters for the next antibiotic. Bacteria grow resistant to the old ones, and a new one is easier to design when the working of the old is understood atom by atom.</p>
+      <p><span class="here"><b>Here at NE-CAT.</b> The structures were measured on 24-ID-C and 24-ID-E by the laboratory of Yury Polikanov at the University of Illinois, Chicago, and published in Nature Communications in 2025.</span></p>
+    </div>
+    <div class="panel">
+      <canvas id="dRiboCv" aria-label="Interactive: a bacterial ribosome drawn from measured positions and cut open along the tunnel through its middle, with the three tRNAs and the mRNA, and erythromycin in the tunnel. Beside it a close-up of the active site, atom by atom: the end of the chain being made, the amino acid lysine that is to join it next, and the distance between the two atoms that must bond. Two buttons choose the chain: an ordinary one, ending alanine then cysteine, where the lysine is 3.2 angstroms away; or one ending arginine then cysteine, the pattern plus, any amino acid, plus, where the lysine is held 4.4 angstroms away"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label id="dRL">The chain being made</label><div class="btns" id="dR" role="group" aria-labelledby="dRL"><button type="button" data-v="0" aria-pressed="true">An ordinary chain</button><button type="button" data-v="1" aria-pressed="false">A chain that reaches + X +</button></div></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">The chain</div><div class="v" id="dRs">–</div></div>
+        <div class="ro"><div class="k">Lysine to the chain</div><div class="v" id="dRd">–</div></div>
+        <div class="ro"><div class="k">What happens</div><div class="v" id="dRb">–</div></div>
+      </div>
+      <div class="figcap">A ribosome is the machine that builds proteins, link by link. The new chain leaves through a tunnel, about 100 Å long, and erythromycin lodges in it. The antibiotic is there in both states of this figure: what changes is the chain. Both are crystal structures of the ribosome of the bacterium Thermus thermophilus, measured on 24-ID-C by Yury Polikanov's laboratory at the University of Illinois, Chicago: entry 9O3K with the ordinary chain and 9O3H with the + X + chain, at 2.7 and 2.65 Å. The dashed line joins the two atoms that must bond for the lysine to be added. The ribosome is drawn as its outline and a slice about 12 Å thick along the tunnel; the tRNAs and mRNA are traced through their phosphorus atoms.</div>
+    </div>
+  </section>
+
+  <section id="pock">
+    <div class="sec-head prose">
+      <div class="stepno">3</div>
+      <h2>Finding a pocket, and designing for it</h2>
+      <p>Structures also show places that nobody knew were there. A group led by Matthew Schellenberg at the Mayo Clinic studied an enzyme that untangles DNA, topoisomerase II. Anthracyclines, a family of cancer drugs used for decades, act on it. People have two forms of the enzyme, and the damage the drugs do to the heart comes through one of them.</p>
+      <p>Their crystal structures revealed a pocket on the part of the enzyme that burns ATP, well away from where the cancer drugs act. Nobody had seen it before. They named it the obex, from the Latin for obstacle, because a molecule sitting in it holds the enzyme still.</p>
+      <p>With the pocket in view, the group and their colleagues designed molecules to fill it, measured each one in a crystal, and improved the design. The result, which they named topobexin, acts on the form of the enzyme that carries the damage to the heart. It protected heart cells, and the hearts of rabbits given an anthracycline. The authors call it a lead molecule. It is not a medicine, but it is the kind of start a structure makes possible.</p>
+      <p><span class="here"><b>Here at NE-CAT.</b> The structures of the enzyme with each molecule were measured at NE-CAT, the one of the new pocket at 1.45 Å on 24-ID-E. The work was published in Nature Communications in 2025.</span></p>
+    </div>
+    <div class="panel">
+      <canvas id="dPockCv" aria-label="Interactive: the part of an enzyme that burns ATP, drawn as a ribbon from measured positions, with two small molecules in it. One, in grey, sits where ATP binds. The other, in orange, sits in a pocket more than 20 angstroms away, and is drawn again larger beside the enzyme. Three buttons change which of three molecules is in the pocket"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label id="dPL">The molecule in the pocket</label><div class="btns" id="dP" role="group" aria-labelledby="dPL"><button type="button" data-v="0" aria-pressed="true">BNS22</button><button type="button" data-v="1" aria-pressed="false">Obex 5c</button><button type="button" data-v="2" aria-pressed="false">Topobexin</button></div></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">What the structure shows</div><div class="v" id="dPs">–</div></div>
+      </div>
+      <div class="figcap">How a structure guides the making of a medicine. The ribbon is the part of human topoisomerase II beta that burns ATP, drawn from measured positions. Grey: AMPPNP, a molecule that stands in for ATP, where ATP binds. Orange: the molecule in the obex, the pocket nobody had seen, more than 20 Å away. The three are BNS22, obex 5c and topobexin, each measured in its own crystal and laid on the same enzyme here. The structures are entries 9BQ8, 9BQA, 9BQC and 9BQD, from Matthew Schellenberg's laboratory at the Mayo Clinic with colleagues at Charles University in the Czech Republic and Newcastle University in England, measured at NE-CAT.</div>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="sec-head prose">
+      <div class="stepno">4</div>
+      <h2>Predict, then measure</h2>
+      <p>Computers now help to choose which molecules to try. In a study published in 2026, laboratories at the Weizmann Institute of Science and Iowa State University asked a prediction program to look through 906,000 molecules for ones that would latch on to BTK, a protein that drives some cancers of the blood.</p>
+      <p>The program picked 390. The chemists made and tested 13, and 3 of those latched on to the protein as intended.</p>
+      <p>Then came the check. Crystals of the protein with each of the three were measured. Two sat very nearly as the program had predicted. The third was turned about a single bond. Without the crystals, nobody would have known which predictions to trust.</p>
+      <p>The guide <a class="guidelink" data-guide="why" href="why-measure.html">Why do we still measure protein structures?</a> has more on how prediction and measurement work together.</p>
+      <p><span class="here"><b>Here at NE-CAT.</b> The three crystal structures were measured at NE-CAT, two of them to better than 2 Å, and published in the Journal of the American Chemical Society.</span></p>
+    </div>
+    <div class="panel">
+      <canvas id="dFunCv" aria-label="Interactive: five bars that narrow from top to bottom, with the numbers 906,000, 390, 13, 3 and 2, and beside them the kinase of the protein BTK drawn as a ribbon from measured positions. A slider steps down through the bars: molecules considered, picked by the prediction program, made and tested, latched on to the protein, and sat in the crystal where the program predicted. At the last two steps the molecule appears on the protein"></canvas>
+      <div class="controls">
+        <div class="ctl" style="grid-column:1/-1"><label for="dS">Follow the search <output id="dSO">step 1 of 5</output></label><input id="dS" type="range" min="0" max="4" step="1" value="0"></div>
+      </div>
+      <div class="readout">
+        <div class="ro"><div class="k">Molecules left</div><div class="v" id="dSn">–</div></div>
+        <div class="ro"><div class="k">At this step</div><div class="v" id="dSw">–</div></div>
+      </div>
+      <div class="figcap">A search that began on a computer and ended in a crystal. The numbers are from a study by laboratories at the Weizmann Institute of Science and Iowa State University, published in 2026, in which crystal structures of three molecules bound to BTK were measured at NE-CAT, at 1.6, 1.27 and 3.5 Å. Two sat very nearly as the program had predicted. The third was turned about one bond. The ribbon and the molecule on it are drawn from measured positions, entry 9ZLJ. The widths of the bars are on a compressed scale.</div>
+    </div>
+  </section>
+
+  <section id="further">
+    <div class="sec-head prose">
+      <h2>One thing to remember</h2>
+      <p class="remember">Most medicines are molecules that fit one protein. A crystal structure shows the pocket, shows how a molecule sits in it, and shows whether a design or a prediction was right.</p>
+      <p>These four stories are from the work of scientists who use the NE-CAT beamlines. For more of them, see the guide <a class="guidelink" data-guide="found" href="necat-structures.html">What has been found at NE-CAT?</a>.</p>
+      <details class="classroom"><summary>For a class</summary><ul><li>Why is it a problem if a medicine fits several different proteins?</li><li>KRAS was called undruggable for decades. What did a crystal structure change?</li><li>Erythromycin was used for decades before anyone saw how it worked. What does knowing add?</li><li>A computer picked 390 molecules and 3 turned out to bind. Was the computer useful? Why were crystals still needed?</li><li>Try it: at the last stop, what share of the molecules that were made and tested bound to the protein?</li></ul></details>
+    </div>
+    <nav class="guides" aria-label="Where to go next" style="justify-content:center;margin-top:28px"><a class="homelink" href="index.html">← Home</a><a class="guidelink" data-guide="found" href="necat-structures.html">Next: What has been found at NE-CAT? →</a></nav>
+    <div class="notes" style="text-align:center;margin-top:18px"><p>Last updated December 6, 2026. Release 1.15. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20How%20does%20a%20structure%20become%20a%20medicine%3F%20%28release%201.15%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Motion plays unless the reader's system asks for reduced motion. Once the reader has used the button, that choice is kept in the
+// browser (nothing is sent anywhere) and applies on every guide and on later visits.
+let playing = !reduce;
+try{const m=localStorage.getItem('necat-guide-motion');if(m==='1')playing=true;else if(m==='0')playing=false;}catch(e){}
+const mBtn = document.getElementById('motionBtn');
+const setMotionLabel=()=>{mBtn.textContent = playing?'Pause motion':'Play motion'; mBtn.setAttribute('aria-pressed', String(!playing));};
+setMotionLabel();
+mBtn.addEventListener('click',()=>{playing=!playing;setMotionLabel();try{localStorage.setItem('necat-guide-motion',playing?'1':'0');}catch(e){}});
+const $=id=>document.getElementById(id);
+
+// ---- ligne claire palette: flat colors, one ink line ----
+const INK='#1b1b1b', SKY='#dcecf5', WHITE='#ffffff', RED='#d8412f', BLUE='#2f6db5', YEL='#f6c52e', CAP='#ffe98a',
+      GRN='#5aa469', ORG='#ee8a2b', GREY='#b9c2c9', PUR='#8a63c2', LTGRN='#cfe6c9', LTYEL='#ffe9a3', LTRED='#f4c9c2',
+      LTBLUE='#c6d9f0', STEEL='#9fb6cc', FLOOR='#efe3c4', LTORG='#ffd98a', MINT='#bfe0c4';
+const HAND='"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive';
+
+const figs=[];
+function fig(id,aspect,draw,animated=true){
+  const cv=$(id), ctx=cv.getContext('2d');
+  const f={cv,ctx,draw,animated,visible:true,w:0,h:0,t:0};
+  function size(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=cv.clientWidth;if(!w)return;const asp=typeof aspect==='function'?aspect(w):aspect;const h=Math.round(w/asp);
+    cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);f.w=w;f.h=h;f.draw(f);}
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(es=>{es.forEach(e=>f.visible=e.isIntersecting)}).observe(cv);
+  figs.push(f); return f;
+}
+const redrawAll=()=>figs.forEach(f=>f.w&&f.draw(f));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redrawAll);
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+  figs.forEach(f=>{if(f.animated&&f.visible&&playing&&f.w){f.t+=dt;f.draw(f);}});requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+// ---- drawing kit ----
+function pen(c,w=2,col=INK){c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.setLineDash([]);}
+function bg(c,w,h,col=SKY){c.fillStyle=col;c.fillRect(0,0,w,h);}
+function rectF(c,x,y,w,h,fill,lw=2){c.fillStyle=fill;c.fillRect(x,y,w,h);pen(c,lw);c.strokeRect(x,y,w,h);}
+function disc(c,x,y,r,fill,lw=2){c.beginPath();c.arc(x,y,r,0,7);if(fill){c.fillStyle=fill;c.fill();}pen(c,lw);c.stroke();}
+function poly(c,pts,fill,lw=2){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill();}pen(c,lw);c.stroke();}
+function line(c,x0,y0,x1,y1,lw=2,col=INK,dash){pen(c,lw,col);if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([]);}
+function arrow(c,x0,y0,x1,y1,col=INK,lw=2.2,head=8){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);pen(c,lw,col);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();if(L<3)return;
+  const ux=dx/L,uy=dy/L,h=Math.min(head,L*0.7);c.fillStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-ux*h-uy*h*0.5,y1-uy*h+ux*h*0.5);c.lineTo(x1-ux*h+uy*h*0.5,y1-uy*h-ux*h*0.5);c.closePath();c.fill();c.stroke();}
+function fatArrow(c,x0,y0,x1,y1,fill,wd=7){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<4)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;const hd=Math.min(wd*2.2,L*0.65),hw=wd*1.35;const bx=x1-ux*hd,by=y1-uy*hd;
+  poly(c,[[x0+nx*wd/2,y0+ny*wd/2],[bx+nx*wd/2,by+ny*wd/2],[bx+nx*hw,by+ny*hw],[x1,y1],[bx-nx*hw,by-ny*hw],[bx-nx*wd/2,by-ny*wd/2],[x0-nx*wd/2,y0-ny*wd/2]],fill);}
+function txt(c,s,x,y,size=16,align='left',col=INK){c.fillStyle=col;c.font=`${size}px ${HAND}`;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y);}
+function cap(c,s,x,y,align='left',size=15){s=s.replace(/[a-z]/g,ch=>ch.toUpperCase());c.font=`${size}px ${HAND}`;const tw=c.measureText(s).width,pw=tw+16,ph=size+10;
+  const x0=align==='center'?x-pw/2:align==='right'?x-pw:x;rectF(c,x0,y-ph/2,pw,ph,CAP,2);c.fillStyle=INK;c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0+8,y+1);}
+function electron(c,x,y,r=8){disc(c,x,y,r,YEL);line(c,x-r*0.45,y,x+r*0.45,y,2);}
+function eye(c,x,y,ang){c.save();c.translate(x,y);c.rotate(ang);c.beginPath();c.ellipse(0,0,15,9,0,0,7);c.fillStyle=WHITE;c.fill();pen(c,2);c.stroke();disc(c,-5,0,4.5,INK);c.restore();}
+function sampleLoop(c,x,y,s=1){line(c,x,y+7*s,x,y+34*s,3);disc(c,x,y,9*s,WHITE);poly(c,[[x-5*s,y],[x,y-5*s],[x+5*s,y],[x,y+5*s]],GRN,1.6);}
+function bind(id,fmt,cb){const el=$(id),o=$(id+'O');const up=()=>{if(o)o.textContent=fmt(+el.value);cb&&cb();};el.addEventListener('input',up);up();return el;}
+
+// ---------- helpers shared by the Introductory guides. The script of each is the drawing kit, this file, and the guide's own file ----------
+const GDK='#2f7a45';
+function tag(c,s,x,y,align='left',size=15,col=INK){c.font=`${size}px ${HAND}`;const tw=c.measureText(s).width,pw=tw+10,ph=size+6,x0=align==='center'?x-pw/2:align==='right'?x-pw:x;
+  c.fillStyle=WHITE;c.fillRect(x0,y-ph/2,pw,ph);pen(c,1.6);c.strokeRect(x0,y-ph/2,pw,ph);c.fillStyle=col;c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0+5,y+1);}
+// seeded random numbers, so that figures do not flicker
+function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+// a color to stand for an X-ray energy between 6 and 20 keV: red for low, violet for high
+const hueE=E=>`hsl(${Math.round(Math.max(0,Math.min(1,(E-6)/14))*270)},78%,50%)`;
+function stopNo(c,n,x,y,r=13){disc(c,x,y,r,RED,2);txt(c,String(n),x,y+1,Math.round(r*1.25),'center','#fff');}
+function wave(c,x0,x1,y,amp,lam,ph,col,lw=2){if(x1<=x0)return;pen(c,lw,col);c.beginPath();for(let x=x0;x<=x1;x+=2){const yy=y+amp*Math.sin((x-x0)/lam*6.2832-ph);x===x0?c.moveTo(x,yy):c.lineTo(x,yy);}c.stroke();}
+function magnets(c,x0,x1,y,hh,n,flip){const bw=(x1-x0)/n;for(let i=0;i<n;i++)rectF(c,x0+i*bw,y,bw,hh,((i%2)^flip)?RED:BLUE,2);}
+
+const fmtE=le=>{const e=Math.pow(10,le);return e<1e6?(e/1e3).toFixed(e<1e4?1:0)+' keV':e<1e9?(e/1e6).toFixed(e<1e7?1:0)+' MeV':(e/1e9).toFixed(1)+' GeV';};
+// the ring's pipe, seen from above
+function pipe(c,cx,cy,R,pw){pen(c,pw*2,WHITE);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();pen(c,2);c.beginPath();c.arc(cx,cy,R+pw,0,7);c.stroke();c.beginPath();c.arc(cx,cy,R-pw,0,7);c.stroke();}
+// a made-up diffraction pattern: spots on a lattice. Each spot stands for detail of d ångströms, with dEdge at the edge of the picture
+function mkSpots(seed,dEdge){const r=rng(seed),S=[];for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){const x=(i+0.3*j)/10.5,y=j*0.95/10.5,rad=Math.hypot(x,y);if(rad>0.97||rad<0.09||Math.abs(x)>0.97||r()<0.4)continue;S.push({x,y,rad,d:dEdge/rad,s:(0.45+r())*(1-0.5*rad)});}return S;}
+const ICE=[3.90,3.67,3.44,2.67,2.25,2.07,1.95,1.92,1.88];   // spacings of the rings from ordinary (hexagonal) ice, in ångströms
+// draws the pattern in a square of side S. Spots fade with dose by the rule of 10 MGy for each ångström. ice from 0 to 1 adds ice rings
+function drawPattern(c,cx,cy,S,spots,dose,dEdge,ice){rectF(c,cx-S/2,cy-S/2,S,S,WHITE,3);
+  if(ice>0.01)ICE.forEach((d,i)=>{const R=dEdge/d*S/2*0.95;if(R<S/2-2){pen(c,(i<3?3.2:2)*(0.4+0.6*ice),`rgba(70,80,92,${(0.6*ice).toFixed(3)})`);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();}});
+  spots.forEach(s=>{const k=Math.pow(2,-dose/(10*s.d))*(1-0.55*(ice||0));if(k<0.04)return;c.fillStyle=`rgba(27,27,27,${Math.min(1,0.3+k).toFixed(3)})`;c.beginPath();c.arc(cx+s.x*S/2*0.95,cy+s.y*S/2*0.95,(0.8+1.9*s.s)*Math.sqrt(k),0,7);c.fill();});
+  disc(c,cx,cy,Math.max(4,S*0.025),GREY,1.6);}
+// a crystal seen side on, as a six-sided shape of half-size s
+function xtal(c,x,y,s,fill=GRN,lw=2){poly(c,[[x-s,y-s*0.45],[x-s*0.35,y-s],[x+s*0.8,y-s*0.8],[x+s,y+s*0.3],[x+s*0.3,y+s],[x-s*0.85,y+s*0.7]],fill,lw);}
+const mix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// numbers in plain words
+const big=n=>n<1e3?String(Math.round(n)):n<1e6?(Math.round(n/Math.pow(10,Math.floor(Math.log10(n))-1))*Math.pow(10,Math.floor(Math.log10(n))-1)).toLocaleString('en-US'):n<1e9?(n/1e6).toFixed(n<1e7?1:0)+' million':n<1e12?(n/1e9).toFixed(n<1e10?1:0)+' billion':(n/1e12).toFixed(n<1e13?1:0)+' trillion';
+// the crystal, the cone of rays that the detector catches, and the detector, seen from the side. D is the distance in mm (150 to 1200)
+const DET_HALF=155.55, LAMBDA=0.9792;   // half the width of the detector face in mm (EIGER2 X 16M), and the wavelength at 12.662 keV in ångströms
+const resAt=D=>LAMBDA/(2*Math.sin(0.5*Math.atan(DET_HALF/D)));
+// Adapted from the diffraction figure of How NE-CAT works: the rays that leave the crystal fan out, each carrying detail of one size
+// (the wider the angle, the finer the detail). The fan is fixed. The detector catches the part of it that lands on its window:
+// the darker wedge and the solid rays. Returns where things are, so that the detector can be dragged (see geoDrag)
+function geoDraw(c,w,h,D,fs,narrow,drag){const sc=(w*(narrow?0.62:0.6))/1200,x0=w*(narrow?0.1:0.08),y=h*(narrow?0.44:0.47),xd=x0+D*sc,hb=DET_HALF*sc,top=narrow?30:34,bot=2*y-top,xr=w-4;
+  const list=narrow?[8,5,3,2,1.5,1.2]:[12,8,6,4,3,2.5,2,1.6,1.3,1.1],ang=d=>2*Math.asin(LAMBDA/(2*d)),amax=ang(list[list.length-1]);
+  const end=(a,sg)=>{const x=Math.min(xr,x0+(y-top)/Math.tan(a));return [x,y-sg*(x-x0)*Math.tan(a)];};
+  // the whole fan, pale, and the part the detector catches, darker
+  const eu=end(amax,1),ed=end(amax,-1),fan=[[x0,y],eu];if(eu[0]<xr){fan.push([xr,top]);fan.push([xr,bot]);}fan.push(ed);
+  c.beginPath();fan.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle='#fff6d9';c.fill();
+  const tc=Math.min(Math.atan(DET_HALF/D),amax),yc=(xd-x0)*Math.tan(tc);
+  c.beginPath();c.moveTo(x0,y);c.lineTo(xd,y-yc);c.lineTo(xd,y+yc);c.closePath();c.fillStyle=LTORG;c.fill();
+  list.forEach(d=>{const a=ang(d),hit=(xd-x0)*Math.tan(a),rec=hit<=hb;[1,-1].forEach(sg=>{const e=end(a,sg);
+    line(c,x0,y,e[0],e[1],1.2,'rgba(238,138,43,.75)',[4,5]);if(rec)line(c,x0,y,xd,y-sg*hit,2,ORG);
+    if(sg>0){if(e[0]<xr)txt(c,d+' Å',e[0],top-11,fs,'center',rec?'#b85f10':'#52606b');else txt(c,d+' Å',xr-2,e[1]-10,fs,'right',rec?'#b85f10':'#52606b');}});});
+  arrow(c,0,y,x0-12,y,ORG,3,9);line(c,x0,y,xd,y,1.4,'rgba(238,138,43,.7)');
+  detSide(c,xd,y,sc,drag);
+  list.forEach(d=>{const hit=(xd-x0)*Math.tan(ang(d));if(hit<=hb)[1,-1].forEach(sg=>disc(c,xd,y-sg*hit,2.6,ORG,1));});
+  disc(c,x0,y,narrow?5:7,GRN,2);
+  const yt=h-(narrow?24:28);[150,400,800,1200].forEach(d=>{const x=x0+d*sc;line(c,x,yt-3,x,yt+3,2);txt(c,d===1200?'1.2 m':d+' mm',x,yt+(narrow?12:14),fs,'center','#52606b');});
+  line(c,x0,yt,x0+1200*sc,yt,1.6,'#52606b');
+  cap(c,'crystal',x0,y+(narrow?22:28),'center',fs);
+  tag(c,narrow?'detector: drag it':'detector: drag it left or right',Math.min(w-6,xd+DETG.hd*sc),Math.min(yt-(narrow?14:16),y+DETG.hh*sc/2+(narrow?26:30)),'right',fs);
+  if(!narrow)txt(c,'numbers: the detail each ray carries',xr-2,yt+14,fs,'right','#52606b');
+  return {x0,sc,xd,y,hh:DETG.hh*sc/2,hd:DETG.hd*sc};}
+// lets the detector in a geoDraw figure be dragged along the beam. geo() gives the figure's last geometry, and id is the distance slider
+function geoDrag(cvId,id,geo,setDrag){const cv=$(cvId),sl=$(id),pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};let on=false;
+  const near=e=>{const g=geo();if(!g)return false;const [x,y]=pos(e);return x>g.xd-18&&x<g.xd+g.hd+10&&Math.abs(y-g.y)<g.hh+12;};
+  const set=e=>{const g=geo(),[x]=pos(e),st=+sl.step||5;sl.value=Math.max(+sl.min,Math.min(+sl.max,Math.round((x-g.grab-g.x0)/g.sc/st)*st));sl.dispatchEvent(new Event('input'));};
+  cv.style.touchAction='pan-y';
+  cv.addEventListener('pointerdown',e=>{if(!near(e))return;const g=geo();g.grab=pos(e)[0]-g.xd;on=true;setDrag(true);cv.setPointerCapture(e.pointerId);e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(on){const g=geo();const gr=g.grab;set(e);geo().grab=gr;}else cv.style.cursor=near(e)?'ew-resize':'';});
+  const stop=()=>{if(on){on=false;setDrag(false);}};cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);}
+// ---------- a data collection, image by image ----------
+// A made-up crystal (cell 40 x 45 x 52 Å, tilted) turns about an upright axis in a beam of 1 Å X-rays. Each image shows the lattice
+// points that lie close to the sphere of reflection at that angle, so the spots fall in curved bands, lunes, that move as it turns.
+// rotImage(n) gives the spots on image n (0.3 degrees of turn for each image) as places u, v from -1 to 1 across the detector's window, with a strength a
+let ROT=null;
+function rotImage(n){if(!ROT){const RMAX=1/2.4,TX=Math.tan(2*Math.asin(0.5/2.5)),TY=TX*DETG.fh/DETG.fw,SG=0.0009,PTS=(()=>{
+  const ca=Math.cos(0.30),sa=Math.sin(0.30),cb=Math.cos(0.16),sb=Math.sin(0.16),cg=Math.cos(0.10),sg=Math.sin(0.10),P=[];
+  const hash=(h,k,l)=>{let q=(h*73856093)^(k*19349663)^(l*83492791);q=(q^(q>>>13))>>>0;q=Math.imul(q,1274126177)>>>0;return ((q^(q>>>16))>>>0)/4294967296;};
+  for(let h=-17;h<=17;h++)for(let k=-19;k<=19;k++)for(let l=-22;l<=22;l++){if(!h&&!k&&!l)continue;let x=h/40,y=k/45,z=l/52;const r=Math.hypot(x,y,z);if(r>RMAX)continue;
+    let t=x*ca-y*sa;y=x*sa+y*ca;x=t;t=y*cb-z*sb;z=y*sb+z*cb;y=t;t=x*cg+z*sg;z=-x*sg+z*cg;x=t;   // tilt the lattice
+    P.push(x,y,z,Math.pow(hash(h,k,l),1.6)*Math.exp(-2.2*(r/RMAX)*(r/RMAX)));}
+  return new Float32Array(P);})();ROT={RMAX,TX,TY,SG,PTS};}
+  const {TX,TY,SG,PTS}=ROT,FW=DETG.fw,FH=DETG.fh;const ph=n*0.3*Math.PI/180,cs=Math.cos(ph),sn=Math.sin(ph),S=[],px=FW/(DETG.mw+DETG.gx),py=FH/(DETG.mh+DETG.gy);
+  for(let i=0;i<PTS.length;i+=4){const x=PTS[i]*cs+PTS[i+2]*sn,y=PTS[i+1],kz=-PTS[i]*sn+PTS[i+2]*cs+1;if(kz<=0)continue;
+    const e=Math.sqrt(x*x+y*y+kz*kz)-1;if(e>3*SG||e<-3*SG)continue;const u=x/kz/TX,v=y/kz/TY;if(u<-1||u>1||v<-1||v>1||u*u+v*v<0.004)continue;
+    // nothing is counted in the gaps between the modules
+    const mx=((u+1)/2*FW)%(DETG.mw+DETG.gx),my=((v+1)/2*FH)%(DETG.mh+DETG.gy);if(mx>DETG.mw||my>DETG.mh)continue;
+    const a=PTS[i+3]*Math.exp(-e*e/(2*SG*SG));if(a>0.02)S.push({u,v,a});}
+  return S;}
+// ---------- the detector on 24-ID-C, an EIGER2 XE 16M, as a cartoon (sizes in millimeters, from the manufacturer's specification) ----------
+// Its sensitive area holds 32 sensor modules, 4 across and 8 down. The gaps between them (12 pixels between columns, 38 between rows)
+// count nothing. The housing is 400 wide, 430 high and 500 deep: black, with a blue frame around a white window that fills most of the
+// front, as in the manufacturer's picture of it. The width of the frame is judged from that picture.
+const DETG={fw:311.1,fh:327.2,hw:400,hh:430,hd:500,mw:77.1,mh:38.4,gx:0.9,gy:2.85,body:'#2c2f35',frame:'#3f63ad',gap:'#c3ccd4',rim:0.04};
+// face on, with its middle at (cx, cy) and z pixels to the millimeter. Returns the box of the sensitive area, for the spots
+function detFace(c,cx,cy,z,housing=true){const G=DETG,W=G.fw*z,H=G.fh*z,x=cx-W/2,y=cy-H/2;
+  if(housing){const hw=G.hw*z,hh=G.hh*z,r=Math.min(16,hw*0.05),m=hw*G.rim;
+    c.beginPath();c.roundRect(cx-hw/2,cy-hh/2,hw,hh,r);c.fillStyle=G.frame;c.fill();pen(c,Math.min(3,Math.max(1.6,z*3)));c.stroke();
+    c.beginPath();c.roundRect(cx-hw/2+m,cy-hh/2+m,hw-2*m,hh-2*m,Math.max(1,r-m));c.fillStyle=WHITE;c.fill();pen(c,1.2);c.stroke();}
+  else rectF(c,x,y,W,H,WHITE,2);
+  // the sensitive area, and the gaps between its modules
+  c.fillStyle=G.gap;for(let i=1;i<4;i++)c.fillRect(x+(i*G.mw+(i-1)*G.gx)*z,y,Math.max(1,G.gx*z),H);
+  for(let j=1;j<8;j++)c.fillRect(x,y+(j*G.mh+(j-1)*G.gy)*z,W,Math.max(1.2,G.gy*z));
+  pen(c,1.2,'#9aa7b3');c.strokeRect(x,y,W,H);
+  return {x,y,w:W,h:H};}
+// from the side, with the middle of its window at (xf, cy): the window faces left and the black housing runs back to the right
+function detSide(c,xf,cy,z,lit){const G=DETG,hh=G.hh*z,hd=G.hd*z,r=Math.min(10,hh*0.06),fb=Math.max(4,hd*0.06);
+  rectF(c,xf+hd*0.12,cy+hh/2,hd*0.76,Math.max(5,hh*0.07),'#5d6a73',2);                       // the base it stands on
+  pen(c,Math.max(2.5,hh*0.035),'#3f6ea8');c.beginPath();c.moveTo(xf+hd,cy-hh*0.2);c.bezierCurveTo(xf+hd*1.18,cy-hh*0.2,xf+hd*1.16,cy+hh*0.5,xf+hd*1.3,cy+hh*0.62);c.stroke();   // a cooling hose at the back
+  c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);c.fillStyle=lit?'#3d424b':G.body;c.fill();pen(c,2.4);c.stroke();
+  c.save();c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);c.clip();c.fillStyle=G.frame;c.fillRect(xf,cy-hh/2,fb,hh);c.restore();     // the blue frame at the front
+  line(c,xf+fb+3,cy-hh/2+Math.max(3,hh*0.04),xf+hd-r,cy-hh/2+Math.max(3,hh*0.04),1.4,'rgba(255,255,255,.28)');
+  c.beginPath();c.roundRect(xf,cy-hh/2,hd,hh,r);pen(c,2.4);c.stroke();
+  // the maker's name and the model, where they are on the real housing, in plain lettering (not the maker's own lettering)
+  if(hh>70){const fz=hh*0.085,tx=xf+hd*0.12,ty=cy+hh*0.12;c.fillStyle='rgba(255,255,255,.5)';c.textAlign='left';c.textBaseline='middle';
+    c.font=`600 ${fz.toFixed(1)}px system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;c.fillText('DECTRIS',tx,ty);c.fillText('EIGER2 XE',tx,ty+fz*1.15);
+    c.font=`700 ${(fz*1.7).toFixed(1)}px system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;c.fillText('16M',tx,ty+fz*2.75);}
+  rectF(c,xf-Math.max(2,hd*0.012),cy-hh*(0.5-G.rim),Math.max(4,hd*0.024),hh*(1-2*G.rim),WHITE,1.6);}                    // the window, edge on
+// a row of buttons that choose between a few states (made by _choice in walk_guide.py). cb gets the chosen value, at once and on each click
+function choice(id,cb){const bs=[...$(id).querySelectorAll('button')];const set=v=>{bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));cb(v);};
+  bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));set((bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0]).dataset.v);}
+// ---------- the sample robot of 24-ID-C, used by "How does a crystal get to the beam?" and by its card on the index page ----------
+// The robot scene, from the side. Dimensions in millimeters. The arm is a Universal Robots UR5e: shoulder 163 above its mounting face, upper arm 425, forearm 392.
+// The end effector is a metal cylinder 6 inches long with a brass collet inside, which closes on the base of the pin. The cylinder surrounds the pin and keeps it cold.
+const UR={sh:163,L1:425,L2:392,wr:200,tube:76,joint:62},GRIP=152,GDIA=28,DEW={x:-470,w:380,top:280,pin:70,lev:165},GON={x:450,top:300};   // lev: the surface of the liquid nitrogen. Only the cylinder ever goes below it
+// where the tip of the end effector is, and what it is doing, at time u: 0 to 9 is the trip out, 9 to 12 the crystal is in the beam, 12 to 21 the trip back
+function rstate(u0){const u=((u0%31)+31)%31,hi=420,zd=DEW.pin,zg=GON.top,zp=118,rd=-DEW.x,rg=GON.x,rp=rd-115,e=(a,b)=>{const x=Math.max(0,Math.min(1,(u-a)/(b-a)));return x*x*x*(10-15*x+6*x*x);};
+  // One cycle is 31 s. It starts and ends with the end of the cylinder resting in the liquid nitrogen, to keep it cold. Fetch the pin (to 8.6), go back and wait
+  // in the nitrogen while the crystal is measured (to 16.8), take the pin back (to 28.3), and return to rest.
+  // The movements overlap, as they do on a real arm: it starts to swing before it has finished rising, and starts to come down before it has finished swinging.
+  const z=zp+(zd-zp)*e(1,2.2)+(hi-zd)*e(2.7,4.5)+(zg-hi)*(e(6.3,8)-e(8.6,10))+(zp-hi)*e(11.6,13.2)+(hi-zp)*e(16.8,18.4)+(zg-hi)*(e(20.2,21.9)-e(22.5,24.2))+(zd-hi)*e(26,27.7)+(zp-zd)*e(28.3,29.4);
+  const y1=e(3.6,7.1),y2=e(9.4,12.4),y3=e(17.7,21),y4=e(23.4,26.8),yaw=Math.PI*(1-y1+y2-y3+y4),r=rp+(rd-rp)*e(0.3,1.4)+(rg-rd)*y1+(rp-rg)*y2+(rg-rp)*y3+(rd-rg)*y4+(rp-rd)*e(28.9,30);
+  const jaw=e(2.1,2.7)-e(8,8.6)+e(21.9,22.5)-e(27.7,28.3),has=(u>=2.7&&u<8)||(u>=22.5&&u<27.7),onGon=u>=8&&u<22.5,hold=u>=10.8&&u<19.4,foc=e(9,10.4)-e(19,20.4);
+  const ph=u<0.3?'the cylinder waits in the liquid nitrogen, keeping cold':u<2.1?'over a pin, and down':u<2.7?'the collet closes on the pin':u<4?'up, with the crystal inside the cold cylinder':u<6.7?'across to the goniometer':u<8?'down onto the goniometer':u<8.6?'the collet lets go':u<11.4?'the arm goes back to the dewar':u<13.2?'and the cylinder goes back into the cold':u<16.8?'the crystal is in the beam':u<20.2?'the arm comes back for it':u<21.9?'down over the pin':u<22.5?'the collet closes on the pin':u<23.8?'up, off the goniometer':u<26.4?'back across to the dewar':u<27.7?'down into the liquid nitrogen':u<28.3?'the pin is back in its place':u<30?'and the cylinder rests in the cold again':'ready for the next one';
+  return {yaw,r,z,jaw,has,ph,foc,onGon,hold,inSlot:u<2.7||u>=27.7};}
+// the arm in its own plane: shoulder at (0, sh), elbow up, wrist straight above the tip of the tool
+function rik(r,zw){const dz=zw-UR.sh,d=Math.min(Math.hypot(r,dz),UR.L1+UR.L2-1),a=Math.atan2(dz,r),b=Math.acos((UR.L1*UR.L1+d*d-UR.L2*UR.L2)/(2*UR.L1*d));return {er:UR.L1*Math.cos(a+b),ez:UR.sh+UR.L1*Math.sin(a+b)};}
+function rtube(c,x0,y0,x1,y1,wd,fill){c.lineCap='round';pen(c,wd+4,INK);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();pen(c,wd,fill);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.lineCap='butt';}
+function rjoint(c,x,y,r){disc(c,x,y,r,'#aeb8c0',2);disc(c,x,y,r*0.62,'#5aa0d8',1.4);}
+// a sample pin standing upright: base at the bottom (bottom center at x, y), loop and crystal at the top. s: pixels per millimeter
+function pinUp(c,x,y,s){const bw=11*s,bh=7*s;rectF(c,x-bw/2,y-bh,bw,bh,'#b08d57',Math.max(1,s*0.5));line(c,x,y-bh,x,y-17*s,Math.max(1.2,1*s),'#6b7780');if(s>1.2){pen(c,Math.max(1,0.35*s),'#3b4046');c.beginPath();c.ellipse(x,y-18*s,0.9*s,1.3*s,0,0,7);c.stroke();disc(c,x,y-18*s,Math.max(1,0.5*s),'#cfe6c9',0.6);}}
+// the end effector, hanging straight down from the tool flange at (x, yf) with its open end at (x, yt). cut: draw the lower part cut open, to show the collet and the pin inside
+function effector(c,x,yf,yt,s,jaw,hasPin,cut){const L=yt-yf,bw=46*s,bh=L*0.2,cw=GDIA*s,top=yf+bh,wall=Math.max(1.5,3.5*s);
+  rectF(c,x-bw/2,yf,bw,bh,'#5d6870',2);
+  if(!cut){rectF(c,x-cw/2,top,cw,yt-top,'#d5dbe0',2);line(c,x-cw*0.22,top+3,x-cw*0.22,yt-3,Math.max(1,cw*0.12),'rgba(255,255,255,.7)');return;}
+  const cy0=Math.max(top+6,yt-62*s);   // the cut starts here
+  rectF(c,x-cw/2,top,cw,cy0-top,'#d5dbe0',2);line(c,x-cw*0.22,top+3,x-cw*0.22,cy0-3,Math.max(1,cw*0.12),'rgba(255,255,255,.7)');
+  c.fillStyle='rgba(198,225,247,.8)';c.fillRect(x-cw/2+wall,cy0,cw-2*wall,yt-cy0);
+  if(hasPin)pinUp(c,x,yt,s);
+  // the brass collet: two fingers that close on the base of the pin
+  const gap=(11.4+7*(1-jaw))*s,fh=13*s;[-1,1].forEach(sg=>{const xi=x+sg*gap/2,xo=x+sg*(cw/2-wall);c.beginPath();c.moveTo(xi,yt-1);c.lineTo(xi,yt-fh*0.7);c.lineTo(xi+sg*1.5*s,yt-fh);c.lineTo(xi+sg*1.5*s,cy0);c.lineTo(xi+sg*3.2*s,cy0);c.lineTo(xi+sg*3.2*s,yt-fh);c.lineTo(xo,yt-fh*0.5);c.lineTo(xo,yt-1);c.closePath();c.fillStyle='#d4aa2c';c.fill();pen(c,Math.max(1,0.45*s));c.lineJoin='round';c.stroke();
+    c.fillStyle='#d5dbe0';c.fillRect(x+sg*cw/2-(sg>0?wall:0),cy0,wall,yt-cy0);pen(c,2);c.strokeRect(x+sg*cw/2-(sg>0?wall:0),cy0,wall,yt-cy0);});
+  line(c,x-cw/2,cy0,x+cw/2,cy0,1.6,INK,[4,3]);}
+// the whole scene. V = {ox, oy, S}: where the robot's base sits on the canvas, and pixels per millimeter
+function rscene(c,V,st,t,o){const X=x=>V.ox+x*V.S,Y=z=>V.oy-z*V.S,S=V.S,fs=o.fs||14;
+  line(c,X(-1000),Y(0),X(1000),Y(0),2.4);c.fillStyle='rgba(27,27,27,.06)';c.fillRect(X(-1000),Y(0),2000*S,60*S);
+  // the dewar: an open vessel of liquid nitrogen with pins standing in their pucks
+  const dx0=DEW.x-DEW.w/2,dx1=DEW.x+DEW.w/2;c.fillStyle='#d6e9f7';c.fillRect(X(dx0)+4,Y(DEW.lev),DEW.w*S-8,DEW.lev*S-4);
+  pen(c,Math.max(4,14*S),'#9aa7b3');c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(X(dx0),Y(DEW.top));c.lineTo(X(dx0),Y(0)-3);c.lineTo(X(dx1),Y(0)-3);c.lineTo(X(dx1),Y(DEW.top));c.stroke();c.lineCap='butt';
+  pen(c,1.6,BLUE);c.beginPath();for(let i=0;i<=24;i++){const x=X(dx0)+6+(DEW.w*S-12)*i/24,y=Y(DEW.lev)+1.6*Math.sin(i*1.3+t*2.2);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  rectF(c,X(dx0+40),Y(DEW.pin),(DEW.w-80)*S,(DEW.pin-22)*S,'#b9c2c9',1.4);
+  for(let i=-3;i<=3;i++){if(i===0&&!st.inSlot)continue;pinUp(c,X(DEW.x+i*46),Y(DEW.pin),S);}
+  // the goniometer: an upright axis with the pin standing on top of it, the cold stream and the beam
+  rectF(c,X(GON.x-110),Y(150),220*S,150*S,'#8d979e',2);rectF(c,X(GON.x-55),Y(260),110*S,110*S,'#b9c2c9',2);rectF(c,X(GON.x-9),Y(GON.top),18*S,(GON.top-260)*S,'#d5dbe0',1.4);
+  const cyy=Y(GON.top)-18*S,nx=X(GON.x+62),ny=Y(GON.top+18+62);
+  c.save();c.translate(nx,ny);c.rotate(Math.atan2(cyy-ny,X(GON.x)-nx));rectF(c,-170*S,-17*S,170*S,34*S,'#9aa7b3',1.6);rectF(c,-14*S,-12*S,14*S,24*S,'#5d6870',1.2);c.restore();
+  for(let i=0;i<6;i++){const u=(t*1.1+i/6)%1,x=nx+(X(GON.x)-nx)*u*1.7,y=ny+(cyy-ny)*u*1.7;c.beginPath();c.arc(x,y,(9+12*u)*S,0,7);c.fillStyle='rgba(47,109,181,'+(0.3*(1-u)).toFixed(2)+')';c.fill();}
+  if(st.onGon&&!st.has){pinUp(c,X(GON.x),Y(GON.top),S);if(st.hold){pen(c,2,RED);c.beginPath();c.arc(X(GON.x),cyy,Math.max(5,9*S),0,7);c.stroke();disc(c,X(GON.x),cyy,Math.max(1.6,2.2*S),RED,0);}}
+  // the robot: pedestal, and the arm turned by st.yaw about the upright axis through its base
+  const cy=Math.cos(st.yaw),zw=st.z+UR.wr+GRIP,K=rik(st.r,zw),ex=K.er*cy,wx=st.r*cy,tw=UR.tube*S,jr=UR.joint*S;
+  rectF(c,X(-120),Y(40),240*S,40*S,'#8d979e',2);rectF(c,X(-78),Y(62),156*S,22*S,'#5d6870',2);rectF(c,X(-64),Y(UR.sh+10),128*S,(UR.sh+10-62)*S,'#aeb8c0',2);line(c,X(-64),Y(98),X(64),Y(98),1.4);rjoint(c,X(0),Y(UR.sh),jr);rtube(c,X(0),Y(UR.sh),X(ex),Y(K.ez),tw,'#dfe4e8');rjoint(c,X(ex),Y(K.ez),jr*0.95);rtube(c,X(ex),Y(K.ez),X(wx),Y(zw),tw*0.82,'#dfe4e8');
+  rjoint(c,X(wx),Y(zw),jr*0.74);rectF(c,X(wx)-jr*0.5,Y(zw)+jr*0.5,jr,UR.wr*S-jr*0.5,'#aeb8c0',2);disc(c,X(wx),Y(zw-UR.wr*0.55),jr*0.36,'#5aa0d8',1.2);
+  effector(c,X(wx),Y(zw-UR.wr),Y(st.z),S,st.jaw,st.has,o.cut);
+  if(o.labels){txt(c,'dewar of liquid nitrogen',X(DEW.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'goniometer',X(GON.x),Y(0)+fs+2,fs-1,'center','#52606b');txt(c,'cold gas',X(GON.x+200),Y(GON.top+200)-fs,fs-1,'left',BLUE);if(st.hold)tag(c,'X-ray beam, toward you',X(GON.x)+16,cyy+fs+4,'left',fs-1,RED);}
+  return {tx:X(wx),ty:Y(st.z),gx:X(GON.x),gy:Y(GON.top)};}
+// mix two colors, for shading a chain by depth
+const mbMix=(a,b,u)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')';};
+// ---------- a chain drawn as a tube, for any set of points: used for the chain as it folds or grows, and for the design laid over the measurement ----------
+// P: [x, y, z] in ångströms for each amino acid; H: true where it is in a helix; T: from ångströms to [x, y] on the canvas and depth; col(i): a color for amino acid i, or null for the usual
+function gTube(c,P,H,T,s,col,wid,lift){const n=P.length,K=5,Q=[P[0]];if(n<2)return;
+  for(let i=0;i<n-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n-1,i+2)];for(let k=1;k<=K;k++){const t=k/K,t2=t*t,t3=t2*t;Q.push([0,1,2].map(d=>0.5*(2*p1[d]+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)));}}
+  const S=[];for(let i=0;i<n;i++){const a=Math.max(0,i*K-K/2),b=Math.min(Q.length-1,i*K+K/2),lo=i>0&&H[i-1]===H[i]?3:0,up=i<n-1&&H[i+1]===H[i]?3:0;S.push({core:Q.slice(a,b+1),ext:Q.slice(Math.max(0,a-lo),Math.min(Q.length,b+1+up)),i,z:T(P[i])[2]+(lift?lift(i):0)});}
+  S.sort((u,v)=>u.z-v.z);c.save();c.lineCap='round';c.lineJoin='round';const path=pts=>{c.beginPath();pts.forEach((p,k)=>{const q=T(p);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();};
+  S.forEach(g=>{const h=H[g.i],lw=Math.max(1.2,(wid||(h?2.3:1.1))*s),k=Math.max(0,Math.min(1,0.5+0.5*(T(P[g.i])[2]+11)/22)),ow=Math.max(0.4,Math.min(2.2,s*0.4)),cc=col&&col(g.i);
+    c.strokeStyle=INK;c.lineWidth=lw+2*ow;path(g.core);c.strokeStyle=cc||(h?mbMix('#7ea3d6','#c6d9f0',k):mbMix('#8d979e','#d5dbdf',k));c.lineWidth=lw;path(g.ext);});c.restore();}
+// ---------- measured chains from a data file: positions are in tenths of an angstrom, and the chain breaks where a part was not seen ----------
+const cen=p=>{const n=p.length/3,c=[0,0,0];for(let i=0;i<p.length;i+=3)for(let d=0;d<3;d++)c[d]+=p[i+d]/n;return c;};
+// cut a chain into the pieces that were actually seen, each ready for gTube
+function segs(ch){const P=[],n=ch.p.length/3;for(let i=0;i<n;i++)P.push([ch.p[i*3]/10,ch.p[i*3+1]/10,ch.p[i*3+2]/10]);
+  const cut=[0].concat(ch.g||[],[n]),out=[];for(let k=0;k<cut.length-1;k++){const a=cut[k],b=cut[k+1];if(b-a<3)continue;
+    out.push({P:P.slice(a,b),S:ch.s.slice(a,b),H:ch.s.slice(a,b).split('').map(x=>x==='H')});}return out;}
+// ---------- a small molecule from measured positions: the bonds the entry gives, doubled where the bond is double ----------
+// M: {p: x, y, z for each atom, e: their elements, b: pairs with 2 for a double bond}. T turns a point into a place on the page and a depth.
+const ELCL={N:'#2f6db5',O:'#d8412f',S:'#d9a514',P:'#ee8a2b',MG:'#5aa469',FE:'#d8412f',CL:'#5aa469'};
+function drawLig(c,M,T,s,col,halo){const Q=[];for(let i=0;i<M.p.length;i+=3)Q.push(T([M.p[i],M.p[i+1],M.p[i+2]]));
+  const lw=Math.max(1.8,0.42*s);c.save();c.lineCap='round';
+  if(halo){pen(c,lw+Math.max(3,1.6*s),halo);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});}
+  pen(c,lw+2,INK);M.b.forEach(([i,j])=>{c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[j][0],Q[j][1]);c.stroke();});
+  pen(c,lw,col);M.b.forEach(([i,j,o])=>{const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1],L=Math.hypot(dx,dy)||1,px=-dy/L*lw*0.42,py=dx/L*lw*0.42,k=o===2?1:0;
+    for(const sg of (k?[-1,1]:[0])){c.beginPath();c.moveTo(Q[i][0]+sg*px,Q[i][1]+sg*py);c.lineTo(Q[j][0]+sg*px,Q[j][1]+sg*py);c.stroke();}});
+  if(s>1.1)M.e.forEach((e,i)=>{const col2=ELCL[e.toUpperCase()];if(col2)disc(c,Q[i][0],Q[i][1],Math.max(1.6,0.42*s),col2,0.8);});c.restore();
+  const n=Q.length;return [Q.reduce((a,q)=>a+q[0],0)/n,Q.reduce((a,q)=>a+q[1],0)/n];}
+// the end of every guide's script that has equation cards: read-out labels in capitals, and the button that opens every equation
+function capK(){document.querySelectorAll('.ro .k').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/[a-z]/g,ch=>ch.toUpperCase());});}
+function eqButton(){const eqBtn=$('eqAll');if(!eqBtn)return;let eqOpen=false;
+  const setEq=o=>{eqOpen=o;document.querySelectorAll('details.eqcard').forEach(d=>d.open=o);eqBtn.textContent=o?'Close all equations':'Open all equations';eqBtn.setAttribute('aria-pressed',String(o));try{localStorage.setItem('necat-guide-eq',o?'1':'0');}catch(e){}};
+  eqBtn.addEventListener('click',()=>setEq(!eqOpen));try{if(localStorage.getItem('necat-guide-eq')==='1')setEq(true);}catch(e){}}
+// Structures for "How does a structure become a medicine?", from the Protein Data Bank.
+// top: the ATPase domain of human topoisomerase II beta (entry 9BQD) with AMPPNP, a form of ATP that cannot be burned, in the place where it binds;
+//      and three molecules found in its new pocket, the obex: BNS22 (9BQA), obex 5c (9BQC) and topobexin (9BQD). The first two entries are turned
+//      onto 9BQD by their alpha carbons, so one protein can be drawn with any of the three. 9BQC was measured on 24-ID-E at NE-CAT.
+// btk: the kinase domain of BTK with the molecule YS1 that latched on to it (entry 9ZLJ).
+// kras: human KRAS with GDP and adagrasib in the switch-II pocket (entry 9O0R, 24-ID-E), and MRTX1133 from entry 9O0N (24-ID-C)
+//      laid on it by its alpha carbons; sw1 and sw2 the switch loops, g12 amino acid 12. Made by mkmed.py.
+// ribo: the Thermus thermophilus ribosome with erythromycin, entries 9O3H (+X+ chain) and 9O3K (ordinary chain, laid on 9O3H), both 24-ID-C:
+//      the outline and a cut through the tunnel as grids, the three tRNAs and the mRNA as their phosphorus atoms, the tunnel's path,
+//      and the active site atom by atom. Made by mkmed.py.
+// For each chain: p, the central carbon of every amino acid as x, y, z in tenths of an angstrom; s, H for helix, E for strand; g, where the chain has a gap.
+// For each molecule: p, its atoms in angstroms; e, their elements; b, the bonds the entry gives, with 2 for a double bond. Made by mkmed.py.
+const MDD={"top":{"ch":{"p":[207,381,-105,230,368,-132,220,344,-159,238,315,-141,220,322,-109,185,325,-125,187,295,-149,199,264,-130,203,227,-138,200,200,-111,211,164,-109,185,137,-103,197,132,-68,197,170,-61,162,172,-75,148,145,-52,159,165,-21,149,199,-35,115,187,-48,105,157,-26,68,161,-31,64,143,-64,87,114,-52,75,107,-16,47,133,-9,48,162,14,77,166,38,57,189,60,31,177,86,-5,170,76,-35,166,100,-64,145,87,-90,120,98,-79,85,89,-77,49,102,-47,39,123,-39,10,146,-32,24,181,-17,6,211,-47,14,233,-78,10,210,-65,-9,180,-81,0,147,-99,34,149,-106,65,128,-93,97,143,-74,129,135,-37,120,129,-8,143,124,20,128,103,45,136,75,34,119,43,69,114,30,80,95,61,49,72,57,59,67,21,95,57,25,83,30,49,56,20,25,81,16,-4,100,-10,16,69,-27,28,54,-31,-7,88,-43,-20,85,-71,5,50,-80,-6,62,-79,-42,86,-107,-34,56,-131,-32,54,-127,-70,90,-136,-75,87,-166,-52,52,-180,-45,67,-200,-17,73,-169,4,53,-171,37,62,-143,60,70,-106,64,83,-93,97,81,-56,106,99,-40,135,99,-40,135,97,-4,147,118,9,176,112,47,182,138,50,209,167,38,186,149,51,154,154,18,137,128,2,113,134,-32,98,113,-51,72,123,-88,67,108,-113,42,115,-149,33,113,-165,-1,140,-160,-27,167,-135,-19,183,-112,-45,211,-127,-67,245,-120,-49,265,-117,-81,281,-90,-103,257,-76,-129,277,-81,-161,265,-47,-177,265,-24,-147,297,-40,-131,284,-39,-96,267,-64,-73,230,-67,-81,218,-56,-47,241,-26,-48,227,-16,-82,190,-18,-73,192,-2,-38,220,23,-46,213,37,-81,183,55,-94,160,41,-121,168,4,-114,141,-23,-114,130,-58,-122,97,-43,-133,107,-25,-165,97,-53,-190,59,-49,-194,55,-79,-217,56,-98,-184,22,-90,-170,30,-88,-133,9,-80,-103,37,-64,-83,32,-30,-69,67,-19,-81,68,-2,-115,92,27,-116,126,18,-101,127,45,-74,111,33,-42,140,17,-24,164,44,-34,140,70,-21,140,54,13,178,53,12,180,90,3,157,99,32,176,77,57,207,86,78,215,48,77,202,22,53,212,-14,53,204,-41,28,210,-78,39,210,-78,38,200,-105,14,209,-142,12,203,-163,-19,211,-200,-18,211,-203,-56,241,-180,-57,256,-195,-25,262,-161,-10,248,-135,14,253,-98,9,253,-70,34,259,-33,26,251,-1,45,246,34,31,247,65,53,240,102,50,211,102,25,227,76,2,259,97,-1,259,98,-1,283,74,17,287,37,16,315,11,20,324,-23,6,297,-49,9,302,-80,31,299,-111,9,298,-145,27,290,-182,20,254,-190,23,235,-222,21,204,-217,42,169,-204,39,167,-173,17,156,-139,31,160,-102,26,161,-76,54,161,-39,50,170,-19,81,169,19,81,170,49,103,148,76,87,164,111,85,139,128,108,154,162,102,142,159,66,107,157,80,111,183,108,106,156,134,124,147,166,112,111,170,89,85,156,58,96,175,26,77,183,8,88,152,33,78,126,39,45,144,1,38,145,-1,45,107,29,23,99,14,-4,122,-19,-2,103,-1,-7,70,12,-40,84,-24,-50,92,-33,-39,56,-7,-63,43,-19,-91,64,-53,-85,48,-42,-79,12,-12,-102,5,-26,-136,0,-6,-164,17,18,-142,36,17,-139,74,28,-106,89,45,-101,123,45,-101,122,48,-67,140,74,-63,167,77,-100,171,40,-110,172,19,-124,144,-10,-102,134,-43,-121,138,-56,-114,103,-59,-143,79,-74,-128,48,-93,-99,34,-127,-106,51,-127,-106,51,-111,-108,85,-92,-75,78,-125,-58,68,-140,-70,101,-116,-47,119,-136,-17,105,-172,-30,104,-178,-60,127,-186,-39,158,-203,-9,140,-240,1,141,-259,23,118,-274,55,131,-275,56,131,-307,37,140,-288,13,162,-288,-17,138,-255,-36,131,-241,-29,97,-249,-56,72,-216,-65,54,-217,-83,21,-188,-101,5,-178,-118,-27,-145,-132,-38,-153,-128,-75,-121,-146,-85,-86,-148,-72,-78,-113,-83,-109,-95,-69,-122,-95,-33,-150,-71,-25,-170,-62,6,-197,-36,8,-219,-20,35,-238,11,42,-221,45,47,-237,73,66,-207,96,62,-207,100,24,-189,77,-1,-161,57,15,-136,33,-1,-108,13,13,-89,-3,-15,-56,-20,-24,-40,-26,-57,-11,-52,-55,-9,-45,-18,-6,-7,-23,-32,14,-4,-49,34,-31,-59,61,-8,-73,84,-35,-90,54,-53,-89,49,-90,-104,31,-119,-104,31,-119,-106,-2,-99,-129,15,-74,-150,31,-101,-153,-3,-119,-167,-21,-88,-188,8,-75,-204,15,-109,-217,-21,-111,-233,-18,-77,-247,16,-84,-263,4,-116,-280,-26,-100,-292,-6,-70,-307,21,-93,-327,-7,-109,-339,-19,-74,-349,16,-63,-367,23,-96,-390,-7,-90,-402,12,-59,-400,48,-70,-431,53,-91,-383,109,-81,-352,108,-103,-325,91,-82,-290,100,-93,-259,78,-92,-241,102,-69,-269,99,-44,-265,61,-44,-227,63,-42,-232,87,-12,-244,57,8,-217,31,-1,-187,20,19,-167,-4,-3,-137,-25,4,-116,-38,-25,-85,-60,-27,-74,-65,-62,-45,-77,-84,-40,-56,-115,-15,-63,-143,11,-35,-149,-9,-8,-131,-4,29,-138,-7,58,-113,-3,95,-117,24,98,-90,24,97,-90,52,77,-74,31,77,-42,5,56,-60,5,56,-60,-25,70,-43,-47,70,-75,-46,40,-99,-54,53,-134,-53,21,-156,-85,16,-176,-105,-16,-168,-100,-30,-202,-63,-33,-194,-66,-49,-159,-60,-84,-171,-91,-97,-154,-127,-88,-147,-148,-85,-116,-183,-95,-126,-202,-95,-94,-229,-122,-90,-267,-117,-89,-265,-131,-54,-241,-103,-44,-263,-77,-59,-294,-91,-41,-275,-90,-9,-264,-54,-16,-301,-45,-20,-306,-56,16,-277,-37,34,-277,-37,34,-297,-5,40,-286,15,10,-318,11,-9,-338,20,22,-318,52,27,-323,62,-9,-361,55,-8,-365,73,25,-350,103,7,-373,99,-23,-401,109,1,-383,143,4],"s":"-HHHHHH---HHHHHHHHHHHHHHH----EEEEEEEEE---EEEEEEEEEHHHHHHHHHHHHHHHHHHHHHH----EEEEEEEE----EEEEEEE--------------HHHHHHHHH--------------------HHHHHHHHHEEEEEEEEEEEHHH-EEEEEEEE-----EE---EEEE-----EEEEEEEE-HHHHH----HHHHHHHHHHHHHHHHHHH---EEEEE--EE----HHHHHHHHHHHH-------------EEEEEE--EEEEEEE-----EEEEEE--EE---EEHHHHHHHHHHHHHHHHHHHHH------HHHHHHH-EEEEEEE---------------EE--HHHHH------HHHHHHHHH---HHHHHHHHHHH-","g":[326]},"anp":{"p":[8.89,1.33,-7.56,8.77,0.81,-6.16,9.78,2.61,-7.66,7.52,1.58,-8.27,10.5,-1.12,-7.91,9.91,-1.82,-6.73,10.81,-2.1,-9.05,9.53,0.08,-8.56,12.5,-0.34,-6.03,13.5,0.75,-6.03,11.42,-0.25,-4.97,11.82,-0.39,-7.48,13.2,-1.74,-5.89,14.27,-2.03,-6.82,14.3,-3.51,-7.11,14.84,-4.19,-5.97,12.94,-4.16,-7.35,12.58,-4.0,-8.72,13.2,-5.61,-6.96,13.77,-6.34,-8.04,14.27,-5.49,-5.88,13.78,-5.66,-4.5,13.43,-4.67,-3.62,13.05,-5.12,-2.46,13.16,-6.5,-2.57,12.9,-7.55,-1.68,12.44,-7.38,-0.44,13.13,-8.82,-2.11,13.59,-9.0,-3.36,13.86,-8.08,-4.3,13.62,-6.84,-3.84],"e":["P","O","O","O","P","O","O","N","P","O","O","O","O","C","C","O","C","O","C","O","C","N","C","N","C","C","N","N","C","N","C"],"b":[[0,1,2],[0,2,1],[0,3,1],[0,7,1],[4,5,2],[4,6,1],[4,7,1],[4,11,1],[8,9,2],[8,10,1],[8,11,1],[8,12,1],[12,13,1],[13,14,1],[14,15,1],[14,16,1],[15,20,1],[16,17,1],[16,18,1],[18,19,1],[18,20,1],[20,21,1],[21,22,1],[21,30,1],[22,23,2],[23,24,1],[24,25,1],[24,30,2],[25,26,1],[25,27,2],[27,28,1],[28,29,2],[29,30,1]],"n":"AMPPNP"},"mols":[{"p":[-0.99,10.68,2.29,-5.42,6.72,4.46,-6.68,1.54,4.96,-6.02,8.86,3.63,-5.63,10.01,3.04,-6.74,6.43,4.82,-8.94,7.06,4.97,-7.34,8.61,3.98,-7.7,7.4,4.58,-1.47,9.33,2.82,-3.01,9.27,2.88,-6.63,10.83,2.45,-3.57,8.04,3.55,-3.2,5.81,4.47,-7.34,3.81,3.4,-2.75,7.01,3.85,-4.98,7.91,3.87,-6.77,2.52,1.48,-6.63,2.76,2.85,-7.4,2.75,5.6,-5.8,1.92,3.77,-8.29,4.38,1.29,-7.59,3.32,0.7,-9.97,8.06,5.03,-8.18,4.62,2.65,-6.99,5.13,5.49,-7.2,3.98,4.81,-2.51,4.85,4.77,-6.94,5.12,6.72,-4.55,5.71,4.76],"e":["C","C","C","C","O","C","O","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","N","O","O","O"],"b":[[22,17,2],[22,21,1],[17,18,1],[21,24,2],[18,14,2],[18,20,1],[24,14,1],[14,26,1],[20,2,1],[2,19,1],[26,19,1],[26,25,1],[11,4,1],[6,23,1],[6,8,1],[8,7,2],[8,5,1],[7,3,1],[5,25,1],[5,1,2],[3,4,1],[3,16,2],[25,28,2],[1,16,1],[1,29,1],[16,12,1],[29,13,1],[12,10,1],[12,15,2],[10,9,1],[13,15,1],[13,27,2],[9,0,1]],"n":"BNS22"},{"p":[-5.79,8.8,3.72,-4.84,7.8,3.95,-7.14,8.62,4.04,-3.45,7.92,3.67,-5.3,6.61,4.5,-7.58,7.43,4.61,-2.59,6.88,3.96,-2.97,9.27,3.05,-6.66,6.45,4.79,-3.12,5.71,4.51,-1.42,9.32,2.92,-6.98,5.13,5.5,-9.77,8.18,5.01,-1.03,10.7,2.33,-11.05,7.67,5.68,-7.36,2.68,5.65,-7.28,3.76,3.41,-6.7,1.44,4.87,-8.15,4.61,2.72,-6.65,2.76,2.8,-5.8,1.87,3.66,-8.31,4.43,1.35,-6.81,2.56,1.43,-7.64,3.4,0.71,-7.2,3.91,4.82,-4.44,5.6,4.72,-8.87,7.1,4.98,-2.45,4.77,4.76,-6.99,5.14,6.71,-11.5,6.57,4.93],"e":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","N","O","O","O","O","O"],"b":[[13,10,1],[10,7,1],[7,3,1],[6,9,1],[6,3,2],[27,9,2],[9,25,1],[3,1,1],[25,4,1],[1,4,2],[1,0,1],[4,8,1],[0,2,2],[20,19,1],[20,17,1],[22,19,2],[22,23,1],[19,16,1],[23,21,2],[8,11,1],[8,5,2],[2,5,1],[17,15,1],[21,18,1],[16,18,2],[16,24,1],[11,24,1],[11,28,2],[24,15,1],[5,26,1],[26,12,1],[12,14,1],[14,29,1]],"n":"obex 5c"},{"p":[-15.26,10.9,6.56,-13.22,8.01,6.14,-11.08,7.72,5.95,-6.73,6.48,4.85,-7.41,3.89,3.47,-5.87,8.89,3.78,-5.41,6.69,4.52,-7.61,7.47,4.69,-4.93,7.9,3.97,-6.77,2.82,2.82,-3.14,5.74,4.46,-8.29,4.69,2.75,-9.81,8.21,5.23,-12.08,8.62,5.93,-7.0,5.17,5.53,-8.89,7.15,5.1,-2.64,7.02,3.89,-6.92,2.59,1.47,-2.99,9.33,3.04,-13.23,10.38,7.15,-7.32,2.76,5.56,-11.94,9.59,6.82,-1.46,9.44,2.91,-7.77,3.43,0.74,-5.85,1.9,3.73,-1.02,10.81,2.41,-6.78,1.53,4.93,-14.43,8.96,6.04,-8.46,4.48,1.38,-7.21,8.69,4.14,-3.46,7.99,3.64,-7.22,3.95,4.88,-14.16,10.23,6.26,-4.48,5.61,4.74,-6.93,5.17,6.75,-2.42,4.79,4.69],"e":["C","C","C","C","C","C","C","C","C","C","C","C","C","N","C","O","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","N","N","O","O","O"],"b":[[25,22,1],[22,18,1],[18,30,1],[16,30,2],[16,10,1],[35,10,2],[30,8,1],[10,33,1],[8,6,2],[8,5,1],[33,6,1],[6,3,1],[5,29,2],[24,9,1],[24,26,1],[17,9,2],[17,23,1],[9,4,1],[23,28,2],[3,14,1],[3,7,2],[29,7,1],[26,20,1],[4,31,1],[4,11,2],[28,11,1],[31,14,1],[31,20,1],[14,34,2],[7,15,1],[15,12,1],[12,2,1],[2,13,1],[1,13,1],[1,27,1],[13,21,1],[27,32,1],[21,19,1],[32,19,1],[32,0,1]],"n":"topobexin"}]},"btk":{"ch":{"p":[271,-2,-97,242,-5,-121,214,20,-127,194,3,-99,223,1,-74,233,26,-47,266,28,-28,259,24,9,288,46,16,267,75,2,240,69,28,239,85,62,213,78,89,193,104,109,164,87,127,144,55,129,110,54,111,98,18,117,108,-17,129,91,-50,121,97,-86,109,109,-71,77,138,-53,94,141,-15,101,133,16,81,154,48,87,153,84,75,186,95,61,204,115,35,220,105,2,253,123,-4,254,123,-4,245,144,27,218,163,9,188,145,-5,161,130,18,156,92,15,141,63,34,163,32,39,148,-2,44,174,-24,62,161,-58,53,164,-85,80,185,-115,71,163,-144,60,131,-124,57,131,-118,19,137,-136,-14,164,-111,-22,177,-123,-55,141,-123,-69,135,-89,-56,167,-75,-71,156,-86,-106,121,-70,-100,137,-38,-87,149,-31,-122,113,-31,-133,102,-10,-103,128,16,-111,109,24,-143,76,29,-125,73,66,-121,41,84,-110,37,114,-87,13,94,-64,37,64,-63,65,63,-37,96,62,-59,96,62,-59,122,35,-57,157,52,-58,178,20,-58,191,-9,-38,223,-18,-20,230,-54,-32,229,-54,-32,268,-57,-30,267,-58,-27,259,-68,5,261,-66,9,235,-93,21,237,-79,36,209,-86,34,215,-66,51,202,-57,11,205,-55,16,190,-21,15,191,-20,16,160,-6,-3,162,32,-9,130,51,-16,114,85,-15,110,99,20,74,107,32,77,129,63,42,122,77,45,84,77,19,58,70,-17,67,62,-32,44,88,-16,62,118,-22,96,101,-60,88,99,-61,77,135,-48,111,148,-81,128,155,-64,162,159,-63,166,121,-101,171,121,-103,161,85,-129,174,62,-146,148,40,-131,167,10,-96,159,24,-106,122,27,-119,120,-9,-86,136,-20,-67,109,-2,-88,83,-21,-81,101,-54,-43,102,-47,-43,64,-43,-67,58,-72,-44,77,-96,-14,57,-84,-34,24,-89,-46,35,-123,-10,40,-133,0,6,-120,-29,-10,-138,-19,7,-171,15,-10,-166,-2,-44,-158,15,-42,-123,-5,-55,-93,1,-42,-58,-12,-75,-42,-14,-60,-7,-30,-26,-9,-40,-11,25,-38,21,44,-8,7,64,15,9,34,1,41,19,24,70,30,18,107,35,43,135,26,48,169,42,21,184,19,-5,158,29,-4,140,-4,-9,102,-1,12,78,-22,12,41,-27,42,22,-14,56,-13,-13,37,-23,-44,44,-59,-52,67,-66,-23,45,-93,-8,58,-116,-35,92,-118,-18,81,-124,18,94,-158,30,74,-160,62,45,-183,52,22,-168,78,21,-138,55,17,-155,22,-11,-180,24,-48,-172,29,-48,-193,61,-17,-177,75,-21,-156,107,-6,-125,90,-24,-127,57,-45,-96,48,-78,-114,51,-98,-82,57,-85,-67,24,-91,-99,2,-120,-107,-21,-138,-141,-19,-119,-156,-48,-86,-149,-31,-97,-165,2,-113,-195,-15,-91,-201,-46,-60,-179,-44,-71,-161,-75,-52,-128,-77,-60,-103,-105,-65,-66,-111,-99,-71,-95,-84,-83,-61,-65,-49,-61,-99,-33,-68,-114,-50,-38,-86,-39,-16,-89,-4,-28,-126,-4,-17,-115,-15,17,-89,12,18,-116,38,10,-135,24,39,-104,28,61,-101,64,51,-137,74,57,-136,54,90,-105,74,102,-85,42,105,-109,17,119,-109,17,120,-100,-19,115,-100,-19,115,-122,-34,88,-147,-58,104,-134,-46,137,-156,-69,158,-148,-101,139,-118,-123,137,-101,-131,104,-120,-164,102,-153,-147,110,-145,-121,83,-139,-147,56,-172,-164,63,-190,-130,66,-180,-119,31,-185,-155,17,-222,-151,28,-223,-119,7,-221,-95,36,-201,-63,34,-185,-35,54,-210,-9,68,-213,26,55,-188,49,73,-208,78,88,-185,103,71,-191,88,36,-220,102,17,-243,78,-1,-243,78,-1,-224,85,-34,-190,78,-18,-202,46,-2,-215,35,-36,-180,38,-50,-163,17,-23,-192,-8,-24,-188,-13,-62,-153,-27,-55,-168,-55,-35,-191,-72,-61,-191,-110,-56,-183,-113,-94,-148,-100,-100,-156,-90,-136,-184,-67,-124,-160,-46,-103,-148,-14,-119,-114,-6,-132,-92,20,-115,-99,42,-146,-136,40,-139,-131,45,-102,-111,76,-108,-139,91,-130,-164,83,-103,-143,99,-76,-139,130,-97,-177,130,-103,-183,131,-65,-156,157,-59,-175,181,-83,-209,172,-68,-196,178,-32,-174,208,-38],"s":"------HHH-EEEEEEEEEE--EEEEEEEE----EEEEEEEE-----HHHHHHHHHHHHHH---------EEEEE------------EEEEE------HHHHHHHHHHHH-HHHHHHHHHHHHHHHHHHHHHH-------HHH-EEE-----EEE---HHHHHH-HHHHHH------HHHHHHHHHHHHH--HHHHHHHHHHHHHHHHHH-----------HHHHHHHHHHH----------HHHHHHHHHHHH---HHHHH-HHHHHHHHHHHHHHHH-","g":[]},"mol":{"p":[6.91,-0.23,7.73,6.28,-0.38,6.36,4.75,0.0,6.48,4.55,3.89,9.52,3.65,3.14,10.49,7.41,4.73,8.22,8.39,5.71,5.93,9.17,5.08,3.7,9.4,6.39,3.37,4.57,1.47,6.96,2.27,2.76,9.88,6.12,4.15,7.64,7.89,5.82,7.26,8.66,7.06,5.46,7.89,7.2,7.56,8.67,4.69,4.96,5.27,1.8,8.31,8.43,3.22,5.23,7.69,-2.15,5.28,7.82,-3.55,4.78,9.13,-5.01,3.24,6.72,1.19,8.36,10.44,-5.43,2.88,10.67,-6.65,2.31,9.6,-7.52,2.07,8.28,-7.17,2.4,8.05,-5.9,3.0,8.34,7.89,6.49,9.16,7.42,4.23,6.52,-1.78,5.8,5.27,3.27,8.56,8.67,-1.4,5.19,8.91,-3.73,3.84,4.6,5.12,9.66,9.88,-9.07,1.35],"e":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","N","N","N","N","O","O","O","CL"],"b":[[9,16,1],[9,2,1],[16,21,1],[16,30,1],[21,0,1],[0,1,1],[1,2,1],[1,29,1],[30,3,1],[30,11,1],[3,33,2],[3,4,1],[4,10,1],[11,5,1],[5,12,1],[12,6,1],[12,14,2],[6,13,2],[6,15,1],[13,27,1],[13,28,1],[27,14,1],[15,7,2],[15,17,1],[7,8,1],[8,28,2],[29,18,1],[18,31,2],[18,19,1],[19,32,1],[32,20,1],[20,22,2],[20,26,1],[22,23,1],[23,24,2],[24,25,1],[24,34,1],[25,26,2]],"n":"YS1"}},"kras":{"ch":{"p":[-234,13,-103,-197,21,-98,-184,17,-63,-153,38,-54,-126,23,-32,-103,50,-16,-69,34,-12,-39,49,6,-3,36,0,21,41,30,55,29,38,91,41,43,107,64,17,121,43,-11,101,11,-7,83,16,-40,50,33,-31,52,54,-62,66,27,-85,38,4,-75,11,30,-80,25,41,-114,28,4,-124,-9,0,-116,-20,33,-132,3,35,-162,17,0,-167,53,12,-166,82,9,-142,94,43,-134,128,39,-117,132,75,-107,101,93,-95,103,124,-73,104,111,-37,87,143,-24,57,143,-48,24,130,-33,-5,126,-58,-37,107,-62,-48,86,-91,-82,73,-104,-85,41,-123,-117,23,-134,-111,-14,-131,-130,-47,-128,-124,-68,-97,-142,-101,-94,-167,-89,-120,-174,-57,-101,-168,-24,-120,-152,-1,-95,-132,31,-93,-99,30,-74,-90,64,-59,-54,59,-48,-33,82,-26,4,78,-32,17,91,1,48,114,0,58,148,13,71,151,48,62,135,81,37,159,98,5,155,116,-16,186,110,-54,184,110,-54,188,72,-31,158,68,-51,137,93,-83,145,74,-69,135,41,-55,102,55,-88,95,73,-107,94,40,-87,62,32,-109,31,33,-80,7,30,-42,10,33,-13,-7,15,15,-10,40,46,-14,19,81,-23,29,111,-34,8,123,-70,12,159,-58,10,154,-31,38,149,-44,73,142,-9,86,113,-4,62,98,-37,76,102,-25,112,86,9,103,53,-10,95,46,-7,132,45,31,130,23,31,99,-2,7,113,-2,29,145,-10,60,125,-37,42,104,-54,30,135,-52,65,151,-69,84,122,-95,57,116,-102,53,154,-105,15,148,-86,-16,157,-99,-32,125,-89,-12,94,-87,-29,59,-50,-33,53,-26,-54,32,11,-59,40,32,-56,8,67,-68,5,80,-50,-26,112,-55,-47,108,-93,-48,128,-92,-81,159,-84,-60,183,-112,-50,197,-96,-19,168,-102,5,170,-94,42,134,-99,53,123,-135,50,88,-143,37,81,-164,68,89,-133,89,65,-111,69,38,-138,68,40,-141,106,36,-103,111,6,-101,87,-9,-132,105,-5,-114,139,-24,-84,124,-51,-105,107,-42,-90,73,-30,-105,39,6,-104,30,17,-102,-7,51,-99,-23,53,-76,-53,78,-64,-78,70,-30,-92,99,-36,-116,86,-68,-132,49,-60,-122,46,-93,-103,17,-90,-78,10,-53,-85,-26,-57,-96,-32,-84,-69,-18,-63,-41,-44,-36,-49,-72,-60,-57,-65,-79,-25,-69,-46,-6,-103,-40,-23,-114,-75,-12,-104,-65,24,-124,-33,22,-154,-54,11,-149,-75,43,-155,-44,64],"s":"--EEEEEEEE-----HHHHHHHHHHHH-----------EEEEEEEEE--EEEEEEEEE-------HHHHHHHHHH--EEEEEEE--HHHHHHHHHHHHHHHHHHHH-----EEEEEE---------HHHHHHHHHHHHH--EEE-------HHHHHHHHHHHHHHHH","g":[]},"sw2":[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76],"sw1":[30,31,32,33,34,35,36,37,38],"g12":12,"gdp":{"n":"GDP","e":["P","O","O","O","O","P","O","O","O","C","C","O","C","O","C","O","C","N","C","N","C","C","O","N","C","N","N","C"],"p":[8.71,5.56,-2.7,9.62,6.59,-2.0,7.69,6.2,-3.57,8.11,4.63,-1.68,9.61,4.6,-3.63,9.81,4.77,-5.2,10.21,6.2,-5.52,8.57,4.29,-5.94,11.05,3.78,-5.45,12.31,3.98,-4.82,13.38,3.26,-5.64,13.16,1.85,-5.59,13.31,3.68,-7.1,14.61,3.99,-7.59,12.81,2.48,-7.85,13.55,2.28,-9.05,13.15,1.34,-6.92,12.08,0.34,-6.97,10.78,0.52,-6.68,10.1,-0.65,-6.8,11.0,-1.59,-7.14,10.97,-3.04,-7.4,9.89,-3.66,-7.32,12.14,-3.64,-7.72,13.31,-2.96,-7.81,14.45,-3.61,-8.14,13.4,-1.64,-7.57,12.3,-0.93,-7.24],"f":[5.57,-1.5,0.56,6.44,-0.53,1.38,6.07,-1.69,-0.82,5.42,-2.81,1.31,4.07,-0.93,0.47,3.47,-0.12,-0.76,4.41,1.01,-1.14,3.15,-1.08,-1.9,2.13,0.46,-0.11,2.16,1.34,1.02,0.85,2.12,1.05,-0.25,1.24,1.29,0.6,2.8,-0.29,0.23,4.17,-0.09,-0.58,2.09,-0.9,-1.5,3.01,-1.47,-1.24,1.46,0.3,-1.76,0.13,-0.06,-1.06,-0.91,-0.54,-1.87,-1.98,-0.72,-3.1,-1.61,-0.33,-4.43,-2.24,-0.24,-4.56,-3.44,-0.59,-5.45,-1.5,0.23,-5.3,-0.21,0.61,-6.36,0.5,1.07,-4.11,0.43,0.56,-3.02,-0.21,0.11],"b":[[0,1,2],[0,2,1],[0,3,1],[0,4,1],[4,5,1],[5,6,2],[5,7,1],[5,8,1],[8,9,1],[9,10,1],[10,11,1],[10,12,1],[11,16,1],[12,13,1],[12,14,1],[14,15,1],[14,16,1],[16,17,1],[17,18,1],[17,27,1],[18,19,2],[19,20,1],[20,21,1],[20,27,2],[21,22,2],[21,23,1],[23,24,1],[24,25,1],[24,26,2],[26,27,1]]},"ada":{"n":"A1B7W","e":["N","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","F","N","N","N","N","N","N","O","O","CL"],"p":[5.2,8.97,9.03,6.48,8.91,8.63,5.94,9.99,6.62,3.5,10.71,6.21,2.37,11.35,7.0,2.86,9.58,8.78,8.53,9.91,4.52,6.45,9.27,3.33,8.44,9.34,2.05,0.61,10.29,8.43,0.23,11.47,9.08,-1.0,11.61,9.69,-1.5,9.35,9.02,-2.43,8.33,9.03,-0.93,6.92,7.8,4.61,10.08,7.03,7.79,10.99,5.32,5.76,10.36,4.1,9.8,9.78,1.74,4.27,9.54,8.26,-1.86,10.54,9.64,-0.25,9.18,8.41,-2.15,7.11,8.42,0.02,7.94,7.78,8.73,8.05,9.04,9.5,7.55,10.26,8.62,7.72,12.48,8.89,6.25,12.18,8.99,6.18,10.66,10.67,8.78,11.94,6.41,7.92,4.02,10.15,9.9,0.48,5.04,7.4,4.04,10.7,10.01,2.67,6.45,10.46,5.39,7.88,9.57,3.24,9.34,8.44,11.43,3.99,6.94,4.12,6.85,9.41,7.44,1.92,10.36,7.97,7.85,8.69,1.21,7.4,8.34,9.46,1.52,7.54,6.89],"f":[0.5,1.89,-0.23,-0.84,1.99,-0.21,-1.06,-0.26,-0.89,1.08,-1.63,-1.31,2.43,-1.43,-1.97,2.59,0.69,-0.58,-4.24,-1.23,-0.69,-2.76,-2.95,0.33,-5.07,-3.41,0.3,4.57,-0.55,-1.02,5.19,-0.32,-2.25,6.55,-0.23,-2.38,6.72,-0.6,-0.01,7.57,-0.73,1.08,5.7,-1.05,2.54,0.34,-0.37,-0.93,-3.24,-0.97,-1.81,-1.8,-2.69,-0.81,-6.44,-3.3,-0.2,1.09,0.73,-0.58,7.32,-0.38,-1.25,5.34,-0.68,0.15,7.07,-0.95,2.35,4.83,-0.92,1.45,-2.8,3.33,0.36,-3.08,4.81,0.58,-1.44,6.49,0.12,-1.83,6.59,1.59,-2.49,5.25,1.9,-3.52,6.54,-1.01,-2.49,-2.07,1.55,-7.23,-4.35,-0.13,-1.22,-2.44,2.17,-6.93,-2.16,-0.66,-1.98,-1.28,-1.18,-4.11,-2.56,-0.07,-2.48,5.65,-0.48,-0.23,-2.66,2.7,-1.61,0.94,-0.54,3.19,-0.53,-1.13,-4.84,-4.27,1.14,-1.4,3.18,0.13,3.1,-1.12,1.87],"b":[[29,36,1],[26,36,1],[26,27,1],[36,25,1],[27,28,1],[25,28,1],[25,24,1],[41,24,1],[41,1,1],[0,1,2],[0,19,1],[1,38,1],[11,10,2],[11,20,1],[10,9,1],[5,19,1],[5,39,1],[19,15,2],[38,2,2],[20,12,2],[9,39,1],[9,21,2],[39,4,1],[15,2,1],[15,3,1],[2,34,1],[12,21,1],[12,13,1],[4,3,1],[16,34,1],[16,6,1],[21,23,1],[13,22,2],[34,17,1],[6,35,1],[23,42,1],[23,14,2],[22,14,1],[17,7,1],[33,18,1],[35,7,1],[35,8,1],[30,7,1],[30,32,1],[18,8,1],[18,31,2],[32,37,1],[8,40,2]]},"mrt":{"n":"6IC","e":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","F","F","F","N","N","N","N","N","N","O","O"],"p":[-2.1,7.4,8.5,-2.36,8.57,9.16,-0.91,7.21,7.83,-0.17,9.46,8.45,0.04,8.18,7.76,-1.41,9.62,9.14,-0.77,11.86,9.75,8.22,8.71,4.42,8.11,11.09,5.46,-1.69,10.84,9.79,4.78,10.44,7.11,4.37,9.67,8.22,6.53,8.94,8.58,6.17,10.37,6.77,3.79,11.23,6.49,2.11,10.47,7.85,3.02,9.74,8.61,0.73,10.56,8.39,8.77,8.27,8.97,5.9,10.99,4.37,6.51,10.07,3.32,8.59,10.18,4.3,6.79,8.64,3.81,0.42,11.71,9.07,9.51,7.66,10.15,8.92,6.33,10.66,8.88,6.46,12.17,8.56,7.93,12.36,10.84,9.02,11.7,11.54,8.96,10.38,11.01,7.66,9.79,1.18,7.91,6.92,2.11,7.68,6.23,2.59,8.95,9.61,10.14,6.19,12.7,-0.66,6.05,7.19,5.25,8.93,8.96,7.0,9.62,7.52,2.53,11.28,6.88,6.66,10.92,5.63,7.88,10.55,3.05,9.44,8.6,11.35,7.4,8.27,9.34,-1.02,13.05,10.36],"f":[6.47,1.59,-2.21,6.81,1.88,-0.91,5.32,0.89,-2.5,4.79,0.7,-0.12,4.49,0.42,-1.52,5.99,1.43,0.15,5.58,1.23,2.52,-3.32,-3.73,-1.4,-3.02,-3.49,1.18,6.36,1.68,1.49,0.1,-1.38,0.81,0.34,-0.05,0.41,-1.92,0.29,0.02,-1.26,-1.82,0.75,1.21,-2.11,1.26,2.69,-0.42,0.85,1.66,0.43,0.48,4.03,0.2,0.98,-4.24,0.65,-0.29,-0.76,-4.26,0.54,-1.4,-5.02,-0.62,-3.51,-4.35,-0.02,-1.88,-4.14,-1.78,4.43,0.51,2.26,-5.12,1.87,-0.42,-4.73,2.83,-1.56,-4.77,4.23,-0.95,-4.3,3.98,0.47,-6.39,2.77,1.48,-7.0,1.48,1.06,-6.59,1.38,-0.4,3.39,-0.4,-1.95,2.48,-1.07,-2.3,1.92,1.67,0.02,-6.09,4.68,-0.93,4.97,0.63,-3.77,-0.67,0.79,0.02,-2.23,-0.96,0.36,2.44,-1.64,1.33,-1.61,-3.13,0.94,-2.68,-5.57,-0.13,-5.03,2.72,0.85,-2.9,1.13,-0.29,5.92,1.46,3.81],"b":[[43,6,1],[6,23,2],[6,9,1],[23,17,1],[9,5,2],[38,14,2],[38,15,1],[17,15,1],[17,3,2],[14,10,1],[15,16,2],[5,3,1],[5,1,1],[3,4,1],[10,11,2],[10,13,1],[16,11,1],[16,33,1],[8,39,1],[8,21,1],[28,41,1],[28,29,1],[39,13,1],[39,19,1],[11,36,1],[13,37,2],[1,0,2],[41,27,1],[41,24,1],[19,20,1],[29,30,1],[37,12,1],[27,26,1],[36,12,2],[12,42,1],[21,40,1],[21,7,1],[40,20,1],[4,31,1],[4,2,2],[42,18,1],[18,24,1],[20,22,1],[0,2,1],[24,30,1],[24,25,1],[31,32,1],[2,35,1],[26,34,1],[26,25,1],[7,22,1]]}},"ribo":{"R0":170.0,"sil":[[12,51,1,13,51,3,14,51,5,15,52,4,16,53,5,17,54,5,17,65,1,18,54,10,18,65,1,19,55,14,20,56,6,20,63,11,21,64,12,22,64,11,23,62,13,24,62,14,24,77,4,25,56,3,25,63,18,26,55,4,26,63,19,27,54,6,27,63,20,27,84,1,28,54,9,28,64,18,28,83,2,29,49,1,29,52,34,30,48,13,30,62,23,31,47,38,32,46,40,33,44,11,33,56,29,34,43,44,35,43,44,36,44,43,37,43,44,38,43,43,39,43,43,40,44,39,41,44,37,42,41,39,43,40,41,44,40,43,45,40,42,46,40,41,47,40,44,48,40,44,49,40,43,50,37,44,51,35,46,52,35,49,52,85,2,53,34,51,53,86,1,54,33,56,55,33,56,56,33,56,57,32,57,58,32,57,59,31,59,60,32,58,61,32,58,62,32,57,63,32,53,63,86,1,64,32,53,65,29,1,65,31,54,66,29,57,67,27,61,68,28,60,69,30,59,70,30,59,71,30,59,72,29,61,73,29,61,74,30,59,75,31,59,76,32,57,77,33,54,78,33,54,79,34,49,80,34,49,81,36,47,82,37,42,82,80,1,83,38,41,84,39,40,85,38,2,85,41,1,85,50,29,86,50,28,87,50,28,88,51,4,88,61,2,88,64,7,88,75,2,89,64,2,89,68,1],[4,33,3,5,33,3,6,32,5,7,32,8,8,31,10,8,42,1,8,44,7,9,32,11,9,44,8,10,32,22,11,33,21,12,33,23,13,33,24,14,29,3,14,33,24,15,28,29,16,28,29,17,29,28,17,59,5,18,29,29,18,59,6,19,29,38,20,29,38,21,29,38,22,29,36,23,29,36,24,24,3,24,28,37,25,22,1,25,24,36,26,21,40,27,20,40,28,16,1,28,18,42,29,13,46,30,13,1,30,15,43,31,13,46,32,13,44,32,58,1,33,13,43,34,13,43,35,13,43,36,13,42,37,14,30,37,45,9,38,16,37,39,15,38,40,15,40,41,15,40,42,14,41,43,13,43,44,14,42,45,11,31,45,43,13,46,10,47,47,9,48,48,9,49,49,9,48,50,8,48,51,8,47,52,8,47,53,9,2,53,12,39,53,52,1,54,11,2,54,14,36,55,10,39,56,9,40,57,8,40,58,8,41,59,8,2,59,12,35,60,9,1,60,11,34,60,46,1,61,9,1,61,12,25,61,38,6,62,12,20,62,34,1,62,40,2,63,13,20,64,13,20,65,14,18,66,14,17,67,15,10,67,27,3,68,18,8,68,27,5,69,18,8,69,28,5,70,18,8,71,20,4]],"cut":[[18,77,1,19,77,3,20,77,4,21,78,3,22,79,1,31,108,2,32,106,4,33,106,4,34,106,5,35,105,8,36,104,13,37,103,14,38,84,1,38,102,15,39,84,1,39,102,21,40,83,5,40,101,23,41,82,8,41,102,22,42,81,10,42,102,25,43,82,9,43,102,25,44,82,7,44,99,28,45,82,7,45,98,29,46,82,7,46,93,2,46,98,29,47,82,13,47,98,29,48,82,45,49,83,31,49,117,10,50,85,29,50,117,10,51,85,29,51,117,10,52,88,26,52,117,9,53,88,38,54,89,1,54,93,4,54,100,26,55,95,2,55,100,26,56,95,2,56,100,25,57,95,30,58,92,33,59,91,26,59,120,5,60,93,24,60,120,2,61,93,24,61,120,2,62,93,28,63,93,28,64,93,28,65,91,31,66,89,35,67,89,34,68,89,34,69,89,31,70,89,31,71,69,1,71,88,31,72,66,7,72,76,2,72,86,29,73,65,13,73,86,29,74,64,14,74,86,26,75,63,16,75,86,23,76,63,16,76,84,25,77,53,1,77,63,46,78,62,47,79,62,48,79,113,4,80,62,49,80,114,7,81,64,47,81,114,9,82,64,47,82,114,9,83,64,47,83,114,9,84,62,61,85,61,60,85,127,3,86,61,60,86,127,4,87,60,60,87,127,6,88,59,60,88,127,6,89,56,63,89,124,11,90,56,63,90,122,12,91,55,64,91,125,6,92,54,66,92,125,6,93,54,66,93,125,6,94,53,69,94,127,1,95,53,71,96,53,31,96,87,37,97,53,31,97,89,38,98,47,3,98,53,31,98,91,36,99,45,40,99,91,38,100,45,41,100,94,35,101,45,25,101,73,13,101,94,38,102,45,23,102,74,13,102,94,38,103,45,22,103,74,13,103,94,39,104,45,22,104,74,13,104,93,40,105,45,22,105,74,13,105,93,40,106,45,9,106,58,30,106,93,40,107,46,5,107,58,30,107,93,40,108,46,5,108,60,29,108,93,40,109,46,2,109,60,29,109,94,24,109,121,6,109,132,2,110,60,29,110,95,23,110,121,6,110,132,1,111,60,28,111,96,22,111,121,6,112,55,2,112,60,28,112,96,16,112,115,13,113,55,33,113,96,16,113,115,13,114,55,8,114,66,1,114,70,1,114,75,13,114,94,9,114,107,5,114,115,13,115,55,8,115,70,1,115,75,13,115,94,9,115,107,12,115,127,1,116,52,11,116,70,1,116,75,12,116,95,8,116,107,12,116,127,1,117,52,11,117,69,18,117,96,23,118,50,15,118,68,19,118,96,23,119,51,36,119,96,24,120,51,21,120,78,9,120,96,25,121,57,15,121,78,7,121,96,28,122,59,13,122,79,5,122,94,29,123,59,13,123,82,1,123,94,27,124,59,12,124,94,23,125,60,11,125,93,24,126,62,6,126,92,5,126,100,17,127,62,1,127,92,5,127,102,15,128,91,6,128,102,16,129,92,3,129,102,14,130,93,2,130,104,6,130,113,3,131,104,5],[7,52,2,8,50,4,9,50,5,10,48,6,11,48,6,12,48,6,13,47,7,13,61,1,14,48,15,15,49,15,16,50,16,17,50,18,18,50,19,19,50,20,20,50,21,21,51,10,21,65,7,22,51,10,22,65,7,23,51,10,23,65,9,23,79,1,24,51,10,24,65,18,25,51,10,25,65,18,26,50,33,27,50,34,28,51,36,29,52,36,30,52,34,31,52,34,32,52,34,33,53,30,34,53,2,34,58,22,35,45,1,35,53,1,35,58,6,35,69,10,36,39,2,36,45,1,36,58,6,36,69,8,37,36,5,37,45,1,37,57,7,37,69,7,38,36,10,38,58,7,38,68,7,39,33,16,39,58,6,39,69,6,40,32,17,40,58,4,40,72,1,41,32,17,41,58,4,42,24,1,42,30,19,42,56,1,42,76,2,43,23,27,44,20,36,45,20,36,46,20,38,47,20,38,48,20,19,48,44,15,49,20,19,49,44,15,50,20,19,50,44,15,51,20,39,52,20,39,53,20,39,54,20,39,55,22,37,56,22,39,57,25,35,58,25,35,59,25,35,60,23,37,61,23,37,62,23,37,63,23,37,64,21,39,65,20,39,66,21,37,67,21,37,68,21,34,69,20,35,70,20,31,71,20,29,71,56,1,71,60,3,72,20,29,72,56,10,73,19,29,73,55,11,74,19,28,74,54,11,75,17,30,75,54,11,76,17,30,76,54,11,77,19,27,77,54,9,78,20,26,78,51,12,79,20,26,79,50,13,80,20,26,80,49,6,80,60,2,81,21,34,82,21,17,82,43,12,83,21,17,83,43,12,84,20,17,84,43,12,85,20,17,85,42,14,86,18,8,86,29,7,86,42,18,87,18,8,87,29,7,87,41,18,88,18,8,88,29,7,88,41,17,89,23,3,89,29,26,90,23,32,91,23,25,91,51,4,92,23,25,92,51,3,93,20,28,93,52,1,94,21,25,95,21,25,96,21,25,97,20,19,97,43,3,98,21,14,99,21,14,100,22,13,101,24,12,102,28,9,103,28,11,104,28,10,105,28,10,106,28,8,107,30,5]],"trna":{"a":[-14.6,30.3,19.2,-11.0,29.6,16.0,-8.2,32.9,12.6,-6.3,36.5,8.4,-7.1,40.2,4.0,-10.8,43.7,1.7,-15.8,47.2,2.2,-21.0,50.5,4.5,-24.0,54.5,3.5,-29.1,57.4,5.2,-29.1,52.3,3.0,-27.4,48.9,-1.2,-23.2,47.6,-4.3,-16.6,49.7,-4.9,-11.7,53.1,-3.6,-0.5,61.2,0.9,-5.4,63.2,2.1,-10.4,64.9,6.0,-16.9,67.9,5.7,-17.9,66.2,-0.0,-18.8,65.7,-5.6,-23.3,64.1,-9.3,-28.9,61.2,-11.2,-33.8,59.4,-10.6,-37.9,60.9,-7.2,-40.5,64.5,-4.1,-40.8,70.2,-4.2,-40.3,74.5,-7.4,-39.9,77.1,-12.3,-39.3,78.1,-18.0,-41.0,76.5,-22.7,-46.3,75.3,-24.1,-47.3,74.1,-19.0,-46.2,70.1,-15.2,-42.6,64.4,-14.9,-38.7,60.9,-15.9,-33.4,61.3,-17.9,-28.8,65.3,-18.3,-26.3,69.7,-15.7,-25.5,72.8,-10.6,-25.8,73.3,-4.7,-27.0,70.9,1.0,-27.7,68.7,5.6,-27.2,63.2,7.3,-23.4,59.8,11.4,-18.4,58.1,11.8,-18.8,52.0,10.4,-19.5,53.2,16.4,-16.0,54.0,21.8,-9.5,53.8,24.1,-3.6,54.7,22.3,0.4,56.7,20.4,3.2,60.6,17.3,3.8,64.8,14.5,-0.9,64.6,16.6,-6.7,61.4,14.3,-10.6,59.5,10.4,-10.0,53.3,8.9,-5.7,52.5,4.3,-2.0,49.4,4.9,-4.4,45.9,10.2,-5.4,42.7,14.2,-9.7,40.0,17.9,-14.9,39.0,19.9,-19.9,38.4,16.0,-23.7,37.7,11.3,-23.5,35.0,5.5,-19.2,32.4,0.3,-15.9,28.8,-2.6,-12.0,24.1,0.4,-8.7,20.2,3.3,-11.3,15.5,6.7,-6.0,12.2,6.8,-3.2,7.2,5.9],"p":[4.8,32.2,-1.6,6.1,27.3,-2.9,9.1,27.6,-8.8,9.2,28.7,-14.5,6.9,32.5,-18.4,3.9,37.4,-20.8,1.1,42.9,-19.8,-3.3,47.8,-17.4,-4.1,52.4,-19.2,-7.7,56.4,-18.5,-10.2,51.3,-18.5,-10.7,46.1,-20.1,-7.8,42.1,-23.6,-2.3,41.7,-26.9,3.2,43.0,-29.0,8.6,45.1,-29.5,12.8,44.4,-25.8,16.7,39.8,-27.5,17.5,46.4,-27.8,13.9,51.3,-28.2,12.0,57.2,-27.2,7.0,58.5,-29.7,1.2,56.6,-30.7,-2.7,54.5,-34.8,-8.0,52.7,-36.3,-13.7,52.3,-35.3,-18.1,54.2,-31.4,-19.7,57.8,-26.9,-19.5,62.9,-25.4,-19.4,68.2,-27.0,-20.5,71.9,-31.2,-22.6,73.0,-36.5,-25.4,71.6,-41.5,-29.8,69.2,-44.1,-34.7,68.9,-42.5,-33.0,69.7,-37.5,-30.5,66.2,-33.6,-27.4,61.5,-32.3,-24.1,57.0,-34.0,-21.2,54.7,-38.4,-17.8,57.6,-42.1,-14.3,61.8,-43.0,-10.3,65.5,-41.6,-6.8,66.7,-35.9,-5.0,67.0,-30.1,-4.2,66.0,-24.2,-3.2,62.1,-20.2,-0.2,58.7,-17.4,5.1,55.4,-15.9,2.9,49.1,-16.0,3.0,52.3,-12.0,6.6,54.1,-7.8,12.1,54.1,-5.4,17.9,53.0,-7.0,22.8,51.1,-10.4,25.7,51.4,-14.3,26.4,55.0,-18.7,21.7,57.4,-17.2,16.2,56.0,-17.7,10.4,54.4,-19.8,10.6,48.9,-18.4,11.8,43.4,-21.7,14.3,40.9,-18.3,15.4,38.6,-13.0,13.4,38.2,-7.1,9.3,39.1,-3.0,4.1,40.1,-1.9,-1.6,40.8,-2.9,-6.1,39.3,-6.8,-8.2,35.8,-10.7,-8.5,30.5,-13.5,-6.2,25.1,-15.5,-3.9,20.5,-14.1,-1.5,16.4,-10.7,-2.1,14.0,-5.2,-1.3,8.3,-6.1,-1.1,3.9,-4.4],"e":[33.7,28.3,-47.7,32.6,26.3,-50.9,30.8,25.0,-56.4,25.6,25.7,-60.6,21.5,28.3,-62.0,18.5,34.3,-61.1,15.5,39.8,-58.9,14.0,44.5,-55.1,14.2,49.6,-56.8,11.7,53.7,-53.5,10.4,49.1,-51.0,8.9,43.9,-52.8,5.8,39.2,-55.8,7.2,37.0,-61.7,10.8,37.4,-67.7,19.3,39.8,-75.2,19.3,44.5,-75.8,17.4,49.9,-75.5,17.7,52.7,-70.9,11.7,53.8,-68.9,6.3,51.6,-67.6,1.2,49.3,-66.0,-3.0,49.3,-61.0,-4.5,49.2,-54.9,-2.5,53.9,-50.1,-3.6,60.1,-51.1,-4.6,65.4,-52.0,-8.9,68.8,-55.7,-13.0,68.7,-59.5,-17.7,67.0,-60.7,-21.9,63.7,-59.4,-25.7,62.1,-55.4,-22.1,63.8,-51.4,-16.4,59.4,-50.7,-12.4,55.4,-49.9,-11.4,52.3,-54.6,-10.3,50.4,-60.2,-10.8,52.6,-65.3,-8.4,56.2,-68.0,-4.2,59.6,-67.8,1.1,62.3,-67.0,5.6,63.1,-63.7,9.4,62.2,-57.9,12.6,57.3,-57.5,18.4,54.3,-56.3,20.2,51.5,-60.6,20.6,45.3,-58.3,24.5,49.7,-57.1,29.7,51.5,-57.4,34.4,50.4,-62.0,37.9,48.5,-65.6,37.6,46.5,-71.0,35.7,45.2,-76.3,32.6,48.1,-80.1,32.6,51.7,-75.9,28.4,51.4,-71.3,22.0,49.7,-69.8,23.3,45.1,-67.0,22.3,38.5,-68.2,26.4,36.1,-67.6,30.5,34.2,-64.5,33.5,34.5,-59.6,35.1,36.2,-54.5,32.5,39.3,-49.4,27.7,39.6,-47.0,22.7,38.2,-45.3,17.3,35.0,-46.0,13.2,31.0,-49.1,15.4,24.9,-49.0,17.8,19.6,-49.5,20.5,15.4,-48.8,24.6,13.0,-45.3,28.5,13.1,-40.2,29.8,13.0,-35.1]},"mrna":[-34.8,45.7,-63.9,-34.9,47.3,-59.6,-31.8,50.7,-54.4,-32.8,49.6,-47.8,-35.0,52.7,-43.8,-38.1,52.1,-39.4,-40.6,54.5,-33.9,-42.7,59.5,-30.0,-45.7,57.3,-27.1,-50.8,57.9,-25.3,-55.8,60.6,-25.2,-59.1,64.5,-28.1,-61.1,68.4,-32.8],"tun":[0.0,0.0,0.0,-2.0,-1.0,-3.5,-1.9,-5.3,-2.6,-7.1,-3.2,-8.8,-3.1,-10.8,-2.2,-12.5,-1.2,-14.2,-0.5,-16.0,-0.0,-17.9,0.7,-19.6,1.5,-21.3,2.2,-23.1,2.8,-24.9,3.7,-26.7,4.9,-28.3,6.0,-29.9,7.3,-31.4,8.2,-33.2,9.0,-34.7,10.2,-36.2,10.8,-37.7,11.1,-39.6,11.6,-41.5,11.8,-43.4,12.0,-45.1,12.7,-47.0,13.0,-48.9,13.4,-50.8,14.0,-52.7,14.3,-54.6,13.6,-56.5,13.2,-58.5,12.9,-60.4,12.6,-62.4,12.3,-64.3,12.1,-66.3,11.9,-68.3,11.5,-70.2,11.7,-71.8,11.4,-73.6,10.7,-75.4,9.6,-77.0,8.4,-78.6,7.0,-80.0,5.7,-81.5,4.3,-82.9,3.1,-84.5,2.1,-86.2,1.1,-87.9,-0.0,-89.5],"ery":{"n":"erythromycin","e":["C","C","C","C","O","C","C","C","C","C","C","C","C","O","C","O","O","O","C","C","C","O","O","C","C","C","O","C","C","C","C","C","O","N","C","O","C","C","C","C","C","C","O","O","O","C","C","C","C","C","C"],"p":[0.36,-19.69,1.74,-1.15,-19.52,1.49,-2.06,-20.4,2.35,-3.48,-19.85,2.36,-3.49,-18.72,3.22,-4.04,-16.31,3.57,-3.2,-15.24,2.88,-1.79,-15.37,3.49,-0.71,-14.54,2.79,0.11,-15.48,1.89,0.6,-16.7,2.68,1.7,-17.48,1.96,1.11,-18.56,1.11,1.27,-18.51,-0.1,-4.11,-17.52,2.7,-4.67,-17.48,1.61,-3.78,-13.93,3.01,0.11,-13.93,3.8,0.88,-21.01,1.19,2.65,-18.18,2.93,-1.58,-20.49,3.8,-1.41,-19.76,0.1,-2.12,-21.72,1.78,-4.46,-20.86,2.91,-5.46,-15.88,3.94,1.29,-14.82,1.18,-0.77,-15.92,0.86,0.14,-12.49,3.85,0.96,-12.02,5.07,1.06,-10.5,5.09,1.65,-10.02,3.77,0.8,-10.55,2.62,0.75,-11.97,2.66,1.83,-10.06,6.28,1.34,-10.14,1.27,0.41,-12.46,6.31,3.22,-10.5,6.21,-4.34,-13.44,1.78,-5.57,-12.59,2.07,-5.23,-11.15,2.44,-4.29,-10.52,1.44,-3.05,-11.4,1.24,-3.35,-12.79,0.97,-4.51,-11.13,3.67,-3.88,-9.26,1.98,-5.19,-11.27,4.91,1.8,-8.59,6.42,-2.14,-10.85,0.14,-5.89,-20.38,2.76,-1.85,-15.16,5.0,-6.52,-10.36,2.58],"b":[[0,1,1],[0,12,1],[0,18,1],[1,2,1],[1,21,1],[2,3,1],[2,20,1],[2,22,1],[3,4,1],[3,23,1],[4,14,1],[5,6,1],[5,14,1],[5,24,1],[6,7,1],[6,16,1],[7,8,1],[7,49,1],[8,9,1],[8,17,1],[9,10,1],[9,25,1],[9,26,1],[10,11,1],[11,12,1],[11,19,1],[12,13,1],[14,15,1],[16,37,1],[17,27,1],[23,48,1],[27,28,1],[27,32,1],[28,29,1],[28,35,1],[29,30,1],[29,33,1],[30,31,1],[31,32,1],[31,34,1],[33,36,1],[33,46,1],[37,38,1],[37,42,1],[38,39,1],[39,40,1],[39,43,1],[39,50,1],[40,41,1],[40,44,1],[41,42,1],[41,47,1],[43,45,1]]},"mot":{"zn":[0.17,-1.56,-2.09],"zc":[2.82,-0.1,1.09],"pep":{"n":"chain","e":["P","O","O","O","C","C","O","C","N","C","N","C","N","C","N","C","N","C","C","O","C","N","N","C","O","C","C","C","S","C","C","O","N","C","C","O","C","C","C","N","C","N","N","N","C","C","O","C","S"],"p":[-1.14,3.86,-4.38,-1.48,3.55,-5.79,-1.69,5.06,-3.73,-1.46,2.59,-3.46,-1.43,2.73,-2.03,0.01,3.01,-1.61,0.18,4.39,-1.36,1.46,4.43,-0.73,1.92,5.68,-0.13,3.17,6.16,-0.07,4.34,5.59,-0.47,5.49,6.26,-0.29,5.47,7.47,0.28,4.32,8.01,0.67,4.31,9.21,1.25,3.18,7.35,0.5,1.93,7.65,0.8,1.15,6.66,0.4,1.46,3.25,0.25,2.72,2.55,0.2,0.31,2.38,-0.27,0.7,0.98,-0.54,-1.7,-7.18,2.52,-0.94,-7.08,3.66,-0.96,-7.9,4.59,-1.65,-6.2,1.48,-2.97,-6.08,0.67,-2.87,-6.62,-0.74,-2.76,-5.25,-1.86,-4.36,-5.14,-2.57,-1.32,-4.83,2.06,-2.18,-4.01,2.41,-0.03,-4.56,2.18,0.44,-3.3,2.75,0.81,-2.31,1.65,1.75,-1.56,1.79,1.63,-3.55,3.69,1.33,-4.5,4.84,2.55,-4.76,5.73,2.34,-4.25,7.09,3.19,-3.46,7.76,4.34,-3.07,7.21,2.88,-3.06,8.99,0.06,-2.33,0.56,0.29,-1.38,-0.51,0.0,0.0,0.0,-0.74,0.15,0.94,-0.61,-1.66,-1.72,-0.28,-3.2,-2.52],"b":[[0,1,1],[0,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[5,20,1],[6,7,1],[7,8,1],[7,18,1],[8,9,1],[8,17,1],[9,10,1],[9,15,1],[10,11,1],[11,12,1],[12,13,1],[13,14,1],[13,15,1],[15,16,1],[16,17,1],[18,19,1],[18,20,1],[20,21,1],[21,45,1],[22,23,1],[22,25,1],[23,24,1],[25,26,1],[25,30,1],[26,27,1],[27,28,1],[28,29,1],[30,31,1],[30,32,1],[32,33,1],[33,34,1],[33,36,1],[34,35,1],[34,43,1],[36,37,1],[37,38,1],[38,39,1],[39,40,1],[40,41,1],[40,42,1],[43,44,1],[44,45,1],[44,47,1],[45,46,1],[47,48,1]],"z":[2.46,-4.81,4.7,3.13,-5.0,6.01,1.13,-5.42,4.45,2.38,-3.25,4.36,1.56,-2.81,3.26,2.18,-3.34,1.97,1.47,-4.48,1.53,1.99,-4.66,0.21,1.36,-5.64,-0.67,1.95,-6.43,-1.59,3.24,-6.47,-2.0,3.59,-7.34,-2.96,2.68,-8.14,-3.51,1.41,-8.09,-3.09,0.5,-8.89,-3.64,1.06,-7.23,-2.15,-0.11,-6.97,-1.57,0.07,-6.04,-0.66,2.05,-3.26,-0.4,3.29,-3.07,-1.12,1.99,-2.36,0.84,3.09,-1.38,0.93,3.89,7.63,1.09,3.75,7.75,-0.28,3.65,8.84,-0.87,4.0,6.34,1.72,3.47,6.34,3.18,4.55,6.21,4.22,4.55,4.54,4.84,3.78,4.67,6.41,3.22,5.29,0.93,2.04,5.0,1.15,3.91,4.7,-0.04,3.29,3.71,-0.9,3.64,2.3,-0.43,3.83,1.4,-1.24,3.73,3.92,-2.36,3.38,5.29,-2.92,3.86,5.48,-4.36,2.74,5.65,-5.29,2.57,4.98,-6.43,3.46,4.06,-6.82,1.5,5.22,-7.18,3.72,2.11,0.88,3.98,0.79,1.42,2.82,-0.1,1.09,1.73,0.38,0.86,4.15,0.83,2.94,5.56,1.73,3.48]},"lys":{"n":"lysine","e":["C","C","C","C","C","N","N","N","C","C","O","C","C","C","C","N","C","C","C","C","C","N","N","N","N","O","O","O","O","O","P"],"p":[-8.4,5.15,3.63,-9.66,5.42,3.3,-6.28,5.04,3.87,-10.4,3.7,4.65,-8.13,4.14,4.46,-10.67,4.7,3.81,-9.14,3.41,4.97,0.75,2.91,3.2,-0.54,2.21,3.22,-1.63,3.1,3.77,-1.53,4.32,3.72,-0.46,0.95,4.06,-0.05,1.22,5.49,1.31,0.62,5.75,1.2,-0.86,6.11,2.5,-1.51,5.83,-6.07,3.08,5.48,-5.09,2.27,4.63,-3.86,3.13,4.76,-3.87,3.43,6.24,-3.0,4.66,6.51,-2.66,2.43,4.31,-9.93,6.43,2.47,-7.26,5.7,3.28,-6.81,4.07,4.64,-4.88,1.0,5.25,-5.26,3.77,6.49,-3.3,5.64,5.52,-1.87,7.53,6.41,-3.76,7.99,4.73,-3.2,7.21,5.86],"b":[[0,1,1],[0,4,1],[0,23,1],[1,5,1],[1,22,1],[2,23,1],[2,24,1],[3,5,1],[3,6,1],[4,6,1],[4,24,1],[7,8,1],[8,9,1],[8,11,1],[9,10,1],[9,21,1],[11,12,1],[12,13,1],[13,14,1],[14,15,1],[16,17,1],[16,24,1],[16,26,1],[17,18,1],[17,25,1],[18,19,1],[18,21,1],[19,20,1],[19,26,1],[20,27,1],[27,30,1],[28,30,1],[29,30,1]],"z":[-7.43,-0.43,3.39,-8.25,-0.4,4.44,-6.06,-0.91,1.82,-8.61,1.86,4.1,-7.18,0.69,2.7,-8.84,0.75,4.8,-7.77,1.84,3.06,0.17,-1.56,-2.09,-0.37,-0.54,-1.18,-1.85,-0.74,-0.96,-2.37,-1.85,-1.12,-0.14,0.86,-1.73,-0.76,1.06,-3.09,0.33,1.26,-4.12,0.8,2.7,-4.16,2.16,2.74,-4.75,-5.78,1.35,0.69,-4.26,1.4,0.77,-3.92,0.33,-0.24,-4.87,0.66,-1.36,-5.03,-0.56,-2.26,-2.51,0.37,-0.62,-8.48,-1.51,5.13,-6.73,-1.4,2.84,-6.34,0.4,1.7,-3.82,2.68,0.3,-6.12,0.91,-0.67,-5.2,-1.71,-1.43,-5.64,-3.43,-3.24,-6.26,-3.89,-0.78,-6.09,-2.95,-1.91]},"n":[0.75,2.91,3.2],"c":[0.0,0.0,0.0],"mid":[32,33,34,35,36,37,38,39,40,41,42],"d":4.39},"ord":{"zn":[1.1,-0.12,-1.63],"zc":[2.06,-0.35,1.4],"pep":{"n":"chain","e":["P","O","O","O","C","C","O","C","N","C","N","C","N","C","N","C","N","C","C","O","C","N","N","C","O","C","C","C","S","C","C","O","N","C","C","O","C","N","C","C","O","C","S"],"p":[-1.36,3.94,-4.23,-1.49,3.17,-5.48,-2.24,5.09,-3.95,-1.54,2.97,-3.0,-1.61,3.54,-1.7,-0.22,3.46,-1.11,0.36,4.76,-1.07,1.37,4.61,-0.08,1.87,5.95,0.25,3.14,6.37,0.23,4.28,5.73,-0.1,5.45,6.38,-0.05,5.48,7.66,0.33,4.34,8.3,0.65,4.38,9.57,1.02,3.18,7.64,0.6,1.95,8.03,0.86,1.14,7.01,0.65,0.61,3.97,1.08,1.49,3.39,2.08,-0.29,2.98,0.33,0.21,1.59,0.23,-1.92,-6.74,2.72,-1.25,-6.94,3.93,-0.2,-6.4,4.33,-1.59,-5.87,1.61,-2.78,-5.72,0.64,-2.69,-6.62,-0.56,-3.19,-5.66,-1.97,-2.75,-6.73,-3.29,-1.18,-4.45,1.98,-1.96,-3.51,2.01,0.12,-4.28,2.24,0.63,-3.0,2.71,0.92,-2.08,1.54,2.07,-1.72,1.3,1.86,-3.22,3.56,-0.12,-1.7,0.82,0.03,-0.76,-0.27,-0.64,0.56,0.08,-1.85,0.7,-0.04,-0.58,-1.3,-1.57,-0.1,-2.95,-2.01],"b":[[0,1,1],[0,2,1],[0,3,1],[3,4,1],[4,5,1],[5,6,1],[5,20,1],[6,7,1],[7,8,1],[7,18,1],[8,9,1],[8,17,1],[9,10,1],[9,15,1],[10,11,1],[11,12,1],[12,13,1],[13,14,1],[13,15,1],[15,16,1],[16,17,1],[18,19,1],[18,20,1],[20,21,1],[21,39,1],[22,23,1],[22,25,1],[23,24,1],[25,26,1],[25,30,1],[26,27,1],[27,28,1],[28,29,1],[30,31,1],[30,32,1],[32,33,1],[33,34,1],[33,36,1],[34,35,1],[34,37,1],[37,38,1],[38,39,1],[38,41,1],[39,40,1],[41,42,1]],"z":[2.19,-4.76,4.72,3.15,-4.56,5.82,0.86,-5.36,4.97,1.89,-3.37,4.03,0.86,-3.31,3.05,1.54,-3.45,1.71,1.26,-4.73,1.15,1.5,-4.53,-0.23,0.99,-5.71,-0.95,1.66,-6.48,-1.81,2.93,-6.42,-2.25,3.38,-7.33,-3.13,2.56,-8.29,-3.57,1.3,-8.35,-3.12,0.49,-9.3,-3.56,0.86,-7.44,-2.25,-0.32,-7.28,-1.68,-0.25,-6.23,-0.88,0.68,-3.28,-0.53,1.03,-2.65,-1.79,0.96,-2.44,0.73,2.04,-1.44,0.62,3.42,7.4,1.03,3.32,7.84,-0.29,3.56,7.2,-1.34,3.8,6.1,1.55,3.43,5.95,3.04,4.58,6.22,3.98,4.51,4.99,5.26,6.05,5.25,6.06,3.18,4.89,0.85,2.15,4.34,1.25,3.83,4.45,-0.21,3.29,3.37,-1.03,3.66,2.01,-0.45,4.39,1.24,-1.06,3.79,3.51,-2.45,3.15,1.73,0.74,3.36,0.43,1.35,2.06,-0.35,1.4,1.22,-0.13,2.27,3.91,0.57,2.77,5.3,1.67,2.96]},"lys":{"n":"lysine","e":["C","C","C","C","C","N","N","N","C","C","O","C","C","C","C","N","C","C","C","C","C","N","N","N","N","O","O","O","O","O","P"],"p":[-8.29,4.98,3.77,-9.56,5.26,3.48,-6.16,4.88,3.92,-10.25,3.61,4.95,-7.99,4.02,4.63,-10.54,4.57,4.07,-8.97,3.33,5.23,0.63,1.16,2.93,-0.24,1.15,4.14,-1.32,2.25,4.15,-1.06,3.39,3.77,0.62,1.28,5.41,0.82,0.01,6.24,2.1,-0.74,5.87,2.77,-1.5,7.02,2.05,-2.68,7.6,-5.87,3.0,5.61,-4.99,2.09,4.78,-3.66,2.81,4.75,-3.6,3.47,6.12,-2.84,4.79,6.01,-2.52,1.87,4.62,-9.85,6.22,2.61,-7.16,5.51,3.33,-6.65,3.94,4.75,-4.85,0.84,5.46,-4.98,3.76,6.48,-3.78,5.85,5.82,-2.19,7.49,6.88,-3.19,7.95,4.55,-3.32,7.38,5.92],"b":[[0,1,1],[0,4,1],[0,23,1],[1,5,1],[1,22,1],[2,23,1],[2,24,1],[3,5,1],[3,6,1],[4,6,1],[4,24,1],[7,8,1],[8,9,1],[8,11,1],[9,10,1],[9,21,1],[11,12,1],[12,13,1],[13,14,1],[14,15,1],[16,17,1],[16,24,1],[16,26,1],[17,18,1],[17,25,1],[18,19,1],[18,21,1],[19,20,1],[19,26,1],[20,27,1],[27,30,1],[28,30,1],[29,30,1]],"z":[-7.34,-0.27,3.23,-8.19,-0.22,4.25,-5.91,-0.78,1.72,-8.62,2.01,3.79,-7.12,0.81,2.49,-8.83,0.92,4.53,-7.76,1.96,2.77,1.1,-0.12,-1.63,-0.13,0.64,-1.95,-1.42,0.04,-1.37,-1.61,-1.17,-1.37,-0.29,0.76,-3.48,0.04,2.13,-4.1,1.48,2.22,-4.59,1.7,3.13,-5.81,1.49,4.59,-5.64,-5.68,1.41,0.47,-4.18,1.59,0.6,-3.62,0.54,-0.33,-4.64,0.5,-1.45,-4.72,-0.92,-2.01,-2.3,0.94,-0.88,-8.41,-1.3,4.99,-6.59,-1.25,2.76,-6.23,0.51,1.52,-3.83,2.89,0.13,-5.92,0.83,-0.84,-5.79,-1.61,-1.36,-6.09,-3.1,-3.37,-5.76,-4.11,-1.02,-6.29,-3.04,-1.9]},"n":[0.63,1.16,2.93],"c":[-0.64,0.56,0.08],"mid":[32,33,34,35,36],"d":3.18}}};
+// ---------- the guide "How does a structure become a medicine?" (Introductory level) ----------
+// Four stops, one figure and one control at each. The script is the drawing kit, introkit.js, meddata.js and this file.
+// Every figure is drawn from measured positions.
+const DMUT='#52606b',dsm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+// the chain helpers cen() and segs() are in introkit.js
+const TC=cen(MDD.top.ch.p).map(v=>v/10),TSEG=segs(MDD.top.ch),BC=cen(MDD.btk.ch.p).map(v=>v/10),BSEG=segs(MDD.btk.ch);
+// ---------- KRAS, a protein that drives many cancers, from entries 9O0R and 9O0N measured at NE-CAT ----------
+// The protein and GDP are from 9O0R. Adagrasib is from 9O0R; MRTX1133 is from 9O0N, laid on 9O0R by the alpha carbons (meddata.js).
+const KC=cen(MDD.kras.ch.p).map(v=>v/10),KSW=new Set(MDD.kras.sw2),
+  KSEG=(()=>{const ch=MDD.kras.ch,n=ch.p.length/3,cut=[0].concat(ch.g||[],[n]),S=segs(ch);let k=0;return S.map(g=>{while(cut[k+1]-cut[k]<3)k++;const o=cut[k];k++;return Object.assign(g,{o});});})();
+const KMOL=[MDD.kras.ada,MDD.kras.mrt],KCOL=['#ee8a2b','#c2569b'],KHALO=['#fff0d8','#f8e0ee'];
+// where a molecule's center lies, and the turn that puts the protein on the page
+const molC=M=>{const n=M.p.length/3,c=[0,0,0];for(let i=0;i<M.p.length;i+=3)for(let d=0;d<3;d++)c[d]+=M.p[i+d]/n;return c;};
+const kT=(cx,cy,s)=>p=>[cx+(p[0]-KC[0])*s,cy-(p[1]-KC[1])*s,p[2]-KC[2]];
+// the protein as a tube, the switch-II loop that lines the pocket in violet, and GDP in grey. Returns where GDP and amino acid 12 are on the page
+function drawKras(c,T,s,o={}){
+  KSEG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],k=Math.max(0,Math.min(1,0.5+0.5*z/22)),j=g.o+i;
+    if(o.sw&&KSW.has(j))return mbMix('#8a6cc4','#d9cdf0',k);
+    return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',k):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',k):mbMix('#8d979e','#d5dbdf',k);}));
+  const gd=drawLig(c,MDD.kras.gdp,T,s,'#9aa4ab');
+  const i12=MDD.kras.g12,p=MDD.kras.ch.p,q=T([p[i12*3]/10,p[i12*3+1]/10,p[i12*3+2]/10]);
+  return {gdp:gd,g12:[q[0],q[1]]};}
+// the extent of the protein on the page
+function kBox(T){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;KSEG.forEach(g=>g.P.forEach(p=>{const q=T(p);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);}));return {x0,x1,y0,y1};}
+// a molecule moved by dx, dy (in angstroms on the page) from where the crystal shows it
+const shiftT=(T,s,dx,dy)=>p=>{const q=T(p);return [q[0]+dx*s,q[1]-dy*s,q[2]];};
+
+// ---------- opening figure: a medicine finds its pocket ----------
+if($('medHeroCv')){
+fig('medHeroCv',w=>w<560?0.95:2.8,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15,s=Math.min(w*(narrow?0.74:0.34),h*0.80)/40,x=w*0.5,y=h*0.56,u=t%9,k=dsm((u-1)/4);
+  const T=kT(x,y,s);drawKras(c,T,s,{sw:k>0.9});
+  const b=drawLig(c,KMOL[0],shiftT(T,s,(1-k)*30,(1-k)*14),s,KCOL[0],k>0.9?KHALO[0]:null);
+  cap(c,k<0.98?'a medicine looks for its place':'it fits, and the protein is held still',narrow?8:12,narrow?15:19,'left',fs);
+  if(!narrow){const B=kBox(T);tag(c,'a protein: KRAS',B.x0+s*2,B.y1+s*0.5,'right',fs-1);tag(c,k<0.5?'a medicine: adagrasib':'in its pocket',b[0]+s*4,b[1]-s*4,'left',fs-1,'#b85a0c');}
+});
+}
+
+// ---------- stop 1: a medicine is a molecule that fits ----------
+if($('dFitCv')){
+let K=0,T0=-9,TN=0;
+const SAY=[['KRAS with a cysteine at 12 (G12C)','a medicine, approved in 2022'],['KRAS with an aspartate at 12 (G12D)','an experimental molecule'],['two forms of KRAS','the same pocket, two different fits']];
+const NM=['adagrasib','MRTX1133'];
+const F=fig('dFitCv',w=>w<560?0.95:2.5,f=>{const {ctx:c,w,h,t}=f;TN=t;bg(c,w,h);const narrow=w<560,fs=narrow?12:15,top=narrow?34:40,
+  s=(narrow?Math.min(w*0.86,(h-top)*0.86):Math.min(w*0.56,(h-top)*0.92))/42,x=w*(narrow?0.5:0.40),y=top+(h-top)*0.52,e=playing?dsm((t-T0)/1.4):1;
+  const T=kT(x,y,s),k=drawKras(c,T,s,{sw:true}),B=kBox(T);
+  const show=K===2?[0,1]:[K];let b=null;
+  show.forEach(i=>{const d=K===2?0:(1-e);b=drawLig(c,KMOL[i],shiftT(T,s,d*24,d*12),s,KCOL[i],K===2?null:KHALO[i]);});
+  disc(c,k.g12[0],k.g12[1],Math.max(4,0.7*s),YEL,1.6);
+  const pc=T(molC(KMOL[0])),ly=Math.max(top+fs,B.y0-fs*1.2);
+  line(c,pc[0],pc[1],pc[0]+s*6,ly+fs*0.4,1.4);tag(c,narrow?'the pocket':'the switch-II pocket',pc[0]+s*6,ly,'center',fs-1,'#6b4fa8');
+  line(c,k.g12[0],k.g12[1],B.x1+s*0.6,k.g12[1]-s*2,1.4);tag(c,narrow?'12':'amino acid 12',B.x1+s*0.8,k.g12[1]-s*2,'left',fs-1);
+  if(!narrow){line(c,k.gdp[0],k.gdp[1],k.gdp[0],B.y1+fs*0.8,1.4);tag(c,'GDP',k.gdp[0],B.y1+fs*1.3,'center',fs-1,DMUT);
+    const mx=w*0.85;show.forEach((i,j)=>{const M={p:KMOL[i].f,e:KMOL[i].e,b:KMOL[i].b},MC=[0,0,0],yy=K===2?top+(h-top)*(0.3+0.42*j):top+(h-top)*0.45,ms=Math.min(w*0.2,(h-top)*(K===2?0.32:0.5))/16,
+      MT=p=>[mx+(p[0]-MC[0])*ms,yy-(p[1]-MC[1])*ms,p[2]-MC[2]];drawLig(c,M,MT,ms,KCOL[i]);txt(c,NM[i],mx,yy+ms*9,fs,'center',INK);});
+    if(K!==2)txt(c,'the molecule alone',mx,top+(h-top)*0.45+Math.min(w*0.2,(h-top)*0.5)/16*9+fs*1.3,fs-2,'center',DMUT);}
+  else tag(c,K===2?'both molecules':NM[K],w*0.5,h-fs*1.1,'center',fs-1,K===1?'#9b3b77':'#b85a0c');
+  cap(c,K===2?(narrow?'one pocket, two molecules':'one pocket, two molecules made to fill it'):(narrow?NM[K]+' in its pocket':NM[K]+' in the pocket, as the crystal shows it'),narrow?8:12,narrow?15:19,'left',fs);
+});
+choice('dF',x=>{K=+x;T0=TN;setT('dFf',SAY[K][0]);setT('dFw',SAY[K][1]);F.w&&F.draw(F);});
+}
+
+// ---------- stop 2: an antibiotic in the ribosome ----------
+if($('dRiboCv')){
+// The real thing: the ribosome of Thermus thermophilus with erythromycin, entries 9O3H and 9O3K measured on 24-ID-C (meddata.js).
+// Left, the whole ribosome cut open along the tunnel: its outline pale, the cut face darker, the three tRNAs and the mRNA as tubes
+// through their phosphorus atoms. Right, the active site atom by atom, from one entry or the other.
+const RB=MDD.ribo;let ON=0;
+const C50=['#e3e8ec','#a9bccb'],C30=['#f5ecc9','#dcc57e'],TCOL={a:'#5aa469',p:'#2f6db5',e:'#a3acb3'},PEP='#ee8a2b',PEPH='#fff0d8',ERY='#d8412f';
+// the extent of the close-up, over both entries, so that the view stays still when the chain is changed
+const ZBOX=(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;[RB.mot,RB.ord].forEach(D=>[D.pep.z,D.lys.z].forEach(p=>{for(let i=0;i<p.length;i+=3){x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1]);}}));return {x0,x1,y0,y1};})();
+// the extent of the outline, in angstroms on the page
+const EXT=(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;RB.sil.forEach(g=>{for(let i=0;i<g.length;i+=3){const r=g[i],s=g[i+1],n=g[i+2];x0=Math.min(x0,s*3-RB.R0);x1=Math.max(x1,(s+n)*3-RB.R0);y1=Math.max(y1,RB.R0-r*3);y0=Math.min(y0,RB.R0-(r+1)*3);}});return {x0,x1,y0,y1};})();
+// a grid of occupied cells, drawn as runs with round ends so that the edge is smooth; ink first for an outline
+function runs(c,g,cell,X0,Y0,s,col,ink){c.save();c.lineCap='round';const draw=(w,cc)=>{c.strokeStyle=cc;c.lineWidth=w;c.beginPath();
+  for(let i=0;i<g.length;i+=3){const r=g[i],a=g[i+1],n=g[i+2],y=Y0+((r+0.5)*cell-RB.R0)*s,xa=X0+((a+0.5)*cell-RB.R0)*s,xb=X0+((a+n-0.5)*cell-RB.R0)*s;c.moveTo(xa,y);c.lineTo(xb,y);}c.stroke();};
+  if(ink)draw(cell*s*1.5+3,INK);draw(cell*s*1.5,col);c.restore();}
+function trace(c,p,X0,Y0,s,col){const P=[];for(let i=0;i<p.length;i+=3)P.push([X0+p[i]*s,Y0-p[i+1]*s]);c.save();c.lineCap='round';c.lineJoin='round';
+  [[Math.max(2.4,1.6*s)+2,INK],[Math.max(2.4,1.6*s),col]].forEach(([lw,cc])=>{c.strokeStyle=cc;c.lineWidth=lw;c.beginPath();P.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();});c.restore();
+  return P;}
+const F=fig('dRiboCv',w=>w<560?0.62:2.5,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15,top=narrow?34:40,
+  // the overview: the whole ribosome
+  ow=narrow?w*0.9:w*0.46,oh=narrow?(h-top)*0.52:h-top-fs*1.6,s=Math.min(ow/(EXT.x1-EXT.x0),oh/(EXT.y1-EXT.y0)),
+  X0=(narrow?w*0.5:w*0.27)-(EXT.x0+EXT.x1)/2*s,Y0=top+(narrow?oh*0.5:oh*0.5+fs*0.4)+(EXT.y0+EXT.y1)/2*s;
+  runs(c,RB.sil[0],3,X0,Y0,s,C50[0],true);runs(c,RB.sil[1],3,X0,Y0,s,C30[0],true);runs(c,RB.cut[0],2,X0,Y0,s,C50[1]);runs(c,RB.cut[1],2,X0,Y0,s,C30[1]);
+  // the tunnel's path, found in the structure as the most open way out (meddata.js), as a light band over the cut face
+  {const TU=[];for(let i=0;i<RB.tun.length;i+=2)TU.push([X0+RB.tun[i]*s,Y0-RB.tun[i+1]*s]);c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle='rgba(255,255,255,0.6)';c.lineWidth=Math.max(5,9*s);c.beginPath();TU.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.restore();}
+  const TP={};['e','p','a'].forEach(k=>TP[k]=trace(c,RB.trna[k],X0,Y0,s,TCOL[k]));trace(c,RB.mrna,X0,Y0,s,'#52606b');
+  const T0=p=>[X0+p[0]*s,Y0-p[1]*s,p[2]];drawLig(c,RB.ery,T0,s,ERY);drawLig(c,RB.mot.pep,T0,s,PEP);
+  // labels
+  const TU=[];for(let i=0;i<RB.tun.length;i+=2)TU.push([X0+RB.tun[i]*s,Y0-RB.tun[i+1]*s]);
+  const L=TU[TU.length-1],M=TU[Math.floor(TU.length*0.55)];
+  if(!narrow){tag(c,'large subunit, cut open',X0+EXT.x0*s+fs*0.2,Y0-EXT.y0*s-fs*0.2,'left',fs-2,DMUT);tag(c,'small subunit',X0+EXT.x0*s+fs*0.2,Y0-EXT.y1*s+fs*0.9,'left',fs-2,DMUT);}
+  line(c,M[0],M[1],M[0]+fs*4,M[1]+fs*1.2,1.4);tag(c,'the tunnel',M[0]+fs*4.2,M[1]+fs*1.2,'left',fs-1);
+  const ec=T0(cen(RB.ery.p));line(c,ec[0],ec[1],ec[0]-fs*4,ec[1]+fs*2.2,1.4);tag(c,'erythromycin',ec[0]-fs*4.2,ec[1]+fs*2.2,'right',fs-1,ERY);
+  const tl=k=>{const P=TP[k],q=P[Math.floor(P.length*0.42)];return q;};
+  if(!narrow){[['a','A site'],['p','P site'],['e','E site']].forEach(([k,nm],j)=>{const q=tl(k),ty=Y0-EXT.y1*s-fs*0.2+fs*1.5*j*0;});}
+  // a box round the active site, and lines out to the close-up
+  const pc=T0(RB.mot.c),bx=Math.max(14,9*s);pen(c,1.6,INK);c.strokeRect(pc[0]-bx,pc[1]-bx,2*bx,2*bx);
+  // the close-up
+  const D=ON?RB.mot:RB.ord,ix=narrow?w*0.05:w*0.56,iy=narrow?top+oh+fs*1.4:top+4,iw=narrow?w*0.9:w*0.41,ih=narrow?h-iy-fs*1.4:h-top-12;
+  rectF(c,ix,iy,iw,ih,'#ffffff',1.6);pen(c,1.2,'#9aa4ab');c.beginPath();
+  if(narrow){c.moveTo(pc[0]-bx,pc[1]+bx);c.lineTo(ix,iy);c.moveTo(pc[0]+bx,pc[1]+bx);c.lineTo(ix+iw,iy);}else{c.moveTo(pc[0]+bx,pc[1]-bx);c.lineTo(ix,iy);c.moveTo(pc[0]+bx,pc[1]+bx);c.lineTo(ix,iy+ih);}c.stroke();
+  // the close-up has a view of its own (the 'z' positions): the lysine on the left, the chain on the right
+  const hd=fs*1.8,ZB=ZBOX,zs=Math.min((iw-fs)/(ZB.x1-ZB.x0),(ih-hd-fs*2.6)/(ZB.y1-ZB.y0)),cxi=ix+iw*0.5-(ZB.x0+ZB.x1)/2*zs,cyi=iy+hd+(ih-hd-fs*2)*0.5+(ZB.y0+ZB.y1)/2*zs,Z=p=>[cxi+p[0]*zs,cyi-p[1]*zs,p[2]],
+    zl=M=>({p:M.z,e:M.e,b:M.b});
+  c.save();c.beginPath();c.rect(ix+1,iy+1,iw-2,ih-2);c.clip();
+  drawLig(c,zl(D.lys),Z,zs,TCOL.a,'#e2f1dd');
+  // the amino acid before the last: arginine, with its charge, in the + X + chain; alanine in the ordinary one
+  const mid={p:[],e:[],b:[]},map={};D.mid.forEach((i,k)=>{map[i]=k;mid.p.push(D.pep.z[i*3],D.pep.z[i*3+1],D.pep.z[i*3+2]);mid.e.push(D.pep.e[i]);});
+  D.pep.b.forEach(([i,j,o])=>{if(i in map&&j in map)mid.b.push([map[i],map[j],o]);});
+  drawLig(c,mid,Z,zs,'#2f6db5','#d6e4f5');drawLig(c,zl(D.pep),Z,zs,PEP);
+  const n=Z(D.zn),cc=Z(D.zc);pen(c,2,INK);c.setLineDash([4,4]);c.beginPath();c.moveTo(n[0],n[1]);c.lineTo(cc[0],cc[1]);c.stroke();c.setLineDash([]);
+  disc(c,n[0],n[1],Math.max(4,0.5*zs),'#2f6db5',1.4);disc(c,cc[0],cc[1],Math.max(4,0.5*zs),'#9aa4ab',1.4);
+  tag(c,D.d.toFixed(1)+' Å',(n[0]+cc[0])/2,Math.max(n[1],cc[1])+fs*1.6,'center',fs,ON?RED:INK);
+  const mc=Z(cen(mid.p));line(c,mc[0],mc[1],mc[0]-zs*4,mc[1]+zs*0.4,1.2);tag(c,ON?(narrow?'Arg, +':'arginine, charged +'):'alanine',mc[0]-zs*4.2,mc[1]+zs*0.4,'right',fs-1,'#2f6db5');
+  tag(c,narrow?'the chain':'the end of the chain',ix+iw-fs*0.4,iy+ih-fs*1.0,'right',fs-1,'#b85a0c');tag(c,narrow?'lysine':'lysine, next to join',ix+fs*0.4,iy+ih-fs*1.0,'left',fs-1,'#2e7d3f');
+  c.restore();txt(c,narrow?'the active site':'the active site, close up',ix+iw/2,iy+fs*1.0,fs-1,'center',DMUT);
+  cap(c,ON?(narrow?'+ X + : the chain stalls':'the chain ends in + X + : the lysine is held too far to join'):(narrow?'an ordinary chain':'an ordinary chain: the lysine is close enough to join'),narrow?8:12,narrow?15:19,'left',fs);
+},false);
+choice('dR',x=>{ON=+x;const D=ON?RB.mot:RB.ord;setT('dRs',ON?'fMet-Arg-Cys':'fMet-Ala-Cys');setT('dRd',D.d.toFixed(1)+' Å');setT('dRb',ON?'too far: the ribosome stalls':'close enough: the next link is joined');F.w&&F.draw(F);});
+}
+
+// ---------- stop 3: find a pocket, design for it, check ----------
+if($('dPockCv')){
+// The real thing: the part of human topoisomerase II beta that burns ATP, and the three molecules found in its new pocket.
+// Entries 9BQA (BNS22), 9BQC (obex 5c) and 9BQD (topobexin), each laid on 9BQ8 so that the protein is drawn once and the
+// molecules can be swapped in place. AMPPNP, a molecule that stands in for ATP, is drawn grey where ATP binds.
+let S=0;const SAY=['a molecule sitting in the new pocket, more than 20 Å from where ATP binds','a molecule drawn to fill the same pocket better','topobexin, the molecule the group took forward'];
+const NM=['BNS22','obex 5c','topobexin'];
+const F=fig('dPockCv',w=>w<560?0.95:2.5,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15,
+  top=narrow?34:40,px=narrow?w*0.5:w*0.40,py=top+(h-top)*0.5,s=(narrow?Math.min(w*0.9,(h-top)*0.9):Math.min(w*0.64,(h-top)*1.0))/76,
+  T=p=>[px+(p[0]-TC[0])*s,py-(p[1]-TC[1])*s,p[2]-TC[2]];
+  TSEG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],k=Math.max(0,Math.min(1,0.5+0.5*z/26));
+    return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',k):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',k):mbMix('#8d979e','#d5dbdf',k);}));
+  const a=drawLig(c,MDD.top.anp,T,s,'#9aa4ab'),M=MDD.top.mols[S],b=drawLig(c,M,T,s,'#ee8a2b','#fff0d8');
+  // the two sites, the distance between them, and labels placed clear of the protein
+  c.save();pen(c,3.4,'#ffffff');c.globalAlpha=0.6;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.restore();
+  pen(c,1.8,DMUT);c.setLineDash([5,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;TSEG.forEach(g=>g.P.forEach(p=>{const q=T(p);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);}));
+  const ly=Math.max(top+fs,y0-fs*1.4),by=Math.min(h-fs*1.6,y1+fs*1.6);
+  line(c,b[0],b[1],b[0],ly+fs*0.4,1.4);tag(c,narrow?'the obex pocket':'the new pocket: the obex',b[0],ly,'center',fs-1,'#b85a0c');
+  line(c,a[0],a[1],a[0],by-fs*0.4,1.4);tag(c,narrow?'where ATP binds':'where the enzyme burns ATP',a[0],by,'center',fs-1,DMUT);
+  tag(c,narrow?'20 Å':'more than 20 Å apart',(a[0]+b[0])/2+fs*3.4,(a[1]+b[1])/2,'left',fs-2,DMUT);
+  if(!narrow){const mx=w*0.86,R=Math.min(w*0.22,(h-top)*0.44),ms=R/13,MC=cen(M.p),MT=p=>[mx+(p[0]-MC[0])*ms,py-(p[1]-MC[1])*ms,p[2]-MC[2]];
+    drawLig(c,M,MT,ms,'#ee8a2b');txt(c,NM[S],mx,py+R*0.82,fs,'center');txt(c,'the molecule alone',mx,py+R*0.82+fs*1.3,fs-2,'center',DMUT);}
+  else tag(c,NM[S],w*0.5,h-fs*1.1,'center',fs-1,'#b85a0c');
+  cap(c,['a pocket nobody had seen','a molecule designed for it','the one they took forward'][S],narrow?8:12,narrow?15:19,'left',fs);
+},false);
+choice('dP',x=>{S=+x;setT('dPs',SAY[S]);F.w&&F.draw(F);});
+}
+
+// ---------- stop 4: predict, then measure ----------
+if($('dFunCv')){
+// The structure at the end of the funnel is the real one: the kinase of human BTK with the molecule YS1, entry 9ZLJ.
+let S=0;const ST=[[906000,'molecules considered by the computer'],[390,'picked by the prediction program'],[13,'made in the laboratory and tested'],[3,'latched on to the protein'],[2,'sat where the program predicted']];
+const F=fig('dFunCv',w=>w<560?1.0:2.5,f=>{const {ctx:c,w,h}=f;bg(c,w,h);const narrow=w<560,fs=narrow?12:15,
+  x0=w*(narrow?0.08:0.045),bw=w*(narrow?0.84:0.40),y0=narrow?40:46,rh=(h-y0-12)/5;
+  ST.forEach(([n,s2],i)=>{const k=Math.log10(n+1)/Math.log10(906001),ww=bw*(0.1+0.9*k),on=i<=S;c.globalAlpha=on?1:0.25;rectF(c,x0+(bw-ww)/2,y0+i*rh+3,ww,rh-6,i===S?YEL:'#c6d9f0',2);txt(c,n.toLocaleString('en-US'),x0+bw/2,y0+i*rh+rh*(narrow?0.36:0.5),fs+1,'center');c.globalAlpha=on?1:0.4;if(!narrow)txt(c,s2,x0+bw+10,y0+i*rh+rh/2,fs-2,'left',DMUT);else txt(c,s2,x0+bw/2,y0+i*rh+rh*0.72,fs-2,'center',DMUT);c.globalAlpha=1;});
+  if(!narrow){const px=w*0.80,py=y0+(h-y0-12)*0.48,s=Math.min(w*0.30,(h-y0)*0.86)/62,
+    T=p=>[px+(p[0]-BC[0])*s,py-(p[1]-BC[1])*s,p[2]-BC[2]];
+    c.globalAlpha=S>=3?1:0.32;
+    BSEG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],k=Math.max(0,Math.min(1,0.5+0.5*z/22));
+      return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',k):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',k):mbMix('#8d979e','#d5dbdf',k);}));
+    if(S>=3){const b=drawLig(c,MDD.btk.mol,T,s,'#ee8a2b','#fff0d8');
+      if(S>=4){let ty=1e9;BSEG.forEach(g=>g.P.forEach(p=>{ty=Math.min(ty,T(p)[1]);}));ty=Math.max(y0+fs*0.2,ty-fs*1.4);
+        line(c,b[0],b[1],b[0],ty+fs*0.4,1.4);tag(c,'where the crystal shows it',b[0],ty,'center',fs-1,'#b85a0c');}}
+    c.globalAlpha=1;
+    txt(c,S>=3?'the protein, BTK, with the molecule on it':'the protein the molecules were made for',px,h-10,fs-2,'center',DMUT);}
+  cap(c,narrow?'from a library to a crystal':'from a library of molecules to a crystal structure',narrow?8:12,narrow?15:19,'left',fs);
+},false);
+bind('dS',v=>'step '+(v+1).toFixed(0)+' of 5',()=>{S=+$('dS').value;setT('dSn',ST[S][0].toLocaleString('en-US'));setT('dSw',ST[S][1]);F.w&&F.draw(F);});
+}
+capK();
+})();
+
+</script>
+
+<script data-goatcounter="https://frankvm04.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>

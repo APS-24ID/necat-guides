@@ -2,6 +2,11 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.15 — 2026-12-06
+
+- New guide: **How does a structure become a medicine?** A five-minute guide, with no equations, in four stops, each drawn from crystal structures measured at NE-CAT. A medicine as a molecule that fits a pocket, shown with KRAS, a protein that drives many cancers, holding adagrasib (9O0R) or MRTX1133 (9O0N). How erythromycin stalls the ribosome only on certain chains, from a ribosome cut open along its tunnel and a close-up of where the next amino acid is joined on (9O3K and 9O3H). A pocket nobody had seen in topoisomerase II, and the molecules designed for it. A computer's search through 906,000 molecules for ones that latch on to BTK, checked against crystals.
+- *What is a protein?*, *Why do we still measure protein structures?* and *What has been found at NE-CAT?* now link to it.
+
 ## 1.14 — 2026-12-05
 
 - New guide: **Why do we still measure protein structures?** A five-minute guide to the three main routes to a protein's structure — X-ray crystallography, cryo-electron microscopy and computer prediction — what each does best, where each falls short and is improving, and how they now work together. It also names the other methods that add to them: NMR, small-angle X-ray scattering and mass spectrometry.

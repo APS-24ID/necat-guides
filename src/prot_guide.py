@@ -47,7 +47,7 @@ PROT=dict(key='prot',title='What Is a Protein?',name='What is a protein?',kicker
    dict(id='kinds',nav='Many kinds',h2='Different shapes for different jobs',prose=[
      "Each kind of protein has its own chain, its own shape and its own job. Some are small and made of one chain. Some are built from several chains that fit together. The largest machines in a cell are assemblies of dozens of proteins.",
      "To understand how a protein works, scientists need to see its shape, down to the atoms. More than 250,000 structures of proteins and other large molecules have been measured so far and placed in a public library, the Protein Data Bank, where anyone can look at them. Many proteins are in it more than once, measured under different conditions or with different molecules bound.",
-     "The shapes are useful as well as interesting. Most medicines work by fitting into a pocket on one particular protein and changing what it does. Knowing the shape of the pocket shows what would fit.",
+     "The shapes are useful as well as interesting. Most medicines work by fitting into a pocket on one particular protein and changing what it does. Knowing the shape of the pocket shows what would fit. The guide {guide:med} shows how.",
      _here("Scientists bring crystals of proteins of all these kinds to the beamlines, and take home the measurements from which their shapes are worked out.")],
     items=[('fig','pr_jobs')]),
   ],
@@ -61,4 +61,4 @@ PROT=dict(key='prot',title='What Is a Protein?',name='What is a protein?',kicker
   further='')
 # the first guide of series 4, after every guide of the earlier series
 G.append(PROT)
-UPDATED['prot']='December 5, 2026'
+UPDATED['prot']='December 6, 2026'

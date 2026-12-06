@@ -52,11 +52,11 @@ WHY=dict(key='why',title='Why Do We Still Measure Protein Structures?',name='Why
     items=[('fig','wy_screen')]),
   ],
   remember="Prediction gives a fast first guess, the electron microscope shows large molecules without crystals, and X-rays give the finest detail for the most samples. Each does what the others cannot, and a prediction is only as good as the measurements that test it.",
-  closing="To start from the beginning, with what a protein is, see the guide {guide:prot}.",
+  closing="To start from the beginning, with what a protein is, see the guide {guide:prot}. To see how a measured structure leads to a medicine, see the guide {guide:med}.",
   classroom=["A weather forecast and a thermometer both tell you the temperature. In what way is a predicted structure like the forecast?",
              "Why is a small protein harder to see in an electron microscope than a large one?",
              "The prediction programs learned from measured structures. What would happen to them if measuring stopped?",
              "Try it: at the last stop, measure all 96 crystals. How many small molecules were found bound?"],
   further='')
 G.append(WHY)
-UPDATED['why']='December 5, 2026'
+UPDATED['why']='December 6, 2026'

@@ -49,24 +49,34 @@ def changes(txt):
         out.append((n,r.get('db_mon_id','?'),r.get('mon_id','?'),r.get('details','')))
     return out
 
-def read(path):
+def read(path,clean=False):
+    """clean=True: keep only the first of any alternative positions, count a residue with an insertion code as its own
+    residue, and take a modified amino acid that sits in the chain (a HETATM with a sequence number) as part of the chain.
+    The default leaves the reading as it was, so that data files already made from it come out the same."""
     t=open(path).read()
-    at=rows(t,'_atom_site',['group_PDB','label_atom_id','label_comp_id','auth_asym_id','auth_seq_id','Cartn_x','Cartn_y','Cartn_z','type_symbol'])
+    flds=['group_PDB','label_atom_id','label_comp_id','auth_asym_id','auth_seq_id','Cartn_x','Cartn_y','Cartn_z','type_symbol']
+    if clean:flds+=['label_alt_id','pdbx_PDB_ins_code','label_seq_id']
+    at=rows(t,'_atom_site',flds)
+    if clean:
+        at=[r for r in at if r['label_alt_id'] in ('.','?','A')]
+        for r in at:
+            if r['group_PDB']=='HETATM' and r['label_seq_id'] not in ('.','?') and r['label_atom_id']=='CA':r['group_PDB']='ATOM'
     hel=rows(t,'_struct_conf',['beg_auth_asym_id','beg_auth_seq_id','end_auth_seq_id','conf_type_id']) or \
         rows(t,'_struct_conf',['beg_label_asym_id','beg_label_seq_id','end_label_seq_id','conf_type_id'])
     sh=rows(t,'_struct_sheet_range',['beg_auth_asym_id','beg_auth_seq_id','end_auth_seq_id']) or []
-    ca=collections.defaultdict(list);lig=collections.defaultdict(list);na=collections.defaultdict(list)
+    ca=collections.defaultdict(list);lig=collections.defaultdict(list);na=collections.defaultdict(list);resn=collections.defaultdict(list)
     for r in at:
         xyz=[float(r['Cartn_x']),float(r['Cartn_y']),float(r['Cartn_z'])]
         if r['group_PDB']=='ATOM' and r['label_atom_id']=='CA' and r['label_comp_id'] not in ('DA','DC','DG','DT','A','C','G','U'):
             try:n=int(r['auth_seq_id'])
             except ValueError:continue
             ca[r['auth_asym_id']].append((n,xyz))
+            if clean:resn[r['auth_asym_id']].append((n,r['pdbx_PDB_ins_code'],r['label_comp_id']))
         elif r['group_PDB']=='ATOM' and r['label_atom_id'] in ("P","C1'") and r['label_comp_id'] in ('DA','DC','DG','DT','A','C','G','U'):
             try:n=int(r['auth_seq_id'])
             except ValueError:continue
             na[r['auth_asym_id']].append((n,r['label_atom_id'],xyz))
-        elif r['group_PDB']=='HETATM' and r['label_comp_id'] not in ('HOH','DOD') and r['type_symbol'].upper()!='H':
+        elif r['group_PDB']=='HETATM' and r['label_comp_id'] not in ('HOH','DOD') and r['type_symbol'].upper()!='H' and not (clean and r.get('label_seq_id','.') not in ('.','?')):
             lig[(r['auth_asym_id'],r['label_comp_id'],r['auth_seq_id'])].append((r['label_atom_id'],r['type_symbol'].upper(),xyz))
     H=collections.defaultdict(list);S=collections.defaultdict(list)
     for r in hel:
@@ -82,6 +92,7 @@ def read(path):
         A=[a for a in A]
         ss=''.join('H' if any(a<=n<=b for a,b in H[c]) else 'E' if any(a<=n<=b for a,b in S[c]) else '-' for n,_ in A)
         out[c]={'n':[n for n,_ in A],'p':[p for _,p in A],'s':ss}
+        if clean:out[c]['r']=resn[c]
     # a nucleic acid chain: one point for each unit, the phosphorus where there is one, the first sugar carbon otherwise
     nout={}
     for c,A in na.items():
