@@ -106,6 +106,13 @@ if($('cdCv'))fig('cdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.78,c
   txt(c,D.toFixed(0)+' MGy',cx+S/2+12,cy,h*0.11,'left',D>30?RED:INK);
 });
 // the five-minute guide to crystallography: spots on the left, and the map and atoms they give
+if($('cxpCv'))fig('cxpCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cy=h*0.5,R=h*0.24,act=Math.floor((t%8)/2),X=[0.13,0.38,0.63,0.87].map(v=>v*w);
+  X.forEach((x,i)=>{c.save();c.globalAlpha=i<=act?1:0.3;
+    if(i===0)for(let k=0;k<2;k++){pen(c,2.2,k?BLUE:RED);c.beginPath();for(let j=0;j<=24;j++){const u=j/24;const xx=x-R+u*2*R,yy=cy+Math.sin(u*Math.PI*3+k*Math.PI)*R*0.45;j?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();}
+    if(i===1){poly(c,[[x-R*0.2,cy-R],[x+R*0.2,cy-R],[x+R*0.2,cy-R*0.3],[x+R*0.8,cy+R*0.9],[x-R*0.8,cy+R*0.9],[x-R*0.2,cy-R*0.3]],'#f1e4b4',2);}
+    if(i===2)xtal(c,x,cy,R*0.6,GRN);
+    if(i===3){const s=R*1.9/46;drawMb(c,x,cy,s);}
+    c.restore();if(i<3)arrow(c,x+R*1.05,cy,X[i+1]-R*1.05,cy,i<act?INK:'#b9c2c9',2,6);});});
 if($('ceCv'))fig('ceCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.7,px=w*0.24,cy=h*0.5,mx=w*0.7,s=h*0.17,u=(t%8)/8;
   rectF(c,px-S/2,cy-S/2,S,S,WHITE,2.2);for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=(i+0.3*j)/4.6,y=j*0.95/4.6,r=Math.hypot(x,y);if(r>0.95||r<0.15||Math.abs(x)>0.95||(i*7+j*3+40)%3===0)continue;c.fillStyle=r<0.25+u*1.2?INK:'rgba(27,27,27,.15)';c.beginPath();c.arc(px+x*S/2,cy+y*S/2,1.2+1.4*Math.abs(Math.sin(i*12.9+j*78.2)),0,7);c.fill();}
   arrow(c,px+S/2+8,cy,mx-s*2.4,cy,INK,2.2,7);

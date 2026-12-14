@@ -302,6 +302,16 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
     <div class="serieshead"><div class="stepno">3</div><h2>The experiment</h2><p class="ask">How does a crystal become a structure?</p></div>
     <div class="cards">
     <article class="card lv-intro" data-level="intro"><div class="band">5 minutes</div>
+      <canvas id="cxpCv" aria-hidden="true"></canvas>
+      <div class="cardbody">
+        
+        <h2><a href="how-a-structure-is-found.html">How is a protein structure found?</a></h2>
+        <p>The whole experiment once through, in five stops and five minutes, with no equations. Make the protein, purify it, crystallize it, measure it at NE-CAT and solve it, following KRAS, a protein that drives many cancers, to a medicine sitting in it.</p>
+        <ul class="chips"><li>Make it</li><li>Purify</li><li>Crystallize</li><li>Measure</li><li>Solve</li></ul>
+        <span class="go">Open the guide →</span>
+      </div>
+    </article>
+    <article class="card lv-intro" data-level="intro"><div class="band">5 minutes</div>
       <canvas id="ceCv" aria-hidden="true"></canvas>
       <div class="cardbody">
         
@@ -414,7 +424,7 @@ table.rules thead th{font-family:var(--f-hand);font-weight:400;font-size:1.05rem
   </section>
   </main>
 
-  <footer class="foot">NE-CAT, the Northeastern Collaborative Access Team, operates beamlines 24-ID-C and 24-ID-E for macromolecular crystallography at the Advanced Photon Source, Argonne National Laboratory. These guides were written for its users and staff. They work on a phone, but the figures are easier to explore on a larger screen.<br>Last updated December 6, 2026. Release 1.15. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20the%20index%20page%20%28release%201.15%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</footer>
+  <footer class="foot">NE-CAT, the Northeastern Collaborative Access Team, operates beamlines 24-ID-C and 24-ID-E for macromolecular crystallography at the Advanced Photon Source, Argonne National Laboratory. These guides were written for its users and staff. They work on a phone, but the figures are easier to explore on a larger screen.<br>Last updated December 14, 2026. Release 1.16. <a href="https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What changed</a>.<br>Found a mistake? Write to <a href="mailto:necat@cornell.edu?subject=NE-CAT%20guides%3A%20a%20correction%20to%20the%20index%20page%20%28release%201.16%29">necat@cornell.edu</a>, or <a href="https://github.com/APS-24ID/necat-guides/issues/new?template=correction.yml" target="_blank" rel="noopener">report it on GitHub</a>.<br>The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165). This research used resources of the Advanced Photon Source, a U.S. Department of Energy (DOE) Office of Science User Facility operated for the DOE Office of Science by Argonne National Laboratory under Contract No. DE-AC02-06CH11357.<br>The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them.<br>© 2026 NE-CAT, Cornell University. Released under the <a href="https://github.com/APS-24ID/necat-guides/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</footer>
 </div>
 
 <script>
@@ -888,6 +898,13 @@ if($('cdCv'))fig('cdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.78,c
   txt(c,D.toFixed(0)+' MGy',cx+S/2+12,cy,h*0.11,'left',D>30?RED:INK);
 });
 // the five-minute guide to crystallography: spots on the left, and the map and atoms they give
+if($('cxpCv'))fig('cxpCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cy=h*0.5,R=h*0.24,act=Math.floor((t%8)/2),X=[0.13,0.38,0.63,0.87].map(v=>v*w);
+  X.forEach((x,i)=>{c.save();c.globalAlpha=i<=act?1:0.3;
+    if(i===0)for(let k=0;k<2;k++){pen(c,2.2,k?BLUE:RED);c.beginPath();for(let j=0;j<=24;j++){const u=j/24;const xx=x-R+u*2*R,yy=cy+Math.sin(u*Math.PI*3+k*Math.PI)*R*0.45;j?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();}
+    if(i===1){poly(c,[[x-R*0.2,cy-R],[x+R*0.2,cy-R],[x+R*0.2,cy-R*0.3],[x+R*0.8,cy+R*0.9],[x-R*0.8,cy+R*0.9],[x-R*0.2,cy-R*0.3]],'#f1e4b4',2);}
+    if(i===2)xtal(c,x,cy,R*0.6,GRN);
+    if(i===3){const s=R*1.9/46;drawMb(c,x,cy,s);}
+    c.restore();if(i<3)arrow(c,x+R*1.05,cy,X[i+1]-R*1.05,cy,i<act?INK:'#b9c2c9',2,6);});});
 if($('ceCv'))fig('ceCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.7,px=w*0.24,cy=h*0.5,mx=w*0.7,s=h*0.17,u=(t%8)/8;
   rectF(c,px-S/2,cy-S/2,S,S,WHITE,2.2);for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=(i+0.3*j)/4.6,y=j*0.95/4.6,r=Math.hypot(x,y);if(r>0.95||r<0.15||Math.abs(x)>0.95||(i*7+j*3+40)%3===0)continue;c.fillStyle=r<0.25+u*1.2?INK:'rgba(27,27,27,.15)';c.beginPath();c.arc(px+x*S/2,cy+y*S/2,1.2+1.4*Math.abs(Math.sin(i*12.9+j*78.2)),0,7);c.fill();}
   arrow(c,px+S/2+8,cy,mx-s*2.4,cy,INK,2.2,7);

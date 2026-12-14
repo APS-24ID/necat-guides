@@ -2,6 +2,12 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.16 — 2026-12-14
+
+- New guide: **How is a protein structure found?** A five-minute guide, with no equations, that follows one protein the whole way: KRAS, a switch inside our cells that drives many cancers when it is changed. Five stops: make the protein from its gene in bacteria, purify it, crystallize it, measure it at NE-CAT, and solve it, ending on the structure of KRAS with the medicine adagrasib (9O0R, measured on 24-ID-E). It opens series 3 on the index.
+- *What is a protein?* and *How does a structure become a medicine?* now link to it.
+- Every page now carries the acknowledgment for the Advanced Photon Source, a DOE Office of Science User Facility (Contract No. DE-AC02-06CH11357), beside the NIH acknowledgment.
+
 ## 1.15 — 2026-12-06
 
 - New guide: **How does a structure become a medicine?** A five-minute guide, with no equations, in four stops, each drawn from crystal structures measured at NE-CAT. A medicine as a molecule that fits a pocket, shown with KRAS, a protein that drives many cancers, holding adagrasib (9O0R) or MRTX1133 (9O0N). How erythromycin stalls the ribosome only on certain chains, from a ribosome cut open along its tunnel and a close-up of where the next amino acid is joined on (9O3K and 9O3H). A pocket nobody had seen in topoisomerase II, and the molecules designed for it. A computer's search through 906,000 molecules for ones that latch on to BTK, checked against crystals.

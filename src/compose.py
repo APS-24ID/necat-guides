@@ -453,7 +453,7 @@ exec(open('aps_guide.py').read())
 G.insert(0,APS)
 exec(open('xrf_guide.py').read())
 # ---------- releases: update RELEASE and the date of every page that changed, and add an entry to CHANGELOG.md ----------
-RELEASE=('1.15','December 6, 2026')
+RELEASE=('1.16','December 14, 2026')
 UPDATED={'aps':'November 13, 2026','overview':'December 5, 2026','polarization':'November 13, 2026','scatter':'November 17, 2026'}
 CHLOG='https://github.com/APS-24ID/necat-guides/blob/main/CHANGELOG.md'
 # the line under every guide and the index: its date and release, and how to report a mistake (by email, or with the correction form on GitHub)
@@ -471,7 +471,7 @@ def _choice(i,label,pairs,sel): return '<div class="ctl" style="grid-column:1/-1
 # The later guides each have a file of their own. A guide whose file is not in this folder is simply left out, so the
 # same scripts build the published set and a larger working set that includes guides still in draft.
 import os
-for _f in ['walk','syn','mx','hutch','see','detintro','det','cold','damage','prot','grow','ride','waves','res','phase','why','med','design','found','xtal','proc','upg','four','recip','sym']:
+for _f in ['walk','syn','mx','hutch','exp','see','detintro','det','cold','damage','prot','grow','ride','waves','res','phase','why','med','design','found','xtal','proc','upg','four','recip','sym']:
     if os.path.exists(_f+'_guide.py'):
         _had=dict(FIG); exec(open(_f+'_guide.py').read())
         # a guide must not reuse the name of another guide's figure: the later one would silently replace the earlier
@@ -536,7 +536,7 @@ def resolve(html,g):
 # The series a guide belongs to, in reading order, and the level it is written at. A series with no guides yet is listed with a note.
 SERIES=[(1,'The machine','Where do the X-rays come from?',['syn','aps','upg'],None),
         (2,'The beamline','What does NE-CAT do with them?',['walk','overview','polarization','detintro','det','hutch','ride'],None),
-        (3,'The experiment','How does a crystal become a structure?',['see','mx','waves','four','res','recip','sym','proc','phase','grow','xtal','cold','damage','scatter'],None),
+        (3,'The experiment','How does a crystal become a structure?',['exp','see','mx','waves','four','res','recip','sym','proc','phase','grow','xtal','cold','damage','scatter'],None),
         (4,'The science','Why do structures matter?',['prot','why','med','design','found'],'Guides for this series are being written. They will start with what a protein is and why its shape matters.')]
 DEPTH_NOTE='Each section has a plain explanation and a figure you can adjust. The equations are folded away under the figures. Open any of them, or all of them with the button at the top, if you want the detail.'
 INTRO_NOTE='Each stop has one idea and one figure to try. It takes about five minutes, and there are no equations.'
@@ -585,6 +585,7 @@ CARDS=[('syn','csCv','Five minutes','How a synchrotron makes X-rays, in five sto
        ('det','cqCv','Go deeper','What happens between an X-ray entering the detector and a counter going up by one, and what it means for the data: how much of the beam is caught, charge sharing and the threshold, count rates, counting statistics, and the choice of detector distance.',['Silicon sensor','Charge sharing','Dead time','Counting statistics','Geometry']),
        ('hutch','chCv','Five minutes','Why the experiment sits in a closed steel room, how little steel it takes to stop these X-rays, and how the door and the beam shutter are locked together. Four stops, no equations.',['Stray X-rays','Steel walls','The interlock','Working from outside']),
        ('ride','crCv','Five minutes','How a frozen crystal is carried to the beam and found there, in four stops and five minutes, with no equations. The robot and its dewar, the trip through the cold, centering by camera and by X-rays, and running it all from far away.',['Loading','The robot','Centering','From afar']),
+       ('exp','cxpCv','Five minutes','The whole experiment once through, in five stops and five minutes, with no equations. Make the protein, purify it, crystallize it, measure it at NE-CAT and solve it, following KRAS, a protein that drives many cancers, to a medicine sitting in it.',['Make it','Purify','Crystallize','Measure','Solve']),
        ('see','ceCv','Five minutes','How X-rays and a crystal show where the atoms in a protein are, in four stops and five minutes, with no equations. Why light cannot do it, what the crystal is for, how the spots become a map, and how atoms are fitted into it. The protein in the figures is myoglobin.',['Too small','A crystal','Spots to map','Atoms']),
        ('mx','cmCv','Then the experiment','What macromolecular crystallography is, and how it gets from a crystal to a structure. Why a crystal is needed, what the spots are, the phase problem, the electron density map, and how a model is refined and judged.',['Why structures','Why a crystal','Spots as waves','The phase problem','Map and model']),
        ('waves','cwvCv','Five minutes','How a pattern of spots becomes a picture, in four stops and five minutes, with no equations. What a wave is, how waves add up to any shape, what each spot contributes, and the half of the recipe that the detector loses.',['One wave','Adding','Spots','The catch']),

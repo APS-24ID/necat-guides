@@ -18,6 +18,7 @@ The guides are grouped in series. Each is marked with its level. Introductory gu
 | `detector.html` | 2. The beamline | Counting photons: inside the detector. What happens between an X-ray entering the EIGER2 XE 16M of 24-ID-C and a counter going up by one | In-depth |
 | `shielded-room.html` | 2. The beamline | Why is the experiment in a shielded room? Stray X-rays, steel walls and the interlock, in four stops and five minutes | Introductory |
 | `sample-to-beam.html` | 2. The beamline | How does a crystal get to the beam? The robot, centering the crystal, and running the experiment from a distance, in four stops and five minutes | Introductory |
+| `how-a-structure-is-found.html` | 3. The experiment | How is a protein structure found? The whole experiment once through, following KRAS from its gene to a structure measured at NE-CAT, in five stops and five minutes | Introductory |
 | `how-mx-works-intro.html` | 3. The experiment | How do we see a protein? How X-rays and a crystal show where the atoms are, in four stops and five minutes | Introductory |
 | `how-mx-works.html` | 3. The experiment | How MX works: from a crystal to a structure that can be trusted | In-depth |
 | `growing-crystals-intro.html` | 3. The experiment | How do you grow a protein crystal? From a drop of protein solution to a frozen crystal in a puck, in four stops and five minutes | Introductory |
@@ -48,7 +49,7 @@ Releases are tagged in this repository (`v1.0`, `v1.1`, ...) and described in [C
 
 ## Acknowledgment
 
-The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165).
+The NE-CAT beamlines are funded by the National Institute of General Medical Sciences from the National Institutes of Health (P30 GM124165). This research used resources of the Advanced Photon Source, a U.S. Department of Energy (DOE) Office of Science User Facility operated for the DOE Office of Science by Argonne National Laboratory under Contract No. DE-AC02-06CH11357.
 
 The text, figures and code of these guides were written with Claude, an AI model made by Anthropic, under the direction of NE-CAT, which reviews them. Every page says so at its foot, and the commits in this repository record Claude as co-author.
 

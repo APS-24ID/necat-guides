@@ -53,7 +53,7 @@ MED=dict(key='med',title='How Does a Structure Become a Medicine?',name='How doe
     items=[('fig','md_fun')]),
   ],
   remember="Most medicines are molecules that fit one protein. A crystal structure shows the pocket, shows how a molecule sits in it, and shows whether a design or a prediction was right.",
-  closing="These four stories are from the work of scientists who use the NE-CAT beamlines. For more of them, see the guide {guide:found}.",
+  closing="These four stories are from the work of scientists who use the NE-CAT beamlines. For more of them, see the guide {guide:found}. How the structure of KRAS in the first story was measured, from its gene onward, is told in the guide {guide:exp}.",
   classroom=["Why is it a problem if a medicine fits several different proteins?",
              "KRAS was called undruggable for decades. What did a crystal structure change?",
              "Erythromycin was used for decades before anyone saw how it worked. What does knowing add?",
@@ -61,4 +61,4 @@ MED=dict(key='med',title='How Does a Structure Become a Medicine?',name='How doe
              "Try it: at the last stop, what share of the molecules that were made and tested bound to the protein?"],
   further='')
 G.append(MED)
-UPDATED['med']='December 6, 2026'
+UPDATED['med']='December 14, 2026'
