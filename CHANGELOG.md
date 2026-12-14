@@ -2,6 +2,10 @@
 
 What changed in each release of the NE-CAT beamline guides, newest first. Every page shows its release number and the date it was last updated at its foot.
 
+## 1.17.1 — 2026-12-14
+
+- The index card for *What is protein design?* now shows the letters of a designed protein being written out, then the protein they make: an enzyme designed from scratch, holding its iron-containing ring (entry 9CTE). No guide's content changed.
+
 ## 1.17 — 2026-12-14
 
 - New guide: **What is protein design?** A five-minute guide, with no equations, in four stops: how a protein that nature never made is designed, from a backbone that is wanted to sequences that might fold into it; why most designs fail (13 of 69 designed enzymes worked); how a design is checked against a measured structure; and four uses, drawn from deposited coordinates (9CTE, 7OPB, 7JH5 and 5IM5, the last measured on 24-ID-C).

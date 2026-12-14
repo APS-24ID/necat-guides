@@ -152,9 +152,18 @@ if($('cyCv'))fig('cyCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.34,x
 if($('cmdCv'))fig('cmdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cx=w*0.5,cy=h*0.56,R=h*0.36,u=(t%6)/6,k=Math.min(1,u*1.8),e=k*k*(3-2*k);
   c.beginPath();c.arc(cx,cy,R,-Math.PI/2+0.42,Math.PI*1.5-0.42);c.arc(cx,cy-R*0.62,R*0.36,Math.PI-0.5,0.5,true);c.closePath();c.fillStyle='#9fc0e8';c.fill();pen(c,2.4);c.stroke();
   disc(c,cx+(1-e)*w*0.3,cy-R*0.62-(1-e)*h*0.2,R*0.27,'#f0913a',2);if(e>0.98)txt(c,'fits',cx+R+14,cy-R*0.62,15,'left');});
-// What is protein design?: from a wanted shape to the letters that fold into it
-if($('cdsCv'))fig('cdsCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const x=w*0.22,cy=h*0.5,R=h*0.26;for(let i=0;i<6;i++){const a=i*Math.PI/3+t*0.25;disc(c,x+R*Math.cos(a),cy+R*Math.sin(a),h*0.11,i%2?'#9fc0e8':'#f6c52e',2);}
-  arrow(c,w*0.42,cy,w*0.56,cy,INK,2.4,8);const L='MKEELLRKAIELAKEG',n=Math.floor((t*4)%(L.length+6));for(let i=0;i<Math.min(n,L.length);i++)txt(c,L[i],w*0.62+(i%8)*h*0.15,cy+((i/8|0)-0.5)*h*0.24,h*0.17,'left');});
+// What is protein design?: the letters of a designed protein are written out, and the protein they make appears: an
+// enzyme designed from scratch, holding the iron-containing ring it works with (entry 9CTE). DSK is added to this script
+// by build.js from designdata.js
+if($('cdsCv')){const SG=segs(DSK.ch),C=cen(DSK.ch.p).map(v=>v/10),L='MSKEELIKRAVELAKEALRLAEEG',COLS=8;
+fig('cdsCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cy=h*0.5,u=t%10,n=Math.min(L.length,Math.floor(u*6)),e=Math.max(0,Math.min(1,(u-4.2)/1.2)),
+    cw=w*0.045,lh=h*0.2,x0=w*0.06,fs=Math.round(h*0.13);
+  for(let i=0;i<n;i++)txt(c,L[i],x0+(i%COLS+0.5)*cw,cy+((i/COLS|0)-1)*lh,fs,'center',INK);
+  arrow(c,w*0.44,cy,w*0.53,cy,e>0?INK:'#b9c2c9',2.4,8);
+  if(e<=0)return;const s=h*0.86/46,X=w*0.75,T=p=>[X+(p[0]-C[0])*s,cy-(p[1]-C[1])*s,p[2]-C[2]];c.save();c.globalAlpha=e;
+  SG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],q=Math.max(0,Math.min(1,0.5+0.5*z/22));
+    return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',q):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',q):mbMix('#8d979e','#d5dbdf',q);}));
+  drawLig(c,DSK.lig,T,s*1.4,'#ee8a2b','#fff0d8');c.restore();});}
 // What has been found at NE-CAT?: a pattern of spots, and the structures that came from it
 if($('cfdCv'))fig('cfdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.6,x=w*0.18,cy=h*0.5;rectF(c,x-S/2,cy-S/2,S,S,WHITE,2);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){if((i*5+j*3+40)%3===0||Math.hypot(i,j)>3.4||(!i&&!j))continue;disc(c,x+i*S/8,cy+j*S/8,1.6,INK,0);}
   arrow(c,x+S/2+8,cy,w*0.44,cy,INK,2.4,8);const n=Math.floor((t/1.5)%4);[['#9fc0e8',0.54],['#f6c52e',0.7],['#bfe0b4',0.86]].forEach(([col,q],i)=>{const r=h*0.17;c.globalAlpha=i<=n-0?1:0.25;if(n===3||i<=n){c.globalAlpha=1;}disc(c,w*q,cy-r*0.25,r,col,2);disc(c,w*q+r*0.5,cy+r*0.55,r*0.7,col,2);c.globalAlpha=1;});});
