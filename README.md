@@ -27,6 +27,7 @@ The guides are grouped in series. Each is marked with its level. Introductory gu
 | `what-is-a-protein.html` | 4. The science | What is a protein? A chain of amino acids, how it folds and what its shape is for, in four stops and five minutes | Introductory |
 | `why-measure.html` | 4. The science | Why do we still measure protein structures? X-ray crystallography, cryo-electron microscopy and prediction, and how they work together, in four stops and five minutes | Introductory |
 | `structure-to-medicine.html` | 4. The science | How does a structure become a medicine? How the shape of a protein leads to a medicine, from crystal structures measured at NE-CAT, in four stops and five minutes | Introductory |
+| `protein-design.html` | 4. The science | What is protein design? Making proteins that nature never made, why most designs fail, and why each is checked against a measured structure, in four stops and five minutes | Introductory |
 | `necat-structures.html` | 4. The science | What has been found at NE-CAT? Five findings from crystals measured on the two beamlines, in five minutes | Introductory |
 
 Each page is a single self-contained HTML file. The pages link to each other by file name, so keep the names unchanged and keep them all in the same folder.
