@@ -45,6 +45,11 @@ for(const k of Object.keys(OUT))if(!fs.existsSync('body-'+k+'.html'))delete OUT[
 let urls={};try{urls=JSON.parse(fs.readFileSync('urls.json','utf8'));}catch(e){}
 const src=fs.readFileSync('src-script.v6.js','utf8'), kit=src.slice(0,src.indexOf('// ---- beamline settings'))+src.slice(src.indexOf('// ---- ligne claire palette'),src.indexOf('// ---------- HERO'));
 const IK=fs.readFileSync('introkit.js','utf8');   // helpers shared by the Introductory guides
+// KRAS with adagrasib (entry 9O0R), taken from meddata.js for the index card of "How does a structure become a medicine?"
+const MDK=(()=>{const x=fs.readFileSync('meddata.js','utf8'),D=JSON.parse(x.slice(x.indexOf('const MDD=')+10,x.lastIndexOf(';'))).kras,
+  L=m=>({n:m.n,e:m.e,p:m.p,b:m.b});return '\nconst MDK='+JSON.stringify({ch:D.ch,gdp:L(D.gdp),ada:L(D.ada)})+';\n';})();
+// the five structures of "What has been found at NE-CAT?", for its index card
+const FDK='\nconst FDK='+(x=>x.slice(x.indexOf('const FDD=')+10,x.lastIndexOf(';')))(fs.readFileSync('founddata.js','utf8'))+';\n';
 // the designed enzyme of "What is protein design?" (9CTE) with its iron-containing ring, for its index card
 const DSK=!fs.existsSync('designdata.js')?'':(()=>{const x=fs.readFileSync('designdata.js','utf8'),E=JSON.parse(x.slice(x.indexOf('const DD=')+9,x.lastIndexOf(';'))).enz;
   return '\nconst DSK='+JSON.stringify({ch:E.ch[0],lig:Object.assign({},E.lig,{p:E.lig.p.map(v=>v/10)})})+';\n';})();   // the ring is in tenths of an angstrom in designdata.js
@@ -98,7 +103,7 @@ for(const k of Object.keys(OUT)){
 console.log('equations',n);
 fs.copyFileSync('favicon.svg',DIR+'favicon.svg');
 // ---- the landing page: same style sheet and drawing kit, its own small script ----
-{let page=fs.readFileSync('body-home.html','utf8')+'\n<script>\n'+kit+IK+fs.readFileSync('mbdata.js','utf8')+DSK+fs.readFileSync('home.js','utf8')+'\n</script>\n';
+{let page=fs.readFileSync('body-home.html','utf8')+'\n<script>\n'+kit+IK+fs.readFileSync('mbdata.js','utf8')+MDK+FDK+DSK+fs.readFileSync('home.js','utf8')+'\n</script>\n';
  for(const [x,y] of US) page=page.split(x).join(y);
  const link=linker(page);
  if(ART)fs.writeFileSync(ART+'necat-guides-home.html',link('art'));
@@ -110,7 +115,7 @@ if(KIOSK){const K=KK,DOORS=KDOORS,QR=fs.existsSync('kiosk-qr.svg')?fs.readFileSy
  const CSS=fs.readFileSync('kiosk.css','utf8'),FONTS='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Patrick+Hand&display=swap">';
  const foot=more=>'<div class="foot"><div class="who">NE-CAT<small>Beamlines 24-ID-C and 24-ID-E at the Advanced Photon Source, Argonne National Laboratory</small></div>'+more+'<div class="take"><b>Take the guides with you</b>aps-24id.github.io/necat-guides</div>'+QR+'</div>';
  const FIT="<script>(function(){var s=document.getElementById('stage');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';}addEventListener('resize',fit);fit();})();</script>";
- const JS=kit+IK+fs.readFileSync('mbdata.js','utf8')+DSK+fs.readFileSync('home.js','utf8');
+ const JS=kit+IK+fs.readFileSync('mbdata.js','utf8')+MDK+FDK+DSK+fs.readFileSync('home.js','utf8');
  const write=(file,title,body)=>{fs.writeFileSync(DIR+file,HEAD+'<title>'+title+'</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="favicon.svg">\n'+FONTS+'\n<style>\n'+CSS+'</style>\n</head><body>\n<div id="stage"><button id="motionBtn" hidden></button>'+body+'</div>\n'+FIT+'\n<script>\n'+JS+'\n</script>\n'+KS+'\n'+GC+'\n</body></html>\n');console.log(file,body.length);};
  const all='<a class="btn" href="index.html?level=intro">All the five-minute guides ›</a>';
  write('kiosk.html','NE-CAT guides',

@@ -148,10 +148,14 @@ if($('cyCv'))fig('cyCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.34,x
   rectF(c,x-S/2,y2-S/2,S,S,WHITE,2);for(let i=0;i<9;i++)txt(c,MB.seq[i],x-S/2+(i%3+0.5)*S/3,y2-S/2+(Math.floor(i/3)+0.5)*S/3,S*0.24,'center');
   arrow(c,x+S/2+8,y1,w*0.58,h*0.44,INK,2.2,7);arrow(c,x+S/2+8,y2,w*0.58,h*0.56,INK,2.2,7);drawMb(c,w*0.8,h*0.5,h*0.78/46);
 });
-// How does a structure become a medicine?: a small molecule settles into a pocket of a protein
-if($('cmdCv'))fig('cmdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cx=w*0.5,cy=h*0.56,R=h*0.36,u=(t%6)/6,k=Math.min(1,u*1.8),e=k*k*(3-2*k);
-  c.beginPath();c.arc(cx,cy,R,-Math.PI/2+0.42,Math.PI*1.5-0.42);c.arc(cx,cy-R*0.62,R*0.36,Math.PI-0.5,0.5,true);c.closePath();c.fillStyle='#9fc0e8';c.fill();pen(c,2.4);c.stroke();
-  disc(c,cx+(1-e)*w*0.3,cy-R*0.62-(1-e)*h*0.2,R*0.27,'#f0913a',2);if(e>0.98)txt(c,'fits',cx+R+14,cy-R*0.62,15,'left');});
+// How does a structure become a medicine?: the cancer drug adagrasib settles into its pocket in KRAS, both drawn from
+// measured positions (entry 9O0R; MDK is added to this script by build.js from meddata.js)
+if($('cmdCv'))fig('cmdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const C=cen(MDK.ch.p).map(v=>v/10),SG=segs(MDK.ch),s=h*0.9/46,x=w*0.44,y=h*0.53,
+  u=t%8,k=Math.max(0,Math.min(1,(u-0.8)/3)),e=k*k*(3-2*k),T=p=>[x+(p[0]-C[0])*s,y-(p[1]-C[1])*s,p[2]-C[2]];
+  SG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],q=Math.max(0,Math.min(1,0.5+0.5*z/22));
+    return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',q):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',q):mbMix('#8d979e','#d5dbdf',q);}));
+  drawLig(c,MDK.gdp,T,s,'#9aa4ab');
+  drawLig(c,MDK.ada,p=>{const q=T(p);return [q[0]+(1-e)*w*0.3,q[1]-(1-e)*h*0.22,q[2]];},s,'#ee8a2b',e>0.97?'#fff0d8':null);});
 // What is protein design?: the letters of a designed protein are written out, and the protein they make appears: an
 // enzyme designed from scratch, holding the iron-containing ring it works with (entry 9CTE). DSK is added to this script
 // by build.js from designdata.js
@@ -164,9 +168,26 @@ fig('cdsCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const cy=h*0.5,u=t%10,n=Math
   SG.forEach(g=>gTube(c,g.P,g.H,T,s,i=>{const z=T(g.P[i])[2],q=Math.max(0,Math.min(1,0.5+0.5*z/22));
     return g.S[i]==='H'?mbMix('#6f9ad0','#c6d9f0',q):g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',q):mbMix('#8d979e','#d5dbdf',q);}));
   drawLig(c,DSK.lig,T,s*1.4,'#ee8a2b','#fff0d8');c.restore();});}
-// What has been found at NE-CAT?: a pattern of spots, and the structures that came from it
-if($('cfdCv'))fig('cfdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.6,x=w*0.18,cy=h*0.5;rectF(c,x-S/2,cy-S/2,S,S,WHITE,2);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){if((i*5+j*3+40)%3===0||Math.hypot(i,j)>3.4||(!i&&!j))continue;disc(c,x+i*S/8,cy+j*S/8,1.6,INK,0);}
-  arrow(c,x+S/2+8,cy,w*0.44,cy,INK,2.4,8);const n=Math.floor((t/1.5)%4);[['#9fc0e8',0.54],['#f6c52e',0.7],['#bfe0b4',0.86]].forEach(([col,q],i)=>{const r=h*0.17;c.globalAlpha=i<=n-0?1:0.25;if(n===3||i<=n){c.globalAlpha=1;}disc(c,w*q,cy-r*0.25,r,col,2);disc(c,w*q+r*0.5,cy+r*0.55,r*0.7,col,2);c.globalAlpha=1;});});
+// What has been found at NE-CAT?: a pattern of spots, then the five structures of the guide in turn, drawn from measured
+// positions (FDK is added to this script by build.js from founddata.js): cGAS on DNA, RIT1 held by LZTR1, a membrane enzyme
+// with its two ingredients, the coronavirus protease with nirmatrelvir, and FN3K with ADP and a sugar
+if($('cfdCv')){const FK=FDK,P3=p=>{const P=[];for(let i=0;i<p.length;i+=3)P.push([p[i]/10,p[i+1]/10,p[i+2]/10]);return P;},
+  SG={gas:segs(FK.gas.ch),kel:segs(FK.ras.kel),rit:segs(FK.ras.rit),mem:segs(FK.mem.ch),cva:segs(FK.cov.a),cvb:segs(FK.cov.b),fnk:segs(FK.fnk.ch)},
+  DNA=FK.gas.dna.map(d=>P3(d.p)),allP=S=>S.reduce((a,g)=>a.concat(g.P),[]),
+  col=(T,pal)=>g=>i=>{const z=T(g.P[i])[2],q=Math.max(0,Math.min(1,0.5+0.5*z/26));
+    return pal==='g'?mbMix('#6a9e86','#cde0d4',q):g.S&&g.S[i]==='E'?mbMix('#6a9e86','#cde0d4',q):mbMix('#6f9ad0','#c6d9f0',q);},
+  LS=[[allP(SG.gas)].concat(DNA),[allP(SG.kel),allP(SG.rit)],[allP(SG.mem)],[allP(SG.cva),allP(SG.cvb)],[allP(SG.fnk)]];
+fig('cfdCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const S=h*0.6,x=w*0.16,cy=h*0.5;rectF(c,x-S/2,cy-S/2,S,S,WHITE,2);
+  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){if((i*5+j*3+40)%3===0||Math.hypot(i,j)>3.4||(!i&&!j))continue;disc(c,x+i*S/8,cy+j*S/8,1.6,INK,0);}
+  arrow(c,x+S/2+8,cy,w*0.36,cy,INK,2.4,8);
+  const k=Math.floor((t/3)%5),L=LS[k];let a=[1e9,1e9],b=[-1e9,-1e9];L.forEach(P=>P.forEach(p=>{for(let d=0;d<2;d++){a[d]=Math.min(a[d],p[d]);b[d]=Math.max(b[d],p[d]);}}));
+  const s=Math.min(w*0.54/(b[0]-a[0]),h*0.88/(b[1]-a[1])),X=w*0.69,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,T=p=>[X+(p[0]-mx)*s,cy-(p[1]-my)*s,p[2]];
+  const ch=(SEG,pal)=>SEG.forEach(g=>gTube(c,g.P,g.H,T,s,col(T,pal)(g)));
+  if(k===0){DNA.forEach(P=>gTube(c,P,P.map(()=>false),T,s,()=>'#e0a04a',2.6));ch(SG.gas,'b');}
+  if(k===1){ch(SG.kel,'b');ch(SG.rit,'g');drawLig(c,FK.ras.gdp,T,s*1.4,'#ee8a2b');}
+  if(k===2){ch(SG.mem,'b');drawLig(c,FK.mem.tail,T,s*1.5,'#ee8a2b','#fff0d8');drawLig(c,FK.mem.ring,T,s*1.5,'#2f6db5','#e6eefb');}
+  if(k===3){ch(SG.cvb,'g');ch(SG.cva,'b');drawLig(c,FK.cov.drug,T,s*1.4,'#ee8a2b','#fff0d8');drawLig(c,FK.cov.drug2,T,s*1.4,'#ee8a2b','#fff0d8');}
+  if(k===4){ch(SG.fnk,'b');drawLig(c,FK.fnk.adp,T,s*1.4,'#8d979e');drawLig(c,FK.fnk.sugar,T,s*1.4,'#ee8a2b','#fff0d8');}});}
 // Crystallization: a drop climbs through the phase diagram and falls back to the solubility curve
 if($('cxtCv'))fig('cxtCv',2.3,f=>{const {ctx:c,w,h,t}=f;bg(c,w,h);const x=w*0.14,y=h*0.1,bw=w*0.72,bh=h*0.76,so=p=>0.9*Math.exp(-3.4*p)+0.03,X=p=>x+p*bw,Y=v=>y+bh-Math.min(1.05,v)*bh;rectF(c,x,y,bw,bh,WHITE,2);
   c.save();c.beginPath();c.rect(x,y,bw,bh);c.clip();[[1,[]],[2.2,[6,5]]].forEach(([m,d])=>{pen(c,2);c.setLineDash(d);c.beginPath();for(let i=0;i<=40;i++){const p=i/40;i?c.lineTo(X(p),Y(m*so(p)+(m>1?0.04:0))):c.moveTo(X(p),Y(m*so(p)+(m>1?0.04:0)));}c.stroke();c.setLineDash([]);});c.restore();
