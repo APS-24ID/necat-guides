@@ -15,6 +15,7 @@ The guides are grouped in series. Each is marked with its level. Introductory gu
 | `how-necat-works.html` | 2. The beamline | How NE-CAT works: from the storage ring to the detector | In-depth |
 | `polarization.html` | 2. The beamline | Why the X-ray beam is polarized | In-depth |
 | `detector-intro.html` | 2. The beamline | How does an X-ray detector work? Pixels that count X-rays one at a time, in four stops and five minutes | Introductory |
+| `detector.html` | 2. The beamline | Counting photons: inside the detector. What happens between an X-ray entering the EIGER2 XE 16M of 24-ID-C and a counter going up by one | In-depth |
 | `shielded-room.html` | 2. The beamline | Why is the experiment in a shielded room? Stray X-rays, steel walls and the interlock, in four stops and five minutes | Introductory |
 | `sample-to-beam.html` | 2. The beamline | How does a crystal get to the beam? The robot, centering the crystal, and running the experiment from a distance, in four stops and five minutes | Introductory |
 | `how-mx-works-intro.html` | 3. The experiment | How do we see a protein? How X-rays and a crystal show where the atoms are, in four stops and five minutes | Introductory |
@@ -23,6 +24,9 @@ The guides are grouped in series. Each is marked with its level. Introductory gu
 | `radiation-damage-intro.html` | 3. The experiment | Why are we freezing our crystals? What X-rays do to a crystal and why cold makes it last, in four stops and five minutes | Introductory |
 | `fluorescence.html` | 3. The experiment | X-ray fluorescence at NE-CAT: what it is, what it is used for, and where the detector goes | In-depth |
 | `what-is-a-protein.html` | 4. The science | What is a protein? A chain of amino acids, how it folds and what its shape is for, in four stops and five minutes | Introductory |
+| `why-measure.html` | 4. The science | Why do we still measure protein structures? X-ray crystallography, cryo-electron microscopy and prediction, and how they work together, in four stops and five minutes | Introductory |
+| `structure-to-medicine.html` | 4. The science | How does a structure become a medicine? How the shape of a protein leads to a medicine, from crystal structures measured at NE-CAT, in four stops and five minutes | Introductory |
+| `necat-structures.html` | 4. The science | What has been found at NE-CAT? Five findings from crystals measured on the two beamlines, in five minutes | Introductory |
 
 Each page is a single self-contained HTML file. The pages link to each other by file name, so keep the names unchanged and keep them all in the same folder.
 

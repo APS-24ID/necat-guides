@@ -17,6 +17,7 @@ body:
         - How NE-CAT works
         - Why the X-ray beam is polarized
         - How does an X-ray detector work?
+        - "Counting photons: inside the detector"
         - Why is the experiment in a shielded room?
         - How does a crystal get to the beam?
         - How do we see a protein?
@@ -25,6 +26,9 @@ body:
         - Why are we freezing our crystals?
         - X-ray fluorescence at NE-CAT
         - What is a protein?
+        - Why do we still measure protein structures?
+        - How does a structure become a medicine?
+        - What has been found at NE-CAT?
         - The index page
         - More than one, or not sure
     validations:
